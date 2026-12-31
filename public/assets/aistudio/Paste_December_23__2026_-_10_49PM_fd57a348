@@ -1,0 +1,1420 @@
+URBANVERSE — PHASE 81
+
+COMPLETE AI AND GAMEPLAY SYSTEMS VALIDATION
+
+Continue development of the existing UrbanVerse project.
+
+Implement PHASE 81: COMPLETE AI AND GAMEPLAY SYSTEMS VALIDATION.
+
+IMPORTANT:
+Inspect the complete AI and gameplay architecture, including the results of Phase 79 integration and Phase 80 physics validation.
+
+Preserve all previous phases (1–80). Validate, repair and integrate existing systems. Do not rebuild working systems or replace real functionality with fake demonstrations.
+
+1. COMPLETE AI SYSTEM AUDIT
+
+Inspect every AI-related feature in UrbanVerse.
+
+Identify:
+
+- Fully functional AI systems.
+- Partially functional systems.
+- Rule-based simulations.
+- Placeholder features.
+- Broken integrations.
+- Features requiring external APIs or credentials.
+
+Create an accurate AI functionality report.
+
+Do not label ordinary scripted behaviour as advanced AI.
+
+2. NPC INTELLIGENCE VALIDATION
+
+Test:
+
+- NPC navigation.
+- Daily schedules.
+- Occupations.
+- Home and workplace routines.
+- Social interactions.
+- Relationships.
+- Memory.
+- Player recognition.
+- Context-aware reactions.
+- Environmental awareness.
+- Crowd behaviour.
+- NPC decision-making.
+
+NPCs should respond appropriately to nearby events and player interactions.
+
+Preserve the intended 600,000 NPC identity target using detailed nearby simulation and efficient distant population simulation.
+
+3. NPC CONVERSATION AND DIALOGUE
+
+Validate:
+
+- NPC dialogue.
+- Context-aware responses.
+- Conversation continuity.
+- Character-specific personalities.
+- Dialogue choices.
+- Relationship consequences.
+- Conversation termination.
+- Dialogue animations.
+- Facial expressions.
+- Lip-sync where supported.
+
+Avoid identical generic dialogue for every NPC.
+
+4. VOICE CONVERSATION SYSTEM
+
+Inspect the microphone-based player-to-NPC conversation feature.
+
+Validate:
+
+- Microphone permission handling.
+- Speech recognition.
+- Speech-to-text.
+- Dialogue context.
+- AI response generation.
+- Text-to-speech.
+- NPC voice output.
+- Conversation interruption.
+- Network failure handling.
+- Privacy-conscious microphone controls.
+
+IMPORTANT:
+Real voice conversations require working speech recognition, an AI response provider and speech synthesis.
+
+If API credentials or external services are missing, build or repair the provider integration interface where possible and clearly report what remains unavailable.
+
+Do not pretend voice conversations work if only text or scripted responses are implemented.
+
+5. STORY AND MISSION VALIDATION
+
+Validate:
+
+- Main story.
+- Chapters.
+- Missions.
+- Mission objectives.
+- Character interactions.
+- Story progression.
+- Mission rewards.
+- Mission failures.
+- Mission completion.
+- Story consequences.
+- Hidden endings.
+- Multiple ending conditions.
+
+Check that story progress remains consistent after saving, loading and restarting.
+
+Do not expose hidden endings as a visible checklist.
+
+6. GAMEPLAY SYSTEM VALIDATION
+
+Test:
+
+- Player movement.
+- Interactions.
+- Vehicle gameplay.
+- Vehicle ownership.
+- Property ownership.
+- Jobs.
+- Economy.
+- Banking.
+- Purchases.
+- Mission rewards.
+- Reputation.
+- Law and civic systems.
+- World events.
+- Fast travel.
+- Map navigation.
+
+Verify that actions produce the correct persistent results.
+
+7. ANIMAL INTELLIGENCE VALIDATION
+
+Validate:
+
+- Animal movement.
+- Species-specific behaviour.
+- Feeding.
+- Resting.
+- Migration.
+- Group behaviour.
+- Habitat selection.
+- Environmental reactions.
+- Land, air and marine behaviour.
+
+Preserve the intended 200,000 animal identity target through efficient population simulation and LOD.
+
+8. WORLD EVENT AND DYNAMIC SYSTEM VALIDATION
+
+Test:
+
+- Time-dependent events.
+- Weather-dependent events.
+- NPC schedule changes.
+- Regional activities.
+- Dynamic business activity.
+- Environmental reactions.
+- Story-related events.
+- Population simulation.
+
+Ensure world events do not generate contradictory or duplicated states.
+
+9. AI SYSTEM PERFORMANCE
+
+Inspect:
+
+- AI update frequency.
+- NPC decision workload.
+- Pathfinding.
+- Dialogue processing.
+- Memory usage.
+- Background simulation.
+- Entity LOD.
+- Network requests.
+- API failures.
+- Response latency.
+
+Use appropriate simulation levels based on distance and relevance.
+
+10. AI AND GAMEPLAY AUTOMATED TESTING
+
+Create repeatable tests covering:
+
+- NPC navigation.
+- NPC schedules.
+- NPC interaction.
+- Dialogue context.
+- Voice-service availability.
+- Mission progression.
+- Story persistence.
+- Hidden ending conditions.
+- Economy transactions.
+- Property ownership.
+- Vehicle interactions.
+- Animal behaviour.
+- World events.
+- Save and load.
+
+Record actual results, including failures.
+
+11. REPAIR AND INTEGRATION
+
+Fix verified problems discovered during testing.
+
+Prioritise:
+
+1. Broken gameplay functionality.
+2. Incorrect persistent data.
+3. NPC navigation and interaction failures.
+4. Mission and story progression bugs.
+5. AI service integration failures.
+6. Performance problems.
+7. UI and gameplay inconsistencies.
+
+Preserve working features while repairing specific failures.
+
+12. STRICT DEVELOPMENT RULES
+
+- Preserve Phases 1–80.
+- Inspect before modifying.
+- Do not rebuild working AI systems.
+- Do not claim scripted systems are advanced AI.
+- Do not fabricate successful voice integration.
+- Do not expose hidden story endings.
+- Do not remove existing gameplay features.
+- Do not begin Phase 82.
+- Do not deploy the project.
+- Do not modify Firebase permissions.
+- Do not delete unrelated files.
+- Report actual test results and unresolved dependencies.
+
+FINAL ACCEPTANCE CRITERIA
+
+UrbanVerse must have validated AI and gameplay systems with working NPC interactions, consistent story progression, reliable gameplay persistence and clearly documented external service dependencies.
+
+Provide:
+
+1. AI functionality audit.
+2. NPC intelligence results.
+3. Dialogue and conversation results.
+4. Voice system status.
+5. Story and mission test results.
+6. Gameplay validation results.
+7. Animal intelligence results.
+8. Performance measurements.
+9. Tests passed and failed.
+10. Files modified.
+11. Remaining bugs and dependencies.
+
+Clearly classify every major feature as FUNCTIONAL, PARTIALLY FUNCTIONAL, SIMULATED, BROKEN or NOT IMPLEMENTED.
+
+Do not claim untested functionality.URBANVERSE — PHASE 82
+
+COMPLETE DESKTOP AND MOBILE OPTIMISATION
+
+Continue development of the existing UrbanVerse project.
+
+Implement PHASE 82: COMPLETE DESKTOP AND MOBILE OPTIMISATION.
+
+IMPORTANT:
+Inspect the complete project architecture, Phase 79 integration results, Phase 80 physics validation and Phase 81 AI validation before making changes.
+
+Preserve all previous phases (1–81). Optimise the existing game without removing world content, gameplay systems or visual features.
+
+1. DEVICE DETECTION AND HARDWARE CAPABILITIES
+
+Implement reliable device capability detection.
+
+Identify:
+
+- Mobile phones.
+- Tablets.
+- Laptops.
+- Desktop computers.
+- Available GPU capabilities.
+- WebGL capabilities.
+- Screen resolution.
+- Available memory where exposed.
+- Browser capabilities.
+- Touch input.
+- Keyboard and mouse input.
+- Gamepad support where available.
+
+Do not rely only on user-agent detection.
+
+2. ADAPTIVE GRAPHICS SYSTEM
+
+Create automatic graphics quality profiles:
+
+- Low.
+- Medium.
+- High.
+- Ultra.
+- Custom.
+
+Adjust:
+
+- Render resolution.
+- Texture quality.
+- Shadow quality.
+- Reflection quality.
+- Anti-aliasing.
+- Ambient occlusion.
+- Particle density.
+- Water quality.
+- Cloud quality.
+- Vegetation LOD.
+- Draw distance.
+
+Allow users to select graphics quality manually in Settings.
+
+Do not force low graphics on capable devices.
+
+3. ANDROID AND MOBILE OPTIMISATION
+
+Optimise specifically for Android browsers.
+
+Improve:
+
+- Touch input responsiveness.
+- Mobile rendering.
+- GPU workload.
+- Texture memory.
+- Shader complexity.
+- Particle rendering.
+- World streaming.
+- Background simulation.
+- Memory usage.
+- Battery efficiency.
+
+Support different mobile screen sizes and aspect ratios.
+
+Ensure the game interface fits the screen without requiring unnecessary zooming.
+
+4. DESKTOP OPTIMISATION
+
+Improve desktop performance.
+
+Support:
+
+- High-resolution displays.
+- Larger rendering distances.
+- Higher-quality shadows.
+- Better reflections.
+- More detailed vegetation.
+- Higher texture quality.
+- Improved anti-aliasing.
+- Responsive keyboard and mouse controls.
+
+Use available hardware capabilities without creating unnecessary GPU workload.
+
+5. RESPONSIVE USER INTERFACE
+
+Optimise the complete interface for mobile and desktop.
+
+Validate:
+
+- Main menu.
+- Settings.
+- World map.
+- Navigation.
+- Interaction prompts.
+- Dialogue.
+- Inventory.
+- Economy interfaces.
+- Mission notifications.
+- Vehicle controls.
+- Mobile control layout.
+
+Keep the main HUD minimal.
+
+Ensure buttons remain accessible and correctly sized on touchscreens.
+
+6. MOBILE CONTROL SYSTEM
+
+Validate and improve:
+
+- Virtual joystick.
+- Movement controls.
+- Camera movement.
+- Jump and interaction buttons.
+- Vehicle steering.
+- Acceleration.
+- Braking.
+- Aircraft controls.
+- Boat controls.
+- Touch sensitivity.
+
+Allow control customisation through Settings where supported.
+
+Prevent accidental input overlap.
+
+7. DESKTOP CONTROL SYSTEM
+
+Validate:
+
+- Keyboard movement.
+- Mouse camera control.
+- Mouse interaction.
+- Vehicle keyboard controls.
+- Aircraft controls.
+- Key binding consistency.
+- Input focus.
+- Pause and resume.
+
+Ensure keyboard and mouse input does not conflict with UI interaction.
+
+8. WORLD STREAMING OPTIMISATION
+
+Improve:
+
+- Terrain chunk loading.
+- Building loading.
+- NPC streaming.
+- Animal streaming.
+- Vehicle streaming.
+- Vegetation LOD.
+- Asset loading.
+- Memory cleanup.
+- Background simulation.
+
+Prioritise nearby objects while keeping distant simulation active at an appropriate level.
+
+Prevent visible loading gaps and sudden pop-in wherever practical.
+
+9. MEMORY AND RESOURCE MANAGEMENT
+
+Inspect:
+
+- GPU memory.
+- JavaScript heap.
+- Texture memory.
+- Geometry memory.
+- Audio resources.
+- Shader resources.
+- Event listeners.
+- WebGL resources.
+- Temporary objects.
+- Particle pools.
+
+Ensure unused resources are properly disposed of.
+
+Fix memory leaks and repeated asset loading.
+
+10. NETWORK AND DATA OPTIMISATION
+
+Improve:
+
+- Asset loading.
+- Compression.
+- Caching.
+- Loading priorities.
+- Network request handling.
+- Save and load operations.
+- Firebase authentication.
+- Cloud save reliability.
+
+Preserve the existing Firebase Authentication and Cloud Save architecture.
+
+Do not introduce unnecessary backend services.
+
+11. PERFORMANCE MONITORING
+
+Create or improve a development-only performance monitor.
+
+Measure:
+
+- FPS.
+- Frame time.
+- Draw calls.
+- Triangle count.
+- Memory usage where available.
+- Active chunks.
+- Visible objects.
+- NPC simulation workload.
+- Physics workload.
+- Loading time.
+
+Keep development diagnostics out of the normal player HUD.
+
+12. ADAPTIVE PERFORMANCE
+
+Implement safe adaptive quality adjustments.
+
+For example:
+
+- Reduce distant detail when performance drops.
+- Adjust shadow resolution.
+- Adjust reflection update frequency.
+- Reduce distant particle density.
+- Adapt rendering resolution when supported.
+
+Avoid repeatedly switching quality settings.
+
+Do not remove important gameplay functionality to maintain FPS.
+
+13. TESTING AND VALIDATION
+
+Test across:
+
+- Android low-end devices.
+- Android mid-range devices.
+- Android high-end devices.
+- Tablets.
+- Windows laptops.
+- Desktop computers.
+- Different screen resolutions.
+- Different browser sizes.
+- Touch input.
+- Keyboard and mouse input.
+
+Record actual FPS, frame time, memory usage, loading times and device-specific problems.
+
+Do not invent hardware test results for devices that are unavailable.
+
+14. STRICT DEVELOPMENT RULES
+
+- Preserve Phases 1–81.
+- Do not reduce world size.
+- Do not delete locations.
+- Do not remove NPCs, animals or vehicles.
+- Do not replace real systems with simplified placeholders.
+- Do not force identical graphics settings on every device.
+- Do not begin Phase 83.
+- Do not deploy the project.
+- Do not modify Firebase permissions.
+- Do not delete unrelated files.
+- Fix regressions introduced by this phase.
+- Report actual performance measurements.
+
+FINAL ACCEPTANCE CRITERIA
+
+UrbanVerse must provide responsive mobile and desktop gameplay with adaptive graphics, reliable controls, efficient world streaming, stable resource management and measurable performance improvements.
+
+Provide:
+
+1. Device detection results.
+2. Graphics quality profiles.
+3. Android optimisation results.
+4. Desktop optimisation results.
+5. UI responsiveness results.
+6. Control testing results.
+7. World streaming results.
+8. Memory and resource results.
+9. FPS and frame-time measurements.
+10. Tests passed and failed.
+11. Files modified.
+12. Known device limitations.
+
+Clearly distinguish devices actually tested from devices not available for testing.URBANVERSE — PHASE 83
+
+COMPLETE WORLD PERFORMANCE AND STRESS TESTING
+
+Continue development of the existing UrbanVerse project.
+
+Implement PHASE 83: COMPLETE WORLD PERFORMANCE AND STRESS TESTING.
+
+IMPORTANT:
+Inspect the results of Phases 79–82 before beginning.
+
+This phase focuses on measuring, stress-testing, identifying bottlenecks and fixing verified performance problems across the entire game.
+
+Preserve all previous phases (1–82). Do not reduce the world size or delete features to hide performance problems.
+
+1. COMPLETE PERFORMANCE AUDIT
+
+Inspect the entire game for:
+
+- CPU workload.
+- GPU workload.
+- FPS.
+- Frame time.
+- Draw calls.
+- Triangle count.
+- Memory usage.
+- JavaScript heap.
+- Texture memory.
+- Shader compilation.
+- Network requests.
+- Asset loading.
+- Physics calculations.
+- NPC simulation.
+- Animal simulation.
+- Vehicle simulation.
+- Audio processing.
+
+Identify the most expensive systems.
+
+2. LARGE-SCALE WORLD STRESS TEST
+
+Test the complete UrbanVerse world, including all 17 locations.
+
+Test:
+
+- Large cities.
+- Dense buildings.
+- Residential districts.
+- Industrial areas.
+- Forests.
+- Mountains.
+- Beaches.
+- Airports.
+- Harbours.
+- Roads and highways.
+- Oceans and lakes.
+
+Verify performance while travelling between distant locations.
+
+3. NPC POPULATION STRESS TEST
+
+Test the intended 600,000 NPC identity system.
+
+Measure:
+
+- Active nearby NPCs.
+- Medium-distance NPCs.
+- Background population simulation.
+- Pathfinding workload.
+- Daily schedule updates.
+- Social interactions.
+- Memory consumption.
+- NPC streaming.
+- Duplicate entity prevention.
+
+Do not render all 600,000 NPCs simultaneously.
+
+Use efficient spatial simulation and LOD.
+
+4. ANIMAL POPULATION STRESS TEST
+
+Test the intended 200,000 animal identity system.
+
+Validate:
+
+- Land animal simulation.
+- Flying animal simulation.
+- Marine animal simulation.
+- Habitat updates.
+- Migration.
+- Group behaviour.
+- Background population simulation.
+- Nearby detailed animation.
+- LOD transitions.
+
+Measure the actual workload rather than assuming every animal is continuously active.
+
+5. VEHICLE AND TRAFFIC STRESS TEST
+
+Test:
+
+- Large vehicle counts.
+- Dense city traffic.
+- Highway traffic.
+- Public transportation.
+- Aircraft.
+- Boats and ships.
+- Vehicle physics.
+- Vehicle collisions.
+- Traffic AI.
+- Vehicle streaming.
+- Sound and animation workload.
+
+Check for frame-time spikes during busy traffic conditions.
+
+6. GRAPHICS AND RENDERING STRESS TEST
+
+Test:
+
+- High building density.
+- Long viewing distances.
+- Shadows.
+- Reflections.
+- Water rendering.
+- Weather effects.
+- Rain particles.
+- Clouds.
+- Vegetation.
+- Lighting.
+- Underwater rendering.
+- Day/night transitions.
+
+Identify GPU bottlenecks and excessive overdraw.
+
+7. WORLD STREAMING STRESS TEST
+
+Test:
+
+- Rapid movement between locations.
+- Fast travel.
+- Chunk loading.
+- Chunk unloading.
+- Asset loading.
+- Background simulation.
+- Repeated visits.
+- World boundary transitions.
+- Memory cleanup.
+
+Prevent missing terrain, duplicate buildings, disappearing objects and loading deadlocks.
+
+8. LONG-DURATION STABILITY TEST
+
+Run extended sessions where practical.
+
+Check for:
+
+- Memory leaks.
+- Increasing memory usage.
+- Repeated asset loading.
+- Unreleased WebGL resources.
+- Event listener accumulation.
+- Audio resource leaks.
+- Physics instability.
+- Save failures.
+- Gradual FPS deterioration.
+
+Record the duration and conditions of every test.
+
+9. DEVICE-SPECIFIC STRESS TESTING
+
+Test available devices and browser environments.
+
+Include:
+
+- Low-end Android.
+- Mid-range Android.
+- High-end Android.
+- Tablets.
+- Windows laptops.
+- Desktop computers.
+
+Measure:
+
+- Average FPS.
+- Minimum FPS.
+- Frame-time spikes.
+- Memory usage.
+- Loading time.
+- Battery and thermal behaviour where measurable.
+
+Clearly identify devices that were not physically available for testing.
+
+10. AUTOMATED PERFORMANCE BENCHMARKS
+
+Create repeatable benchmark scenarios.
+
+Include:
+
+- Empty open terrain.
+- Dense city streets.
+- Heavy traffic.
+- Crowded public areas.
+- Forest environments.
+- Mountain environments.
+- Ocean environments.
+- Storm weather.
+- Large-scale world travel.
+- Extended gameplay.
+
+Record benchmark results before and after each optimisation.
+
+11. PERFORMANCE REPAIR
+
+Fix verified bottlenecks using appropriate techniques:
+
+- Instanced rendering.
+- Frustum culling.
+- Occlusion culling.
+- LOD.
+- Spatial partitioning.
+- Efficient asset loading.
+- Shader optimisation.
+- Particle pooling.
+- Physics scheduling.
+- Background simulation.
+- Memory cleanup.
+- Resource disposal.
+- Reduced unnecessary updates.
+
+Do not blindly reduce visual quality or remove features.
+
+12. PERFORMANCE REPORT
+
+Provide a measurable report containing:
+
+- Average FPS.
+- Minimum FPS.
+- Frame time.
+- Draw calls.
+- Triangle count.
+- Memory usage.
+- Active chunks.
+- Active NPCs.
+- Active animals.
+- Active vehicles.
+- Asset loading time.
+- Long-session stability.
+
+Compare results before and after optimisation wherever baseline measurements exist.
+
+13. STRICT DEVELOPMENT RULES
+
+- Preserve Phases 1–82.
+- Preserve the complete intended world scale.
+- Do not delete locations.
+- Do not reduce population targets.
+- Do not remove vehicles or gameplay systems.
+- Do not fake benchmark results.
+- Do not claim untested devices were tested.
+- Do not begin Phase 84.
+- Do not deploy the project.
+- Do not modify Firebase permissions.
+- Do not delete unrelated files.
+- Fix regressions introduced by this phase.
+
+FINAL ACCEPTANCE CRITERIA
+
+UrbanVerse must have undergone repeatable performance and stress testing across its major world systems, with documented bottlenecks and verified improvements.
+
+Provide:
+
+1. Full performance audit.
+2. World stress-test results.
+3. NPC stress-test results.
+4. Animal stress-test results.
+5. Vehicle and traffic results.
+6. Graphics performance results.
+7. World streaming results.
+8. Long-duration stability results.
+9. Device-specific benchmark results.
+10. Before-and-after measurements.
+11. Tests passed and failed.
+12. Files modified.
+13. Remaining performance limitations.
+
+Clearly separate measured results, estimates and untested scenarios. Never invent successful benchmarks.URBANVERSE — PHASE 84
+
+COMPLETE SAVE, STABILITY AND COMPATIBILITY TESTING
+
+Continue development of the existing UrbanVerse project.
+
+Implement PHASE 84: COMPLETE SAVE, STABILITY AND COMPATIBILITY TESTING.
+
+IMPORTANT:
+Inspect the complete save architecture, Firebase Authentication, Cloud Save, local persistence, world state, Phase 79 integration, Phase 80 physics validation, Phase 81 AI validation, Phase 82 optimisation and Phase 83 stress-test results.
+
+Preserve all previous phases (1–83).
+
+This phase must make player data reliable, prevent accidental progress loss, validate compatibility and repair verified stability problems.
+
+1. COMPLETE SAVE SYSTEM AUDIT
+
+Inspect all persistent player data.
+
+Include:
+
+- Player profile.
+- Character appearance.
+- Character progression.
+- Story progress.
+- Mission progress.
+- Story choices.
+- Hidden ending conditions.
+- Money and economy.
+- Bank balance.
+- Properties.
+- Vehicle ownership.
+- Vehicle customisation.
+- Inventory.
+- Player statistics.
+- Reputation.
+- Achievements.
+- World time.
+- Settings.
+- Other existing persistent gameplay data.
+
+Identify missing, duplicated, outdated or incorrectly saved fields.
+
+2. LOCAL SAVE SYSTEM
+
+Validate the existing local persistence system.
+
+Implement or repair:
+
+- Reliable local saves.
+- Automatic save triggers.
+- Manual save where supported.
+- Save timestamps.
+- Data validation.
+- Save version identification.
+- Corruption detection.
+- Safe save replacement.
+- Recovery from interrupted saves.
+
+Do not assume browser storage is permanent or unlimited.
+
+Handle unavailable storage and quota errors gracefully.
+
+3. FIREBASE CLOUD SAVE INTEGRATION
+
+Preserve the existing Firebase Authentication and Cloud Save architecture.
+
+Validate:
+
+- User authentication.
+- Player account identification.
+- Cloud save creation.
+- Cloud save updates.
+- Cloud save retrieval.
+- Save timestamps.
+- Data consistency.
+- Network failure handling.
+- Authentication expiration.
+- Conflict detection.
+- Cloud save recovery.
+
+Do not introduce unnecessary backend services.
+
+Do not perform Firebase administrative deployment or permission changes.
+
+4. SAVE SYNCHRONISATION
+
+Implement reliable local and cloud synchronisation.
+
+Handle:
+
+- First-time player accounts.
+- Returning players.
+- Offline gameplay.
+- Reconnection.
+- Pending saves.
+- Multiple devices.
+- Conflicting save versions.
+- Interrupted synchronisation.
+
+Use clear conflict-resolution rules.
+
+Never silently overwrite newer valid player progress with older data.
+
+5. SAVE SECURITY AND VALIDATION
+
+Validate incoming and outgoing save data.
+
+Implement:
+
+- Schema validation.
+- Data type validation.
+- Range checks.
+- Version checks.
+- Malformed data handling.
+- Unexpected field handling.
+- Safe parsing.
+- Corruption detection.
+
+Do not trust client-side values for important account or progression decisions without appropriate validation.
+
+6. SAVE MIGRATION AND BACKWARD COMPATIBILITY
+
+Implement a safe save migration system.
+
+Support:
+
+- Older save versions.
+- New save versions.
+- Missing optional fields.
+- Deprecated fields.
+- Schema changes.
+- Default values.
+- Migration validation.
+
+Preserve existing player progress when the game is updated.
+
+Do not reset existing saves during migration.
+
+7. CRASH AND INTERRUPTION RECOVERY
+
+Test recovery after:
+
+- Browser refresh.
+- Browser closure.
+- Unexpected tab termination.
+- Network disconnection.
+- Cloud save failure.
+- Interrupted save operations.
+- Device restart where testing is available.
+- Game session interruption.
+
+Restore the latest valid save without duplicating transactions or progression.
+
+8. GAME STABILITY VALIDATION
+
+Test:
+
+- Long gameplay sessions.
+- Repeated world loading.
+- Repeated location transitions.
+- Fast travel.
+- Character interactions.
+- Vehicle entry and exit.
+- NPC simulation.
+- Animal simulation.
+- Weather changes.
+- Day/night transitions.
+- Mission progression.
+- Save and load cycles.
+
+Fix memory leaks, state corruption and unexpected crashes.
+
+9. BROWSER AND DEVICE COMPATIBILITY
+
+Validate the game across supported environments.
+
+Include:
+
+- Android Chrome.
+- Other supported Android browsers.
+- Windows Chrome.
+- Microsoft Edge.
+- Firefox where supported.
+- Desktop screen sizes.
+- Tablet screen sizes.
+- Mobile portrait and landscape layouts.
+
+Test:
+
+- WebGL support.
+- Audio permissions.
+- Microphone permissions.
+- Touch input.
+- Keyboard and mouse input.
+- Browser storage.
+- Firebase authentication.
+- Cloud saving.
+- Screen resizing.
+
+Clearly identify unsupported browser features.
+
+10. PWA AND INSTALLATION VALIDATION
+
+If the existing project supports PWA installation, verify:
+
+- Web app manifest.
+- App icons.
+- Installation prompt.
+- Installed application launch.
+- Offline fallback.
+- Cache versioning.
+- Asset updates.
+- Service worker behaviour.
+
+Do not introduce a PWA system if it conflicts with the existing architecture.
+
+11. DATA RECOVERY AND DIAGNOSTICS
+
+Create a development-only diagnostic report showing:
+
+- Save status.
+- Last successful local save.
+- Last successful cloud save.
+- Pending synchronisation.
+- Save version.
+- Migration status.
+- Storage errors.
+- Authentication status.
+- Recovery events.
+
+Keep technical diagnostics out of the normal player HUD.
+
+12. AUTOMATED TESTING
+
+Create repeatable tests for:
+
+- New player save.
+- Existing player save.
+- Local save and load.
+- Cloud save and load.
+- Offline save.
+- Reconnection.
+- Save conflict.
+- Interrupted save.
+- Corrupted save.
+- Migration.
+- Recovery.
+- Authentication expiration.
+- Cross-device synchronisation.
+- Browser compatibility.
+
+Record actual results.
+
+13. STRICT DEVELOPMENT RULES
+
+- Preserve Phases 1–83.
+- Preserve existing player data.
+- Never reset all player saves for testing.
+- Use isolated test accounts and test data.
+- Do not silently overwrite newer saves.
+- Do not remove existing gameplay features.
+- Do not replace real cloud saving with fake local-only saving.
+- Do not begin Phase 85.
+- Do not deploy the project.
+- Do not modify Firebase permissions.
+- Do not delete unrelated files.
+- Fix regressions introduced by this phase.
+- Report actual test results and remaining dependencies.
+
+FINAL ACCEPTANCE CRITERIA
+
+UrbanVerse must have reliable local and cloud persistence, safe save migration, recovery from interrupted sessions and documented compatibility across supported devices and browsers.
+
+Provide:
+
+1. Save architecture audit.
+2. Local save test results.
+3. Firebase cloud save results.
+4. Synchronisation results.
+5. Save security and validation results.
+6. Migration results.
+7. Recovery test results.
+8. Browser compatibility results.
+9. PWA results where applicable.
+10. Tests passed and failed.
+11. Files modified.
+12. Known limitations.
+
+Clearly classify each feature as FUNCTIONAL, PARTIALLY FUNCTIONAL, SIMULATED, BROKEN or NOT IMPLEMENTED.
+
+Do not claim untested functionality.URBANVERSE — PHASE 85
+
+FINAL RELEASE PREPARATION
+
+Continue development of the existing UrbanVerse project.
+
+Implement PHASE 85: URBANVERSE FINAL RELEASE PREPARATION.
+
+This is the final phase of the original 85-phase development roadmap.
+
+IMPORTANT:
+Inspect the complete project and verify the actual implementation status of Phases 1–84 before making changes.
+
+Do not assume that a phase is complete merely because its development prompt was issued.
+
+The objective is to prepare a stable, integrated, tested and release-ready version of UrbanVerse.
+
+1. COMPLETE PROJECT AUDIT
+
+Inspect the entire project:
+
+- All 17 world locations.
+- Roads, highways and transportation.
+- NPC population and intelligence.
+- Animal ecosystem.
+- Buildings and interiors.
+- Character movement and animation.
+- Vehicle systems.
+- Ocean, rivers and lakes.
+- Sky and weather.
+- Sound and sound effects.
+- Dialogue and AI interaction.
+- Story missions and endings.
+- Economy and properties.
+- Physics and gameplay.
+- Local and cloud saves.
+- Desktop and mobile controls.
+
+Classify each system as:
+FUNCTIONAL, PARTIALLY FUNCTIONAL, SIMULATED, BROKEN or NOT IMPLEMENTED.
+
+2. COMPLETE SYSTEM INTEGRATION
+
+Verify that all major systems work together.
+
+Test:
+
+- Player movement across the entire world.
+- NPCs interacting with the environment.
+- Animals behaving within their habitats.
+- Vehicles using the transportation network.
+- Weather affecting the environment.
+- Day/night transitions.
+- Mission progression.
+- Character relationships.
+- Economy and property ownership.
+- Sound and animation synchronization.
+- Save and load integration.
+
+Fix integration errors without removing existing features.
+
+3. COMPLETE GAMEPLAY VALIDATION
+
+Test the complete player experience:
+
+- New game.
+- Character creation.
+- World exploration.
+- Character interactions.
+- Vehicle interactions.
+- Shops and businesses.
+- Properties.
+- Missions.
+- Story progression.
+- Player choices.
+- Ending conditions.
+- Save and load.
+- Returning player experience.
+
+Verify that the game can be played from beginning to end wherever the necessary content is implemented.
+
+4. STORY AND ENDING VALIDATION
+
+Inspect the complete campaign.
+
+Verify:
+
+- All implemented chapters.
+- Mission prerequisites.
+- Character relationships.
+- Player choices.
+- Consequence tracking.
+- Hidden ending conditions.
+- Ending accessibility.
+- Story continuity.
+- Mission completion persistence.
+
+Keep hidden endings undisclosed in the normal player interface.
+
+Do not expose internal ending conditions to players.
+
+5. FINAL GRAPHICS AND AUDIO QUALITY
+
+Check:
+
+- Building models.
+- Character models.
+- Facial animations.
+- Vehicle models.
+- Vehicle interiors.
+- Vegetation.
+- Water.
+- Sky.
+- Lighting.
+- Shadows.
+- Reflections.
+- Weather.
+- Environmental sound.
+- Vehicle sound.
+- NPC dialogue.
+- Animation synchronization.
+
+Fix visual and audio defects without unnecessarily increasing performance costs.
+
+6. FINAL DESKTOP AND MOBILE EXPERIENCE
+
+Validate:
+
+- Android phones.
+- Android tablets.
+- Windows laptops.
+- Desktop computers.
+- Keyboard and mouse.
+- Touchscreen controls.
+- Landscape and portrait behaviour where supported.
+- Graphics settings.
+- Audio settings.
+- Camera sensitivity.
+- Accessibility settings.
+
+Keep the mobile interface usable and uncluttered.
+
+7. FINAL PERFORMANCE AND STABILITY CHECK
+
+Review Phase 83 results.
+
+Verify:
+
+- FPS and frame-time stability.
+- Memory usage.
+- World streaming.
+- Asset loading.
+- NPC and animal simulation.
+- Vehicle performance.
+- Physics stability.
+- Browser compatibility.
+- Long-session stability.
+- Save reliability.
+
+Do not invent benchmark results or claim unavailable devices were tested.
+
+8. FINAL SECURITY AND SAVE VALIDATION
+
+Review:
+
+- Firebase Authentication.
+- Cloud Save.
+- Local persistence.
+- Player data validation.
+- Save migration.
+- Session recovery.
+- Authentication failures.
+- Network interruptions.
+- Data synchronisation.
+
+Do not expose API keys, credentials, private configuration or sensitive player data.
+
+Do not perform Firebase administrative deployment or permission changes.
+
+9. USER INTERFACE AND PRESENTATION
+
+Polish the complete player experience.
+
+Verify:
+
+- Main menu.
+- Loading screen.
+- Settings.
+- Pause menu.
+- Map and navigation.
+- Interaction prompts.
+- Mission notifications.
+- Dialogue interface.
+- Save notifications.
+- Error messages.
+- Game credits.
+
+Keep the main HUD minimal.
+
+Do not add unnecessary catalogues, dashboards or permanent information panels.
+
+10. FINAL BUG FIXING
+
+Identify and fix:
+
+- Critical crashes.
+- Broken controls.
+- Missing assets.
+- Incorrect collisions.
+- Broken missions.
+- Save failures.
+- Audio failures.
+- Rendering problems.
+- UI defects.
+- Compatibility problems.
+- Integration regressions.
+
+Prioritise critical issues before minor visual improvements.
+
+11. RELEASE BUILD PREPARATION
+
+Prepare a production-ready build for the existing hosting architecture.
+
+Check:
+
+- Production build configuration.
+- Asset paths.
+- File organisation.
+- Loading performance.
+- Error handling.
+- Browser console.
+- WebGL compatibility.
+- PWA configuration where applicable.
+- Version identification.
+- Release notes.
+- Credits.
+
+Do not publish or deploy automatically.
+
+Prepare the build and report the exact deployment requirements.
+
+12. FINAL RELEASE REPORT
+
+Provide a complete report containing:
+
+1. Project audit.
+2. Implemented systems.
+3. Partially implemented systems.
+4. Known limitations.
+5. Critical bugs fixed.
+6. Remaining bugs.
+7. Performance results.
+8. Compatibility results.
+9. Save-system results.
+10. Automated test results.
+11. Files modified.
+12. Production build status.
+13. Deployment requirements.
+
+Clearly distinguish tested functionality from untested functionality.
+
+STRICT FINAL RULES
+
+- Preserve all existing working features.
+- Do not reset player progress.
+- Do not delete world locations.
+- Do not reduce the intended world scale.
+- Do not replace real systems with fake placeholders.
+- Do not fabricate successful test results.
+- Do not expose hidden story endings.
+- Do not modify Firebase permissions.
+- Do not deploy without explicit approval.
+- Do not delete unrelated files.
+
+FINAL ACCEPTANCE CRITERIA
+
+UrbanVerse must have a verified production build, documented system status, completed integration checks and a clear release-readiness report.
+
+If critical issues remain, identify them honestly instead of declaring the game fully complete.
+
+At the end, provide:
+
+PROJECT: URBANVERSE
+
+ROADMAP: ORIGINAL 85 PHASES
+
+STATUS: FINAL RELEASE PREPARATION
+
+RELEASE READINESS: READY, CONDITIONALLY READY or NOT READY.
+
+Do not claim that UrbanVerse is fully finished unless the evidence supports that conclusion. Please do it

@@ -1,0 +1,968 @@
+ PHASE 91 — ADVANCED HUMAN SOCIAL BEHAVIOUR AND EMOTIONAL INTELLIGENCE
+
+Main Objective
+
+Develop a realistic NPC social intelligence system for UrbanVerse. NPCs should respond naturally to their surroundings, remember important interactions, build relationships and display context-appropriate emotional behaviour.
+
+1. Emotional Simulation
+
+Create a configurable emotional-state system with variables such as:
+
+- Happiness
+- Stress
+- Trust
+- Fear
+- Curiosity
+- Frustration
+- Confidence
+- Fatigue
+
+Emotional states must change gradually according to events and circumstances. Avoid random, unrealistic emotional changes.
+
+2. NPC Relationship System
+
+Implement relationships between NPCs:
+
+- Friendship
+- Family relationships
+- Workplace relationships
+- Trust and respect
+- Familiarity
+- Rivalries
+- Social connections
+
+Relationships should develop through repeated interactions and persist between sessions where appropriate.
+
+3. Social Awareness
+
+NPCs should recognise and respond to:
+
+- Nearby people
+- Familiar characters
+- Player behaviour
+- Current activities
+- Environmental conditions
+- Important recent events
+- Their current location and social situation
+
+4. Natural Social Behaviour
+
+Implement behaviours such as:
+
+- Greeting familiar people
+- Starting conversations
+- Responding to questions
+- Helping others
+- Cooperating in groups
+- Avoiding uncomfortable situations
+- Reacting to unexpected events
+- Participating in public activities
+- Returning to normal routines after interruptions
+
+5. Facial and Body Language Integration
+
+Connect the social system with Phases 86–90:
+
+- Appropriate facial expressions
+- Eye contact and gaze direction
+- Hand gestures
+- Head movements
+- Body posture
+- Natural conversation animations
+- Emotion-related movement changes
+
+Expressions and gestures must match the NPC's simulated emotional state.
+
+6. Intelligent Dialogue
+
+Integrate with the existing dialogue architecture.
+
+NPC conversations should consider:
+
+- Character identity
+- Relationship with the speaker
+- Recent interactions
+- Current emotional state
+- Conversation context
+- Location and ongoing activity
+
+Prevent repetitive dialogue and inappropriate responses. Use existing voice functionality if it is genuinely configured; otherwise retain text dialogue with a clearly defined voice integration interface.
+
+7. Social Memory
+
+Create a lightweight memory system that stores important interactions, relationship changes and relevant events.
+
+Requirements:
+
+- Persistent important memories
+- Bounded memory size
+- Duplicate-event prevention
+- Controlled memory updates
+- No unlimited history storage
+- Consistent character behaviour after loading a saved game
+
+8. Group Behaviour
+
+Develop realistic group interactions:
+
+- Friends meeting
+- Family gatherings
+- Workplace discussions
+- People socialising in public places
+- Group conversations
+- Coordinated activities
+- NPCs joining or leaving conversations naturally
+
+9. Population Performance
+
+UrbanVerse targets 600,000 NPC identities.
+
+Do not render or run detailed social AI for all 600,000 NPCs simultaneously.
+
+Use:
+
+- Full social simulation for nearby active NPCs
+- Simplified simulation for medium-distance NPCs
+- Statistical background simulation for distant populations
+- Spatial partitioning and controlled update frequencies
+- Efficient relationship and memory storage
+
+10. Testing and Validation
+
+Test:
+
+- NPC relationship consistency
+- Emotional transitions
+- Conversation relevance
+- Facial expression synchronisation
+- Group interactions
+- Memory persistence
+- Save and reload behaviour
+- NPC performance at different population densities
+- Mobile and desktop compatibility
+
+Fix detected problems without removing existing features.
+
+11. Strict Project Protection
+
+Before implementation, inspect the existing codebase and Phases 86–90.
+
+Preserve:
+
+- Existing cities and environments
+- Existing NPC identities
+- Existing character models
+- Existing animations
+- Existing missions and storylines
+- Existing save systems
+- Existing Three.js architecture
+- Existing Firebase authentication and cloud-save functionality
+
+Do not:
+
+- Delete unrelated files
+- Rebuild the entire game unnecessarily
+- Add multiplayer interfaces
+- Modify Firebase administration or Google Cloud permissions
+- Deploy the game without approval
+- Begin Phase 92 during this implementation
+
+12. Completion Report
+
+After implementation, provide:
+
+1. Features successfully implemented
+2. Files created or modified
+3. Tests performed and actual results
+4. Performance measurements
+5. Working features versus simulated features
+6. Incomplete features and technical limitations
+
+Only report features that have actually been implemented and tested.
+
+PHASE 91 COMPLETION CRITERION: NPCs demonstrate consistent, context-aware social behaviour, emotional simulation, persistent relationships and believable group interactions without compromising existing game performance.PHASE 92 — ADVANCED NPC MEMORY AND LONG-TERM RELATIONSHIP DEVELOPMENT
+
+Main Objective
+
+Implement a persistent NPC memory and relationship-development system for UrbanVerse. NPCs should retain important experiences, remember people and adapt their future behaviour based on previous interactions.
+
+1. Long-Term Memory Architecture
+
+Create a structured memory system containing:
+
+- Important personal experiences
+- Previous conversations
+- Significant social interactions
+- Player-related events
+- Important locations visited
+- Relationship developments
+- Major world events
+
+Separate short-term memory from long-term memory.
+
+2. Memory Categories
+
+Implement:
+
+- Personal memories
+- Social memories
+- Family memories
+- Workplace memories
+- Location-based memories
+- Player interaction memories
+- Important event memories
+
+Each memory should have a timestamp, relevance score and associated character or event.
+
+3. Relationship Development
+
+NPC relationships should evolve gradually through:
+
+- Repeated positive interactions
+- Trust-building experiences
+- Cooperation
+- Shared activities
+- Disagreements and misunderstandings
+- Important story events
+
+Relationships must not change randomly or instantly without a meaningful cause.
+
+4. NPC Recognition
+
+NPCs should recognise:
+
+- Familiar characters
+- Friends and family
+- Regular customers
+- Colleagues
+- The player character
+- People they have previously interacted with
+
+Recognition should influence greetings, dialogue and social behaviour.
+
+5. Memory-Based Dialogue
+
+Connect memories to the existing dialogue system.
+
+Examples:
+
+- An NPC can refer to a previous conversation.
+- A familiar shopkeeper can recognise a returning customer.
+- Friends can discuss a shared experience.
+- Colleagues can remember previous workplace interactions.
+- NPCs can respond differently to someone they trust.
+
+Avoid repetitive or contradictory dialogue.
+
+6. Memory Importance and Forgetting
+
+Create a controlled memory-management system:
+
+- Preserve important memories.
+- Reduce the relevance of insignificant memories over time.
+- Avoid unlimited memory growth.
+- Prevent duplicate memories.
+- Protect important story-related memories from accidental deletion.
+- Maintain consistent memory references after saving and loading.
+
+7. Persistent Relationship Database
+
+Store compact relationship records with:
+
+- Character IDs
+- Relationship type
+- Familiarity
+- Trust
+- Respect
+- Recent interaction
+- Relationship history summary
+
+Integrate with the existing save architecture. Do not introduce a new backend unnecessarily.
+
+8. Dynamic Social Consequences
+
+NPCs should respond appropriately to their relationship history.
+
+Examples:
+
+- A familiar character may greet the player differently.
+- A trusted NPC may offer assistance.
+- A new acquaintance may behave cautiously.
+- A friendship may develop through repeated shared activities.
+- A damaged relationship may require time and positive interactions to improve.
+
+Keep all responses context-aware and consistent.
+
+9. Population and Performance
+
+UrbanVerse targets 600,000 NPC identities.
+
+Use efficient storage and simulation:
+
+- Detailed persistent memories for important named NPCs.
+- Limited memory records for ordinary NPCs.
+- Background relationship updates for distant populations.
+- Spatially relevant memory retrieval.
+- Memory compression and cleanup.
+- Efficient indexing and caching.
+
+Never load every NPC's complete memory into active game memory simultaneously.
+
+10. Testing
+
+Test:
+
+- Memory creation and retrieval
+- Character recognition
+- Relationship changes
+- Dialogue consistency
+- Memory persistence after restart
+- Save and load compatibility
+- Duplicate prevention
+- Storage growth
+- Mobile and desktop performance
+
+11. Project Protection
+
+Inspect the existing project before implementation.
+
+Preserve all previous phases, including:
+
+- Human facial and body systems
+- Character movement and animation
+- Social behaviour and emotional intelligence
+- Existing NPC identities
+- Storylines and missions
+- Cities, buildings and transportation
+- Existing save functionality
+
+Do not delete unrelated files, redesign the entire game, introduce multiplayer interfaces, modify Firebase administration permissions or deploy without approval.
+
+Do not begin Phase 93.
+
+12. Completion Report
+
+Report:
+
+1. Implemented memory features
+2. Relationship-system improvements
+3. Files created or modified
+4. Actual test results
+5. Storage and performance measurements
+6. Remaining limitations
+
+Clearly distinguish fully functional features from simulations and placeholders.
+
+COMPLETION CRITERION: NPCs consistently remember significant experiences, recognise familiar characters and develop persistent relationships across game sessions without causing performance problems.PHASE 93 — ADVANCED NPC PERSONALITY, INDIVIDUALITY AND UNIQUE BEHAVIOUR SYSTEM
+
+Main Objective
+
+Develop a personality simulation system that gives UrbanVerse NPCs individual identities, consistent behaviour, personal preferences and distinct reactions to everyday situations.
+
+1. Individual Personality System
+
+Give each NPC a configurable personality profile containing:
+
+- Confidence
+- Sociability
+- Patience
+- Curiosity
+- Friendliness
+- Cautiousness
+- Ambition
+- Humour
+- Creativity
+- Cooperation
+
+Use bounded values and meaningful differences between characters.
+
+2. Unique NPC Identity
+
+Every important NPC should have:
+
+- Unique character ID
+- Name and appearance
+- Personality profile
+- Occupation
+- Interests and hobbies
+- Personal preferences
+- Social relationships
+- Daily routine
+- Personal goals
+- Background story
+
+Avoid duplicate identities among important named characters.
+
+3. Individual Preferences
+
+NPCs should develop preferences for:
+
+- Favourite activities
+- Food and businesses
+- Music and entertainment
+- Social activities
+- Locations
+- Hobbies
+- Work environments
+- Leisure activities
+
+Preferences should influence their daily decisions and conversations.
+
+4. Personality-Based Behaviour
+
+Make behaviour depend on personality.
+
+Examples:
+
+- Sociable NPCs initiate more conversations.
+- Cautious NPCs take longer to trust unfamiliar people.
+- Curious NPCs explore interesting surroundings.
+- Patient NPCs respond calmly to minor inconveniences.
+- Ambitious NPCs prioritise career-related activities.
+- Friendly NPCs are more likely to help others.
+
+These are simulated personality tendencies, not rigid rules.
+
+5. Individual Communication Styles
+
+Develop distinct dialogue patterns:
+
+- Formal communication
+- Casual communication
+- Reserved communication
+- Humorous communication
+- Confident communication
+- Thoughtful communication
+
+Connect communication style to personality, relationships and current emotional state.
+
+6. Personality and Emotion Integration
+
+Integrate with Phases 91 and 92.
+
+Personality should influence emotional responses, while memories and experiences can gradually influence behaviour.
+
+Do not let temporary emotions randomly overwrite a character's underlying personality.
+
+7. Personal Goals and Decision-Making
+
+Give NPCs individual goals such as:
+
+- Career development
+- Learning skills
+- Maintaining friendships
+- Supporting family
+- Exploring the city
+- Participating in hobbies
+- Completing everyday responsibilities
+
+NPC decisions should consider personality, available time, location, relationships and current circumstances.
+
+8. Unique Daily Routines
+
+Create variations in:
+
+- Wake-up and sleep schedules
+- Work schedules
+- Leisure activities
+- Shopping habits
+- Social visits
+- Weekend activities
+- Travel preferences
+
+Routines should remain flexible when world events interrupt them.
+
+9. Personality Persistence
+
+Save important personality information and meaningful long-term changes.
+
+Ensure:
+
+- Stable personality across sessions
+- Consistent character identities
+- Persistent preferences
+- No random personality resets
+- Compatibility with existing save data
+
+10. Population Scale and Performance
+
+UrbanVerse targets 600,000 NPC identities.
+
+Use procedural personality generation with controlled variation.
+
+Requirements:
+
+- Unique profiles for important named NPCs
+- Lightweight profiles for background NPCs
+- Shared templates with individualised parameters
+- Seeded generation for reproducibility
+- Efficient memory storage
+- NPC simulation LOD
+- No unnecessary high-frequency updates
+
+Do not create 600,000 fully active, high-detail character simulations.
+
+11. Testing
+
+Test:
+
+- Personality differences
+- Behaviour consistency
+- Dialogue variation
+- Individual preferences
+- Goal-based decisions
+- Relationship and memory integration
+- Personality persistence
+- Population performance
+- Desktop and mobile compatibility
+
+12. Project Protection
+
+Inspect the existing project before making changes.
+
+Preserve all completed systems from Phases 1–92.
+
+Do not:
+
+- Delete existing features or files unnecessarily.
+- Replace the existing NPC architecture without justification.
+- Break missions, stories, relationships or save systems.
+- Add multiplayer interfaces.
+- Modify Firebase administration permissions.
+- Deploy without approval.
+- Start Phase 94.
+
+13. Completion Report
+
+Provide:
+
+1. Personality features implemented
+2. NPC behaviour improvements
+3. Number of profiles generated and tested
+4. Files changed
+5. Actual test results
+6. Performance measurements
+7. Remaining limitations
+
+Clearly distinguish implemented systems from simulated or placeholder features.
+
+COMPLETION CRITERION: NPCs should display recognisably different personalities, preferences, communication styles and everyday behaviour while maintaining consistent identities across sessions.PHASE 94 — ADVANCED NPC INTELLIGENCE, DECISION-MAKING AND AUTONOMOUS LIFE SYSTEM
+
+Main Objective
+
+Build an integrated NPC intelligence system that allows UrbanVerse characters to make context-aware decisions and carry out believable daily lives without requiring constant player interaction.
+
+1. Autonomous Decision Engine
+
+Develop a decision-making architecture that evaluates:
+
+- Current needs
+- Personal goals
+- Personality
+- Emotional state
+- Memories
+- Relationships
+- Available resources
+- Location
+- Time of day
+- Weather
+- Nearby activities
+- Recent world events
+
+NPCs should select suitable actions based on priorities and available options.
+
+2. Daily Needs Simulation
+
+Introduce lightweight simulated needs:
+
+- Rest
+- Food
+- Social interaction
+- Work responsibilities
+- Recreation
+- Personal safety
+- Travel requirements
+
+Needs should influence behaviour without creating repetitive or frustrating gameplay.
+
+3. Independent Daily Activities
+
+NPCs should autonomously:
+
+- Travel to workplaces
+- Visit shops and restaurants
+- Meet familiar characters
+- Participate in recreational activities
+- Return home
+- Attend scheduled events
+- Explore nearby public locations
+- Change plans when necessary
+
+4. Dynamic Decision-Making
+
+NPCs should adapt when:
+
+- A destination is unavailable.
+- Their normal route is blocked.
+- Weather conditions change.
+- A scheduled activity is cancelled.
+- A familiar character is nearby.
+- An unexpected event occurs.
+- Their current task becomes impossible.
+
+Provide sensible fallback decisions instead of allowing NPCs to remain stuck.
+
+5. Personal Goal Management
+
+Each NPC should maintain a manageable set of short-term and long-term goals.
+
+Examples:
+
+- Complete a work shift.
+- Visit a friend.
+- Attend a community event.
+- Purchase everyday items.
+- Learn a new skill.
+- Maintain a social relationship.
+- Explore a new location.
+
+Goals should reflect the NPC's personality and life circumstances.
+
+6. NPC-to-NPC Intelligence
+
+Develop autonomous interactions between characters:
+
+- Initiating conversations
+- Coordinating activities
+- Sharing information
+- Cooperating on everyday tasks
+- Responding to requests
+- Maintaining friendships
+- Resolving minor disagreements peacefully
+
+Integrate existing relationship, memory and emotional systems.
+
+7. Autonomous Economy Integration
+
+Connect NPC activities to existing businesses and economic systems.
+
+Examples:
+
+- NPCs visit appropriate businesses.
+- Workers travel to their workplaces.
+- Customers make simulated purchases.
+- Businesses respond to customer activity.
+- Background economic activity updates efficiently.
+
+Use the existing economy architecture. Do not create duplicate financial systems.
+
+8. Navigation and Movement Integration
+
+Connect decisions to existing transportation and movement systems.
+
+NPCs should select suitable travel methods and destinations using existing navigation, pedestrian and transportation features.
+
+If a route fails, use an available alternative or safely pause the activity.
+
+9. World Event Awareness
+
+Allow NPCs to respond to relevant events:
+
+- Public celebrations
+- Business openings
+- Community gatherings
+- Weather changes
+- Transport disruptions
+- Local announcements
+- Story-related events
+
+Only relevant nearby or personally significant events should influence each NPC.
+
+10. Large Population Simulation
+
+UrbanVerse targets 600,000 NPC identities.
+
+Implement multiple simulation levels:
+
+Nearby NPCs
+
+- Detailed decisions
+- Full animations
+- Social interactions
+- Navigation and reactions
+
+Medium-distance NPCs
+
+- Simplified schedules
+- Reduced decision frequency
+- Lightweight movement simulation
+
+Distant NPCs
+
+- Statistical population simulation
+- Aggregated economic and social activity
+- No unnecessary character rendering
+
+Use spatial partitioning, event-driven updates, caching and controlled simulation intervals.
+
+11. Persistence and Recovery
+
+Ensure important autonomous activities remain consistent across save and reload.
+
+Prevent:
+
+- Duplicate scheduled activities
+- NPCs permanently getting stuck
+- Invalid destinations
+- Infinite decision loops
+- Repeated economic transactions
+- Uncontrolled background processing
+
+12. Testing and Validation
+
+Test:
+
+- Autonomous daily routines
+- Goal selection
+- Decision consistency
+- Unexpected event responses
+- Navigation failures
+- NPC social interactions
+- Economic integration
+- Save and reload behaviour
+- High-population performance
+- Desktop and mobile stability
+
+Measure actual frame time, memory use and simulation workload.
+
+13. Project Protection
+
+Inspect the existing project before implementation.
+
+Preserve all existing systems from Phases 1–93, including cities, transportation, characters, relationships, memories, personalities, missions, economy and save functionality.
+
+Do not:
+
+- Delete unrelated files.
+- Rebuild the entire game unnecessarily.
+- Introduce multiplayer interfaces.
+- Modify Firebase administration or Google Cloud permissions.
+- Deploy without approval.
+- Begin Phase 95.
+
+14. Completion Report
+
+Provide:
+
+1. Autonomous systems implemented
+2. Decision-making features completed
+3. NPC population tested
+4. Files created or modified
+5. Actual test results
+6. Performance measurements
+7. Known limitations
+
+Clearly distinguish fully functional systems from simulations and placeholders.
+
+COMPLETION CRITERION: NPCs should independently manage believable daily activities, make context-aware decisions and adapt to changing world conditions while preserving performance and existing game functionality.PHASE 95 — ADVANCED NPC CONVERSATION, NATURAL LANGUAGE AND VOICE INTERACTION SYSTEM
+
+Main Objective
+
+Build a realistic conversation system that allows the player to communicate with NPCs using text or voice. NPC responses should consider their identity, personality, memories, emotions, relationships and current situation.
+
+1. Natural Language Processing
+
+Implement a conversation engine that can:
+
+- Understand ordinary player questions.
+- Identify conversation intent.
+- Understand context and follow-up questions.
+- Recognise relevant character names and locations.
+- Handle different ways of expressing the same request.
+- Generate contextually appropriate responses.
+- Ask for clarification when a request is unclear.
+
+Avoid relying entirely on fixed dialogue options.
+
+2. Microphone Input
+
+Implement optional voice interaction:
+
+- Request microphone permission clearly.
+- Capture player speech only after activation.
+- Convert speech into text using a configured speech-recognition provider.
+- Display recognised text before or during processing.
+- Provide a text-input fallback.
+- Handle denied permissions and unavailable microphones.
+- Include a clear mute and stop control.
+
+Do not record continuously or secretly.
+
+3. NPC Voice Responses
+
+Create a voice-response architecture supporting:
+
+- Text-to-speech integration
+- Different configurable voice profiles
+- Appropriate speaking speed
+- Natural pauses
+- Emotion-aware delivery
+- Conversation interruption handling
+- Subtitle synchronisation
+
+Use actual configured speech services. Do not claim live voice generation works if credentials or providers are missing.
+
+4. Individual NPC Conversation
+
+Responses should reflect:
+
+- NPC identity
+- Personality
+- Occupation
+- Current emotional state
+- Relationship with the player
+- Relevant memories
+- Current location
+- Current activity
+- Story progression
+
+Important named NPCs should have recognisably different communication styles.
+
+5. Contextual Conversation Memory
+
+Allow NPCs to maintain relevant conversation context.
+
+Requirements:
+
+- Remember important previous conversations.
+- Understand follow-up questions.
+- Avoid repeating the same responses.
+- Maintain continuity across sessions where appropriate.
+- Use bounded memory storage.
+- Avoid inventing past interactions.
+
+6. Conversation Topics
+
+Support appropriate fictional-world topics:
+
+- Directions and locations
+- Shops and businesses
+- Jobs and occupations
+- Weather and local events
+- Characters and relationships
+- Missions and story information
+- Everyday activities
+- Entertainment and hobbies
+- General conversation
+
+NPCs should not reveal information they do not logically know.
+
+7. NPC Conversation Animations
+
+Connect dialogue to existing character systems:
+
+- Eye contact
+- Facial expressions
+- Lip movement
+- Head movements
+- Hand gestures
+- Body posture
+- Listening animations
+- Speaking animations
+- Natural conversation transitions
+
+Synchronise animation with the conversation state where technically possible.
+
+8. Conversation Interface
+
+Create a minimal interaction interface:
+
+- Microphone activation
+- Text input
+- NPC response display
+- Subtitles
+- Voice on/off
+- Stop conversation
+- Permission and connection status
+
+Keep the interface clean and mobile-friendly. Do not clutter the main HUD.
+
+9. Technical Architecture
+
+Create modular adapters for:
+
+- Speech recognition
+- Natural language processing
+- Dialogue generation
+- Text-to-speech
+- Conversation memory
+
+Use the existing project architecture and configured services.
+
+If an external AI service is unavailable, provide a functional fallback dialogue system and clearly identify its limitations.
+
+Do not expose API keys in browser code. Never hardcode secret credentials into the frontend.
+
+10. Performance and Reliability
+
+Implement:
+
+- Asynchronous conversation processing
+- Request timeouts
+- Error handling
+- Response cancellation
+- Duplicate request prevention
+- Audio resource cleanup
+- Connection status handling
+- Mobile browser compatibility
+
+NPC conversations must not freeze the game or interrupt normal gameplay.
+
+11. Testing
+
+Test:
+
+- Text conversations
+- Microphone permission handling
+- Speech recognition where configured
+- Voice responses where configured
+- Contextual follow-up questions
+- Personality-based dialogue
+- Memory continuity
+- Subtitle display
+- Audio interruption
+- Mobile and desktop compatibility
+
+Test real provider integrations separately from simulated fallbacks.
+
+12. Project Protection
+
+Inspect the existing project before implementation.
+
+Preserve all systems from Phases 1–94, especially NPC identities, personalities, memories, relationships, animations, autonomous behaviour, missions and save functionality.
+
+Do not:
+
+- Delete unrelated files.
+- Replace working dialogue systems unnecessarily.
+- Add multiplayer interfaces.
+- Expose API credentials.
+- Modify Firebase administration permissions.
+- Deploy without approval.
+- Begin Phase 96.
+
+13. Completion Report
+
+Provide:
+
+1. Conversation features implemented
+2. Speech recognition integration status
+3. Text-to-speech integration status
+4. AI provider integration status
+5. Files created or modified
+6. Actual test results
+7. Known limitations
+
+Clearly classify each feature as functional, simulated, unavailable or awaiting configuration.
+
+COMPLETION CRITERION: The player can communicate with NPCs through text and, when a speech provider is configured, microphone-based voice interaction. NPC responses must remain contextual, personality-aware and consistent with the game world.

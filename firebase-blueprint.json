@@ -1,0 +1,135 @@
+{
+  "entities": {
+    "PlayerSaveProfile": {
+      "title": "PlayerSaveProfile",
+      "description": "Stores persistent world progression, player profile, selected platform, unlocked buildings, owned vehicles, mission history, and NPC relationship progress for an authenticated player.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the player owner.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Player display name.",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "selectedPlatform": {
+          "type": "string",
+          "description": "Selected game platform mode.",
+          "enum": ["mobile", "pc"]
+        },
+        "credits": {
+          "type": "number",
+          "description": "In-game currency balance."
+        },
+        "reputation": {
+          "type": "number",
+          "description": "Player reputation score."
+        },
+        "activeMissionId": {
+          "type": "string",
+          "description": "Currently active mission ID.",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "activeStepIndex": {
+          "type": "number",
+          "description": "Current objective step index."
+        },
+        "completedMissionIds": {
+          "type": "array",
+          "description": "List of completed mission IDs (bounded <= 10).",
+          "maxLength": 10
+        },
+        "unlockedBuildingIds": {
+          "type": "array",
+          "description": "List of unlocked accessible building IDs (bounded <= 10).",
+          "maxLength": 10
+        },
+        "ownedVehicleIds": {
+          "type": "array",
+          "description": "List of owned vehicle IDs in garage (bounded <= 10).",
+          "maxLength": 10
+        },
+        "selectedVehicleId": {
+          "type": "string",
+          "description": "Currently equipped vehicle ID.",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "timeOfDay": {
+          "type": "number",
+          "description": "Persistent world clock hour (0-24)."
+        },
+        "weather": {
+          "type": "string",
+          "description": "Current persistent weather condition.",
+          "enum": ["clear", "cloudy", "rain", "heavy_rain", "fog", "storm", "sunset", "overcast"]
+        },
+        "graphicsPreset": {
+          "type": "string",
+          "description": "Graphics quality preset.",
+          "enum": ["Low", "Medium", "High", "Ultra"]
+        },
+        "spawnX": {
+          "type": "number",
+          "description": "Last saved X coordinate."
+        },
+        "spawnZ": {
+          "type": "number",
+          "description": "Last saved Z coordinate."
+        },
+        "saveRevision": {
+          "type": "number",
+          "description": "Monotonically increasing revision counter to prevent overwriting newer saves."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp."
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "selectedPlatform",
+        "credits",
+        "reputation",
+        "activeMissionId",
+        "activeStepIndex",
+        "completedMissionIds",
+        "unlockedBuildingIds",
+        "ownedVehicleIds",
+        "selectedVehicleId",
+        "timeOfDay",
+        "weather",
+        "graphicsPreset",
+        "spawnX",
+        "spawnZ",
+        "saveRevision",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/player_saves/{userId}": {
+      "schema": {
+        "$ref": "#/entities/PlayerSaveProfile"
+      },
+      "description": "Isolated per-user cloud save document keyed strictly by the player's Firebase Auth UID."
+    }
+  }
+}

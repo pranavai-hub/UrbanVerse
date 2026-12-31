@@ -1,0 +1,1320 @@
+ URBANVERSE — PHASE 76
+
+COMPLETE SKY, CLOUDS, SUN AND MOON
+
+Continue development of the existing UrbanVerse project.
+
+Implement PHASE 76: COMPLETE SKY, CLOUDS, SUN AND MOON.
+
+IMPORTANT:
+Inspect the existing sky, lighting, weather, water reflections, terrain, time system and world-rendering architecture before implementation.
+
+Preserve all previous phases (1–75). Upgrade existing systems instead of creating duplicate sky or lighting engines.
+
+1. COMPLETE SKY RENDERING
+
+Create a realistic sky environment across the entire UrbanVerse world.
+
+Implement:
+
+- Physically inspired atmospheric sky colours.
+- Blue daytime sky.
+- Morning sky.
+- Golden-hour sky.
+- Orange and red sunset sky.
+- Twilight colours.
+- Deep night sky.
+- Horizon colour gradients.
+- Atmospheric haze.
+- Distance-based sky appearance.
+
+Ensure the sky transitions smoothly across all streamed world chunks.
+
+2. ADVANCED CLOUD SYSTEM
+
+Create a dynamic cloud environment.
+
+Implement:
+
+- Small scattered clouds.
+- Large cumulus clouds.
+- Thin cirrus clouds.
+- Layered clouds.
+- Dense cloudy skies.
+- Overcast conditions.
+- Mountain clouds.
+- Coastal clouds.
+- High-altitude clouds.
+
+Clouds must have different shapes, sizes, densities and movement speeds.
+
+Avoid obvious repeating cloud patterns.
+
+3. CLOUD MOVEMENT AND ANIMATION
+
+Implement:
+
+- Wind-dependent cloud movement.
+- Different cloud-layer speeds.
+- Gradual cloud formation.
+- Cloud dissipation.
+- Changing cloud density.
+- Smooth transitions between weather states.
+
+Clouds must move continuously without visible chunk seams or sudden position jumps.
+
+4. REALISTIC SUN SYSTEM
+
+Implement a complete sun system.
+
+Include:
+
+- Realistic sun position.
+- Sunrise.
+- Morning sunlight.
+- Noon sunlight.
+- Afternoon sunlight.
+- Golden hour.
+- Sunset.
+- Sunlight direction.
+- Sun intensity changes.
+- Atmospheric scattering.
+- Sun glow.
+- Sun disc rendering.
+
+Connect sun position to the existing world time system.
+
+5. COMPLETE MOON SYSTEM
+
+Implement:
+
+- Realistic moon rendering.
+- Moon position.
+- Moonlight.
+- Moonrise and moonset.
+- Lunar phases.
+- Crescent moon.
+- Half moon.
+- Full moon.
+- New moon appearance.
+- Moonlight intensity variation.
+
+Ensure the moon works with the existing day/night cycle.
+
+6. SUN AND MOON LIGHTING INTEGRATION
+
+Integrate:
+
+- Directional sunlight.
+- Moonlight.
+- Ambient atmospheric lighting.
+- Cloud shadows.
+- Terrain lighting.
+- Building lighting.
+- Water reflections.
+- Character lighting.
+- Vehicle reflections.
+- Environmental shadows.
+
+Avoid excessive lighting and unnatural brightness.
+
+7. SKY AND WEATHER INTEGRATION
+
+Connect the sky to the existing weather system.
+
+Support:
+
+- Clear skies.
+- Partly cloudy skies.
+- Overcast skies.
+- Rainy skies.
+- Storm clouds.
+- Foggy conditions.
+- Windy conditions.
+- Changing atmospheric visibility.
+
+Weather changes must update the sky naturally rather than switching abruptly between static presets.
+
+8. SKY REFLECTIONS
+
+Integrate the sky with Phases 73–75.
+
+Support:
+
+- Cloud reflections on oceans.
+- Sun reflections on water.
+- Moon reflections at night.
+- Changing sky reflections in lakes.
+- River surface reflections.
+- Reflection updates during weather changes.
+
+Avoid expensive reflection calculations on low-end devices.
+
+9. WORLD TIME AND ANIMATION
+
+Connect everything to the existing time system.
+
+Implement:
+
+- Continuous sun movement.
+- Continuous moon movement.
+- Cloud animation.
+- Sunrise and sunset transitions.
+- Smooth day-to-night transitions.
+- Time-dependent sky colours.
+- Time-dependent lighting.
+
+Preserve existing pause and play controls for the world clock.
+
+10. PERFORMANCE AND OPTIMISATION
+
+Implement:
+
+- Efficient sky shaders.
+- Cloud LOD.
+- Distance-based cloud detail.
+- GPU-based cloud animation where appropriate.
+- Efficient shadow updates.
+- Mobile quality settings.
+- Desktop quality settings.
+- Reflection optimisation.
+
+Avoid expensive calculations every frame when updates can be performed less frequently.
+
+11. TESTING AND VALIDATION
+
+Test:
+
+- Sunrise.
+- Sunset.
+- Noon.
+- Midnight.
+- Moon phases.
+- Cloud movement.
+- Different cloud types.
+- Weather transitions.
+- Cloud shadows.
+- Water reflections.
+- Day/night lighting.
+- World time pause and resume.
+- Android performance.
+- Desktop performance.
+- World chunk continuity.
+
+Measure actual frame time, draw calls, memory use and rendering performance where available.
+
+12. STRICT DEVELOPMENT RULES
+
+- Preserve Phases 1–75.
+- Reuse the existing time, weather and lighting systems.
+- Do not create duplicate sun, moon or sky engines.
+- Do not remove existing features.
+- Do not begin Phase 77.
+- Do not deploy the project.
+- Do not modify Firebase permissions.
+- Fix regressions introduced by this phase.
+- Report actual implementation and test results.
+- Clearly identify incomplete or simulated features.
+
+FINAL ACCEPTANCE CRITERIA
+
+UrbanVerse must have a continuous, realistic sky with dynamic clouds, a moving sun, a functional moon, atmospheric lighting and smooth day/night and weather transitions.
+
+Provide:
+
+1. Sky rendering results.
+2. Cloud system results.
+3. Sun system results.
+4. Moon system results.
+5. Weather integration.
+6. Water reflection integration.
+7. Tests passed and failed.
+8. Performance measurements.
+9. Files modified.
+10. Known limitations.
+
+Do not claim unimplemented or untested functionality.URBANVERSE — PHASE 77
+
+COMPLETE STARS, ATMOSPHERE AND DAY/NIGHT CYCLE
+
+Continue development of the existing UrbanVerse project.
+
+Implement PHASE 77: COMPLETE STARS, ATMOSPHERE AND DAY/NIGHT CYCLE.
+
+IMPORTANT:
+Inspect Phase 76 sky, sun, moon, cloud rendering, world clock, weather, global lighting, water reflections and environment systems before implementation.
+
+Preserve all previous phases (1–76). Extend existing systems without creating duplicate sky, atmosphere or time engines.
+
+1. COMPLETE NIGHT SKY
+
+Create a realistic night sky.
+
+Implement:
+
+- Thousands of visible stars.
+- Different star brightness levels.
+- Different apparent star sizes.
+- Natural star distribution.
+- Subtle star twinkling.
+- Constellation patterns.
+- Milky Way appearance where appropriate.
+- Atmospheric visibility changes.
+- Smooth night-sky transitions.
+
+Avoid obvious repeating patterns or a flat artificial star texture.
+
+2. DYNAMIC STAR SYSTEM
+
+Implement:
+
+- Stable star positions.
+- Time-dependent star visibility.
+- Gradual appearance after sunset.
+- Gradual disappearance near sunrise.
+- Subtle brightness variation.
+- Atmospheric distortion near the horizon.
+
+Stars should remain consistent with the world location, time and sky orientation.
+
+3. ADVANCED ATMOSPHERIC SIMULATION
+
+Improve atmospheric rendering with:
+
+- Rayleigh-style scattering.
+- Mie-style scattering.
+- Horizon haze.
+- Atmospheric colour gradients.
+- Distance fog integration.
+- Sunlight scattering.
+- Moonlight scattering.
+- Atmospheric depth.
+- Altitude-dependent appearance.
+
+Use physically inspired approximations appropriate for real-time browser rendering.
+
+4. COMPLETE DAY/NIGHT CYCLE
+
+Integrate the entire environment into one continuous time system.
+
+Support:
+
+- Dawn.
+- Sunrise.
+- Morning.
+- Noon.
+- Afternoon.
+- Golden hour.
+- Sunset.
+- Twilight.
+- Evening.
+- Midnight.
+- Pre-dawn.
+
+Implement smooth transitions for:
+
+- Sky colours.
+- Sun position.
+- Moon position.
+- Star visibility.
+- Global illumination.
+- Ambient lighting.
+- Shadow direction.
+- Water reflections.
+- Environmental atmosphere.
+
+Avoid sudden brightness changes.
+
+5. SUN, MOON AND STAR COORDINATION
+
+Connect:
+
+- Sun movement.
+- Moon movement.
+- Lunar phases.
+- Star positions.
+- Star visibility.
+- Cloud movement.
+- Atmospheric scattering.
+
+Ensure the sun, moon and stars remain visually consistent with the same world clock.
+
+6. NIGHT-TIME WORLD LIGHTING
+
+Improve night-time visibility and lighting across:
+
+- Cities.
+- Residential areas.
+- Streets.
+- Forests.
+- Mountains.
+- Beaches.
+- Airports.
+- Harbours.
+- Roads.
+- Oceans and lakes.
+
+Integrate with existing building, street, vehicle and environmental lighting.
+
+Do not create excessive artificial brightness or unnecessary lights.
+
+7. NIGHT-TIME WATER AND REFLECTIONS
+
+Integrate with Phases 73–75.
+
+Implement:
+
+- Moon reflections.
+- Star reflections where visually appropriate.
+- Night-time ocean appearance.
+- Dark lake surfaces.
+- River reflections.
+- Cloud reflections.
+- Natural water highlights.
+
+Keep reflections consistent with the current sky and lighting conditions.
+
+8. WORLD CLOCK AND TIME CONTROLS
+
+Use the existing world time system.
+
+Support:
+
+- Continuous time progression.
+- Configurable time speed.
+- Pause and resume.
+- Correct time transitions.
+- Consistent time after world streaming.
+- Save and restore of world time where supported.
+
+Preserve the existing Settings controls for playing and pausing the day/night cycle.
+
+Do not add unnecessary time controls to the main HUD.
+
+9. PERFORMANCE AND OPTIMISATION
+
+Implement:
+
+- GPU-efficient star rendering.
+- Instanced star geometry or equivalent.
+- Efficient atmospheric shaders.
+- Distance-based effects.
+- Optimised lighting updates.
+- Cloud and sky LOD.
+- Mobile rendering fallbacks.
+- Desktop quality scaling.
+
+Avoid rendering every star or atmospheric effect as an expensive independent object.
+
+10. TESTING AND VALIDATION
+
+Test:
+
+- Dawn and sunrise.
+- Noon.
+- Sunset and twilight.
+- Midnight.
+- Star visibility.
+- Star twinkling.
+- Constellation stability.
+- Moon and sun coordination.
+- Atmospheric scattering.
+- Night-time building lighting.
+- Water reflections.
+- Time pause and resume.
+- World streaming.
+- Android performance.
+- Desktop performance.
+
+Measure actual frame time, draw calls, memory and rendering performance where available.
+
+11. STRICT DEVELOPMENT RULES
+
+- Preserve Phases 1–76.
+- Reuse the existing world clock.
+- Do not create duplicate lighting or sky systems.
+- Do not remove existing features.
+- Do not begin Phase 78.
+- Do not deploy the project.
+- Do not modify Firebase permissions.
+- Fix regressions introduced by this phase.
+- Report actual implementation and test results.
+- Clearly identify simulated, incomplete or untested features.
+
+FINAL ACCEPTANCE CRITERIA
+
+UrbanVerse must have a realistic star-filled night sky, atmospheric rendering and a continuous day/night cycle coordinated with the sun, moon, clouds, lighting and water reflections.
+
+Provide:
+
+1. Star system results.
+2. Atmospheric rendering results.
+3. Day/night cycle results.
+4. Sun, moon and star coordination.
+5. Night-time lighting results.
+6. Water reflection results.
+7. Tests passed and failed.
+8. Performance measurements.
+9. Files modified.
+10. Known limitations.
+
+Do not claim unimplemented or untested functionality.URBANVERSE — PHASE 78
+
+COMPLETE RAIN, STORMS, WIND AND ADVANCED WEATHER
+
+Continue development of the existing UrbanVerse project.
+
+Implement PHASE 78: COMPLETE RAIN, STORMS, WIND AND ADVANCED WEATHER.
+
+IMPORTANT:
+Inspect the existing weather, sky, ocean, rivers, lakes, lighting, vegetation, physics, audio and world-time systems from Phases 1–77 before implementation.
+
+Preserve all previous phases. Upgrade existing systems rather than creating duplicate weather engines.
+
+1. COMPLETE WEATHER SYSTEM
+
+Implement a unified global weather system supporting:
+
+- Clear weather.
+- Partly cloudy weather.
+- Cloudy weather.
+- Overcast weather.
+- Light rain.
+- Moderate rain.
+- Heavy rain.
+- Thunderstorms.
+- Fog.
+- Mist.
+- Windy conditions.
+- Strong wind.
+- Tropical storm conditions.
+- Weather transitions.
+
+Weather should vary naturally across different world regions.
+
+2. REALISTIC RAIN SIMULATION
+
+Implement:
+
+- Light rain particles.
+- Heavy rain particles.
+- Wind-driven rain direction.
+- Rain streaks.
+- Rain hitting roads.
+- Rain hitting rooftops.
+- Rain hitting vehicles.
+- Rain hitting water surfaces.
+- Window rain effects.
+- Puddles.
+- Ground wetness.
+- Water runoff.
+
+Rain intensity should change gradually instead of switching abruptly.
+
+3. THUNDERSTORM SYSTEM
+
+Implement:
+
+- Dark storm clouds.
+- Distant lightning illumination.
+- Thunder sound effects.
+- Changing storm intensity.
+- Rain intensity variation.
+- Storm movement.
+- Atmospheric visibility changes.
+- Temporary environmental brightness changes.
+
+Lightning should illuminate the environment naturally without excessive brightness or continuous flashing.
+
+4. ADVANCED WIND SIMULATION
+
+Create a unified wind system.
+
+Support:
+
+- Wind direction.
+- Wind speed.
+- Wind intensity.
+- Gusts.
+- Changing wind direction.
+- Local wind variation.
+- Strong storm winds.
+
+Connect wind to:
+
+- Trees.
+- Grass.
+- Leaves.
+- Clouds.
+- Ocean waves.
+- River surfaces.
+- Rain direction.
+- Particles.
+- Environmental effects.
+
+Use smooth animation rather than moving entire objects unrealistically.
+
+5. FOG AND MIST SYSTEM
+
+Implement:
+
+- Morning fog.
+- Forest fog.
+- Mountain fog.
+- Coastal mist.
+- Valley fog.
+- Dense fog.
+- Distance-based atmospheric visibility.
+- Fog changes during weather transitions.
+
+Fog should follow terrain and environmental conditions where appropriate.
+
+6. WEATHER AND WATER INTEGRATION
+
+Connect the weather system to Phases 73–75.
+
+Implement:
+
+- Rain impacts on oceans.
+- Rain impacts on lakes.
+- River flow changes where appropriate.
+- Water surface disturbance.
+- Stronger ocean waves during storms.
+- Waterfall spray.
+- Shoreline water interaction.
+- Wet surfaces.
+- Natural puddle formation.
+
+Avoid creating duplicate water simulation systems.
+
+7. WEATHER AND ENVIRONMENT INTERACTION
+
+Connect weather to:
+
+- Trees and vegetation.
+- Roads and terrain.
+- Buildings.
+- Windows.
+- Vehicles.
+- Characters.
+- Wildlife.
+- Outdoor objects.
+- Lighting and shadows.
+
+Support wet materials, moving vegetation and appropriate environmental reactions.
+
+8. WEATHER AUDIO SYSTEM
+
+Integrate with the existing audio architecture.
+
+Implement:
+
+- Light rain ambience.
+- Heavy rain ambience.
+- Wind ambience.
+- Distant thunder.
+- Nearby thunder.
+- Forest wind.
+- Coastal wind.
+- Rain hitting different surfaces.
+
+Use spatial audio and smooth volume transitions.
+
+Avoid repetitive or excessively loud audio.
+
+9. WEATHER DISTRIBUTION AND WORLD SIMULATION
+
+Implement:
+
+- Region-based weather conditions.
+- Weather zones.
+- Moving weather systems.
+- Gradual weather transitions.
+- Different weather across distant locations.
+- Persistent weather state where appropriate.
+- Compatibility with world streaming.
+
+Do not force the entire 500+ km² world to have identical weather at all times.
+
+10. PERFORMANCE AND OPTIMISATION
+
+Implement:
+
+- GPU-friendly rain particles.
+- Particle pooling.
+- Weather effect LOD.
+- Distance-based particle density.
+- Efficient wind calculations.
+- Optimised environmental animation.
+- Mobile quality settings.
+- Desktop quality settings.
+
+Do not simulate every raindrop as an independent physics object.
+
+11. TESTING AND VALIDATION
+
+Test:
+
+- Clear-to-rain transitions.
+- Rain intensity changes.
+- Storm transitions.
+- Lightning illumination.
+- Thunder audio.
+- Wind direction.
+- Tree and grass movement.
+- Fog transitions.
+- Water interactions.
+- Wet surface appearance.
+- Regional weather.
+- Weather persistence.
+- Android performance.
+- Desktop performance.
+
+Measure actual frame time, draw calls, memory use and particle performance where available.
+
+12. STRICT DEVELOPMENT RULES
+
+- Preserve Phases 1–77.
+- Reuse existing sky, water, lighting and audio systems.
+- Do not create duplicate weather engines.
+- Do not remove existing features.
+- Do not begin Phase 79.
+- Do not deploy the project.
+- Do not modify Firebase permissions.
+- Fix regressions introduced by this phase.
+- Report actual implementation and test results.
+- Clearly identify simulated, incomplete or untested features.
+
+FINAL ACCEPTANCE CRITERIA
+
+UrbanVerse must support a complete dynamic weather system with rain, storms, wind, fog, lightning, environmental reactions, water interaction and weather audio.
+
+Provide:
+
+1. Weather conditions implemented.
+2. Rain simulation results.
+3. Storm and lightning results.
+4. Wind system results.
+5. Fog and mist results.
+6. Water and environment integration.
+7. Audio integration.
+8. Tests passed and failed.
+9. Performance measurements.
+10. Files modified and known limitations.
+
+Do not claim unimplemented or untested functionality.URBANVERSE — PHASE 79
+
+COMPLETE WORLD-WIDE SYSTEM INTEGRATION
+
+Continue development of the existing UrbanVerse project.
+
+Implement PHASE 79: COMPLETE WORLD-WIDE SYSTEM INTEGRATION.
+
+IMPORTANT:
+This is a major integration phase. Inspect the complete project architecture, all existing phases (1–78), shared systems, dependencies, world coordinates, data structures, rendering pipelines and gameplay connections before making changes.
+
+Do not rebuild the game from scratch. Integrate and repair existing systems while preserving all working features.
+
+1. COMPLETE WORLD INTEGRATION
+
+Integrate all 17 existing locations into one connected open world.
+
+Ensure:
+
+- All locations use consistent world coordinates.
+- Roads and transport connect correctly.
+- Terrain transitions are seamless.
+- Coastlines and water systems align.
+- Buildings remain correctly positioned.
+- World boundaries behave correctly.
+- Fast travel and navigation remain functional.
+- No unintended gaps or overlapping terrain exist.
+
+2. COMPLETE TRANSPORTATION INTEGRATION
+
+Connect all transportation systems.
+
+Include:
+
+- Roads and streets.
+- Highways and expressways.
+- Bridges and tunnels.
+- Mountain passes.
+- Railways and metro.
+- Airports and aircraft routes.
+- Ports and harbours.
+- Boats and marine routes.
+- Buses, taxis and public transport.
+- GPS and navigation.
+
+Verify that transportation routes connect to the correct locations.
+
+3. NPC AND POPULATION INTEGRATION
+
+Integrate:
+
+- NPC identities.
+- Character appearances.
+- Daily schedules.
+- Jobs and occupations.
+- Homes and workplaces.
+- Social interactions.
+- Relationships.
+- Navigation.
+- Population simulation.
+- NPC LOD.
+
+Preserve the intended 600,000 NPC identity target.
+
+Use realistic levels of simulation rather than rendering every NPC simultaneously.
+
+4. CHARACTER AND ANIMATION INTEGRATION
+
+Connect:
+
+- Player character models.
+- Character movement.
+- Walking and running.
+- Character physics.
+- Facial expressions.
+- Body animation.
+- Hand animation.
+- Interaction animations.
+- Vehicle entry and exit.
+- Character-water interaction.
+
+Ensure animations and physics do not conflict.
+
+5. ANIMAL AND ECOSYSTEM INTEGRATION
+
+Integrate the intended 200,000 animal identity target.
+
+Connect:
+
+- Land animals.
+- Flying animals.
+- Marine animals.
+- Habitats.
+- Migration.
+- Feeding and resting.
+- Animal animation.
+- Population simulation.
+- Ecosystem behaviour.
+
+Use suitable LOD and background simulation.
+
+6. COMPLETE VEHICLE INTEGRATION
+
+Integrate every vehicle category from Phases 61–72.
+
+Verify:
+
+- Vehicle models.
+- Vehicle interiors.
+- Cameras.
+- Vehicle physics.
+- Steering.
+- Suspension.
+- Acceleration and braking.
+- Sounds.
+- Animations.
+- Damage.
+- Maintenance.
+- Customisation.
+- Water and aircraft interaction.
+
+Ensure all vehicles work with the same world physics and input architecture.
+
+7. WATER, SKY AND WEATHER INTEGRATION
+
+Connect Phases 73–78.
+
+Verify:
+
+- Ocean simulation.
+- Rivers and lakes.
+- Waterfalls.
+- Wave movement.
+- Foam.
+- Reflections.
+- Underwater rendering.
+- Sun and moon.
+- Stars.
+- Clouds.
+- Day/night cycle.
+- Rain.
+- Storms.
+- Wind.
+- Fog.
+
+Ensure environmental systems remain synchronised across all world regions.
+
+8. BUILDINGS AND ENVIRONMENT INTEGRATION
+
+Connect:
+
+- Building structures.
+- Building interiors.
+- Architectural materials.
+- Different building colours.
+- Roads and sidewalks.
+- Trees and vegetation.
+- Terrain.
+- Environmental lighting.
+- Shadows.
+- Weather effects.
+
+Ensure buildings and environment remain consistent when moving between locations.
+
+9. STORY AND GAMEPLAY INTEGRATION
+
+Verify existing:
+
+- Main story.
+- Missions.
+- Characters.
+- Dialogue.
+- Relationships.
+- Player progression.
+- Economy.
+- Properties.
+- Jobs.
+- Reputation.
+- Law systems.
+- Hidden story consequences.
+- Multiple endings.
+
+Keep story choices and consequences consistent across the game.
+
+Do not expose hidden endings as a visible player-facing checklist.
+
+10. AUDIO AND VOICE INTEGRATION
+
+Connect all existing audio systems.
+
+Include:
+
+- Background ambience.
+- Environmental sounds.
+- Vehicle sounds.
+- Character sounds.
+- NPC dialogue.
+- Footsteps.
+- Water sounds.
+- Weather sounds.
+- Music.
+- Interaction audio.
+
+Inspect microphone-based conversation and speech services honestly. If external credentials or services are missing, report that dependency rather than pretending live voice conversation works.
+
+11. SAVE AND DATA INTEGRATION
+
+Verify:
+
+- Player progress.
+- Character state.
+- World time.
+- Weather state where supported.
+- Properties.
+- Vehicle ownership.
+- Customisation.
+- Economy.
+- Mission progress.
+- Story choices.
+- Authentication.
+- Cloud saving.
+
+Preserve the existing Firebase Authentication and Cloud Save architecture.
+
+Do not perform Firebase administrative deployment or permission changes.
+
+12. USER INTERFACE INTEGRATION
+
+Verify:
+
+- Main menu.
+- Settings.
+- Map.
+- Navigation.
+- Interaction prompts.
+- Mission discovery.
+- Vehicle interaction.
+- Inventory and economy interfaces.
+- Mobile controls.
+- Desktop controls.
+
+Keep the main HUD minimal.
+
+Do not introduce unnecessary catalogues, directories or large permanent panels.
+
+13. WORLD STREAMING AND SYSTEM COMMUNICATION
+
+Ensure all systems work with:
+
+- Chunk loading.
+- Chunk unloading.
+- World boundaries.
+- Nearby simulation.
+- Distant simulation.
+- LOD transitions.
+- Background population simulation.
+- Shared world state.
+
+Prevent duplicate entities, memory leaks and conflicting updates.
+
+14. GLOBAL PERFORMANCE INTEGRATION
+
+Inspect:
+
+- CPU usage.
+- GPU workload.
+- Draw calls.
+- Frame time.
+- Memory usage.
+- Garbage collection.
+- Shader compilation.
+- Network requests.
+- Asset loading.
+- Physics workload.
+- NPC and animal simulation.
+
+Optimise bottlenecks without deleting existing world content or reducing the intended world scale.
+
+15. COMPLETE INTEGRATION TESTING
+
+Create an integration test report covering:
+
+- All 17 locations.
+- World navigation.
+- Transportation connections.
+- NPC systems.
+- Animal systems.
+- Character movement.
+- All vehicle categories.
+- Water systems.
+- Sky and weather.
+- Buildings and interiors.
+- Story and missions.
+- Audio and dialogue.
+- Save and load.
+- Authentication.
+- Mobile controls.
+- Desktop controls.
+- World streaming.
+
+Record actual failures, dependencies and repaired issues.
+
+16. STRICT DEVELOPMENT RULES
+
+- Preserve Phases 1–78.
+- Do not rebuild the project.
+- Do not remove existing features.
+- Do not replace real functionality with placeholders.
+- Do not create duplicate systems.
+- Do not begin Phase 80.
+- Do not deploy the project.
+- Do not modify Firebase permissions.
+- Do not delete unrelated files.
+- Fix integration regressions.
+- Report actual test results.
+- Separate completed, partially completed and untested features.
+
+FINAL ACCEPTANCE CRITERIA
+
+All major UrbanVerse systems must communicate correctly and operate together as one connected open-world game.
+
+Provide:
+
+1. Systems integrated.
+2. Locations verified.
+3. Transportation integration results.
+4. NPC and animal integration results.
+5. Vehicle integration results.
+6. Environmental integration results.
+7. Story and gameplay integration results.
+8. Save and load results.
+9. Integration tests passed and failed.
+10. Performance measurements.
+11. Files modified.
+12. Remaining dependencies and known limitations.
+
+Do not claim full integration unless the tests support it.URBANVERSE — PHASE 80
+
+COMPLETE ADVANCED PHYSICS AND SIMULATION VALIDATION
+
+Continue development of the existing UrbanVerse project.
+
+Implement PHASE 80: COMPLETE ADVANCED PHYSICS AND SIMULATION VALIDATION.
+
+IMPORTANT:
+Inspect the complete physics architecture and integration results from Phase 79 before making changes.
+
+Preserve all previous phases (1–79). This phase focuses on validating, correcting and improving existing physics. Do not replace the entire physics engine without a demonstrated technical reason.
+
+1. GLOBAL PHYSICS ARCHITECTURE
+
+Inspect and validate:
+
+- World gravity.
+- Coordinate systems.
+- Units and scale.
+- Collision architecture.
+- Rigid-body simulation.
+- Collision detection.
+- Physics update frequency.
+- Time-step handling.
+- Object mass and density.
+- Friction and restitution.
+- Physics stability.
+
+Ensure all systems use consistent units and coordinate conventions.
+
+2. CHARACTER PHYSICS
+
+Validate:
+
+- Walking movement.
+- Running and sprinting.
+- Jumping.
+- Landing.
+- Slopes.
+- Stairs.
+- Ground detection.
+- Character collision.
+- Sitting and standing.
+- Swimming interactions.
+- Vehicle entry and exit.
+- Moving-platform interaction.
+
+Prevent characters from falling through terrain, floating above surfaces or becoming stuck in geometry.
+
+3. VEHICLE PHYSICS
+
+Validate every existing vehicle category.
+
+Include:
+
+- Cars.
+- SUVs.
+- Sports cars.
+- Supercars.
+- Motorcycles.
+- Bicycles.
+- Buses.
+- Taxis.
+- Vans.
+- Trucks.
+- Emergency vehicles.
+- Industrial vehicles.
+- Off-road vehicles.
+- Boats.
+- Ships.
+- Aircraft.
+
+Test:
+
+- Acceleration.
+- Braking.
+- Steering.
+- Suspension.
+- Tire contact.
+- Vehicle mass.
+- Collision response.
+- Turning stability.
+- Terrain interaction.
+- Water buoyancy.
+- Aircraft movement.
+
+Do not use identical physics settings for fundamentally different vehicle categories.
+
+4. TERRAIN AND COLLISION PHYSICS
+
+Validate:
+
+- Hills.
+- Mountains.
+- Cliffs.
+- Roads.
+- Bridges.
+- Tunnels.
+- Buildings.
+- Interior floors.
+- Stairs.
+- Rocks.
+- Trees.
+- Shorelines.
+- Underwater terrain.
+
+Check collision geometry for gaps, overlaps and incorrect surface heights.
+
+5. WATER PHYSICS
+
+Validate Phases 73–75.
+
+Include:
+
+- Ocean waves.
+- River currents.
+- Lake surfaces.
+- Waterfalls.
+- Floating objects.
+- Boat buoyancy.
+- Ship buoyancy.
+- Water entry and exit.
+- Water displacement.
+- Wave-dependent vessel movement.
+- Character-water interaction.
+
+Ensure rendering and physical water surfaces use compatible coordinates and wave models.
+
+6. OBJECT AND ENVIRONMENT PHYSICS
+
+Validate:
+
+- Movable objects.
+- Dropped objects.
+- Doors.
+- Gates.
+- Furniture.
+- Interactive objects.
+- Vehicle components.
+- Environmental objects.
+- Floating objects.
+
+Use appropriate collision and physical behaviour without making every decorative object a continuously simulated rigid body.
+
+7. AIRCRAFT AND FLIGHT PHYSICS
+
+Validate the existing aircraft system.
+
+Include:
+
+- Aircraft movement.
+- Pitch.
+- Roll.
+- Yaw.
+- Turning.
+- Takeoff and landing.
+- Ground contact.
+- Airborne stability.
+- Wind interaction.
+- Collision boundaries.
+
+Ensure aircraft physics is separate from ordinary road-vehicle physics.
+
+8. NPC AND ANIMAL PHYSICS
+
+Validate:
+
+- NPC ground movement.
+- Collision avoidance.
+- Character spacing.
+- Animal movement.
+- Ground contact.
+- Terrain navigation.
+- Water interaction.
+- Moving-object interaction.
+
+Use simplified physics for distant simulated entities.
+
+9. ADVANCED COLLISION VALIDATION
+
+Test:
+
+- Character-to-world collision.
+- Vehicle-to-vehicle collision.
+- Vehicle-to-building collision.
+- Object-to-object collision.
+- Aircraft-to-world boundaries.
+- Boat-to-shoreline collision.
+- Character-to-vehicle collision.
+- Interior collision.
+- Moving-platform collision.
+
+Prevent objects from becoming trapped, passing through solid surfaces or generating unstable physics responses.
+
+10. SIMULATION STABILITY
+
+Inspect:
+
+- Fixed time steps.
+- Variable rendering frame rates.
+- Physics substeps.
+- Large frame-time spikes.
+- Object tunnelling.
+- Collision jitter.
+- Excessive penetration.
+- Floating-point precision.
+- World-coordinate stability.
+- Physics during chunk loading and unloading.
+
+Use appropriate numerical stability techniques.
+
+11. PERFORMANCE AND OPTIMISATION
+
+Improve:
+
+- Broad-phase collision detection.
+- Spatial partitioning.
+- Collision LOD.
+- Physics update scheduling.
+- Nearby detailed simulation.
+- Distant simplified simulation.
+- Object sleeping.
+- Reusable collision geometry.
+
+Do not continuously simulate every distant NPC, animal or decorative object.
+
+Preserve the intended world scale and existing features.
+
+12. AUTOMATED PHYSICS TESTING
+
+Create repeatable tests for:
+
+- Ground contact.
+- Character movement.
+- Vehicle suspension.
+- Braking and steering.
+- Collision response.
+- Water buoyancy.
+- Aircraft movement.
+- Object interaction.
+- Terrain collision.
+- World streaming.
+- Physics stability at different frame rates.
+
+Record actual test results and reproducible failures.
+
+13. STRICT DEVELOPMENT RULES
+
+- Preserve Phases 1–79.
+- Reuse existing physics architecture where possible.
+- Do not remove existing features.
+- Do not introduce fake test results.
+- Do not replace physical simulation with visual animation alone.
+- Do not begin Phase 81.
+- Do not deploy the project.
+- Do not modify Firebase permissions.
+- Do not delete unrelated files.
+- Fix regressions introduced by this phase.
+- Report actual implementation and test results.
+
+FINAL ACCEPTANCE CRITERIA
+
+UrbanVerse must have validated and stable physics across characters, vehicles, aircraft, terrain, objects, water and environmental interactions.
+
+Provide:
+
+1. Physics architecture inspection.
+2. Character physics results.
+3. Vehicle physics results.
+4. Aircraft physics results.
+5. Water physics results.
+6. Collision test results.
+7. Simulation stability results.
+8. Performance measurements.
+9. Tests passed and failed.
+10. Files modified.
+11. Known limitations.
+
+Clearly distinguish validated systems from systems that still need improvement. Do not claim untested functionality.  Please do this please

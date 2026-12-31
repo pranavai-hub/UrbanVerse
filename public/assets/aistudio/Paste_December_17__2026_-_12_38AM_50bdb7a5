@@ -1,0 +1,980 @@
+ URBANVERSE — PHASE 51
+
+COMPLETE HUMAN BODY AND CHARACTER ANIMATION
+
+Continue development of the existing UrbanVerse project.
+
+1. Inspect Existing Character Systems
+
+Inspect:
+
+- Phoenix Carter's existing 3D model and animations.
+- Celeste Morgan's existing 3D model and animations.
+- Existing NPC character models.
+- Skeletons, rigs, animation clips and state machines.
+- Character movement, physics and collision.
+- Existing clothing, hair and facial systems.
+- Character camera and interaction systems.
+
+Preserve all completed work from Phases 1–50. Reuse existing models and systems where appropriate.
+
+2. Realistic Human Anatomy and Body Structure
+
+Improve the full-body human models with anatomically plausible proportions:
+
+- Head and facial structure.
+- Neck and shoulders.
+- Chest and torso.
+- Spine and back.
+- Arms, elbows, wrists and hands.
+- Fingers and thumb structure.
+- Pelvis and hips.
+- Legs, knees and ankles.
+- Feet and toes.
+
+Ensure body proportions, joints and limb connections are natural and consistent.
+
+Avoid exaggerated proportions, rigid body shapes and visibly disconnected joints.
+
+3. Advanced Skeletal Rigging
+
+Develop or improve a reusable human skeleton system with:
+
+- Full-body bone hierarchy.
+- Spine and torso articulation.
+- Shoulder and arm articulation.
+- Elbow and wrist movement.
+- Finger and hand articulation.
+- Hip and leg articulation.
+- Knee and ankle movement.
+- Neck and head movement.
+- Facial animation controls where supported.
+
+Ensure smooth skin deformation and prevent joints from collapsing unnaturally.
+
+4. Character-Specific Improvements
+
+Phoenix Carter
+
+- Preserve his established character identity and appearance.
+- Improve full-body anatomy, facial structure and proportions.
+- Ensure his skeleton supports the complete movement system.
+- Maintain compatibility with his existing story and gameplay.
+
+Celeste Morgan
+
+- Preserve her established character identity and appearance.
+- Improve full-body anatomy, facial structure and proportions.
+- Support natural gestures and facial expressions.
+- Maintain compatibility with her existing story and NPC interactions.
+
+NPC characters
+
+- Improve shared character rigs and model quality.
+- Preserve distinct NPC appearances and identities.
+- Support different clothing, body proportions and professions.
+- Avoid making every NPC look identical.
+
+5. Facial Animation and Expressions
+
+Implement realistic facial animation where supported:
+
+- Eye movement and blinking.
+- Head orientation.
+- Eyebrow movement.
+- Mouth movement.
+- Speaking and listening expressions.
+- Smiling and neutral expressions.
+- Suitable emotional expressions.
+- Natural transitions between expressions.
+
+Avoid exaggerated or constantly moving facial features.
+
+6. Clothing and Character Appearance
+
+Improve:
+
+- Shirts, trousers and jackets.
+- Dresses and professional clothing.
+- Uniforms and workwear.
+- Shoes and accessories.
+- Hair and hairstyles.
+- Clothing material and fit.
+- Character-specific outfits.
+
+Ensure clothing fits the underlying body and does not visibly intersect or float.
+
+Use reusable clothing assets with controlled variation for NPCs.
+
+7. Full-Body Animation System
+
+Create or improve reusable animation clips for:
+
+- Idle standing.
+- Looking around.
+- Turning.
+- Head movement.
+- Hand gestures.
+- Talking.
+- Listening.
+- Sitting and standing.
+- Reaching and interacting.
+- Carrying suitable objects.
+- Entering and exiting vehicles.
+- Natural transitions between animations.
+
+Animations should blend smoothly without sudden snapping.
+
+8. Character Animation State Machine
+
+Create a consistent animation state system.
+
+Requirements:
+
+- Use appropriate animations for the current character state.
+- Blend transitions smoothly.
+- Prevent conflicting animations from running simultaneously.
+- Synchronise animation with movement and physics.
+- Support player-controlled characters and NPCs.
+- Avoid resetting animations unnecessarily.
+
+Keep movement physics separate from visual animation so animations do not incorrectly control character position.
+
+9. Character Interaction and World Integration
+
+Ensure characters can:
+
+- Face the person they are interacting with.
+- Use appropriate conversational gestures.
+- Reach suitable interactive objects.
+- Sit on compatible furniture.
+- Stand up naturally.
+- Enter and exit vehicles using appropriate animations.
+- Maintain correct ground contact.
+
+Preserve existing NPC schedules, dialogue, story interactions and player controls.
+
+10. Technical and Performance Requirements
+
+- Use reusable skeletons and animation clips.
+- Support shared animation assets.
+- Avoid unnecessarily duplicating high-resolution character models.
+- Use suitable LOD for distant NPCs.
+- Reduce animation update frequency for distant characters.
+- Avoid unnecessary per-frame object creation.
+- Maintain correct skinning and resource disposal.
+- Preserve Android and desktop compatibility.
+
+Do not generate hundreds of thousands of independent high-detail character models. Build a reusable character asset and animation pipeline.
+
+11. Compatibility
+
+Preserve all completed Phases 1–50, including:
+
+- All 17 locations.
+- Buildings and interiors.
+- Transportation networks.
+- NPC identities and daily routines.
+- Tree and vegetation systems.
+- Materials and lighting.
+- Weather and atmosphere.
+- Existing character controls, story missions and saves.
+
+Do not begin Phase 52 or any other future phase.
+
+12. Testing and Final Report
+
+Test Phoenix Carter, Celeste Morgan and representative NPC models.
+
+Verify:
+
+1. Anatomical proportions and model quality.
+2. Skeleton hierarchy and joint deformation.
+3. Facial animation.
+4. Clothing fit and model intersections.
+5. Animation transitions.
+6. Sitting, standing and interaction animations.
+7. Ground contact and movement synchronisation.
+8. Vehicle entry and exit compatibility.
+9. NPC LOD and animation performance.
+10. Desktop and mobile performance.
+11. Existing save and gameplay compatibility.
+
+Report the actual character models, skeletons, animation clips and systems implemented. Include tests executed, measured performance and remaining limitations.
+
+Do not claim motion-captured or advanced facial animation unless those systems are actually implemented.
+
+Important restrictions: Inspect before editing. Preserve existing working code and files. Use the current Three.js architecture. Do not introduce unsupported APIs, perform Firebase Admin operations, modify cloud permissions or deploy the project.
+
+Complete and validate Phase 51 before proceeding.URBANVERSE — PHASE 52
+
+COMPLETE WALKING, RUNNING AND SPRINTING
+
+Continue development of the existing UrbanVerse project.
+
+1. Inspect Existing Movement Systems
+
+- Inspect Phoenix Carter's movement controller.
+- Inspect existing NPC locomotion.
+- Review character animations, skeletal rigs and physics from Phase 51.
+- Review camera follow, ground detection and collision systems.
+- Identify unnatural movement, foot sliding, animation snapping and control delays.
+- Preserve all completed work from Phases 1–51.
+
+2. Realistic Walking
+
+Implement natural walking with:
+
+- Smooth acceleration and deceleration.
+- Natural alternating leg movement.
+- Realistic foot placement.
+- Appropriate arm swings.
+- Natural torso and head movement.
+- Correct walking speed.
+- Smooth turning while walking.
+- Proper movement on slopes and uneven terrain.
+
+Walking should look natural from both close and normal gameplay camera distances.
+
+3. Realistic Running
+
+Implement a separate running animation and movement state:
+
+- Faster movement than walking.
+- Natural running posture.
+- Appropriate arm and leg movement.
+- Correct foot-ground contact.
+- Smooth acceleration into running.
+- Smooth transition back to walking.
+- Stable movement around corners.
+- Appropriate movement on different terrain.
+
+Running must not simply play the walking animation at a faster speed.
+
+4. Sprinting System
+
+Implement a dedicated sprint state:
+
+- Faster movement than normal running.
+- Forward-leaning running posture.
+- Appropriate stride length and frequency.
+- Natural arm movement.
+- Smooth sprint start and stop.
+- Smooth transition between walking, running and sprinting.
+- Optional stamina integration only if a compatible system already exists.
+
+Keep movement responsive and avoid unrealistic acceleration.
+
+5. Movement Controls
+
+Desktop
+
+- WASD or existing movement keys.
+- Shift for sprinting.
+- Existing camera and direction controls.
+
+Mobile
+
+- Responsive virtual joystick.
+- Dedicated sprint control.
+- Smooth directional movement.
+- Proper touch handling.
+- Controls that adapt to different screen sizes.
+
+Preserve the existing mobile control layout where possible. Do not add unnecessary gameplay buttons.
+
+6. Directional Movement
+
+Support natural:
+
+- Forward walking and running.
+- Backward movement.
+- Left and right movement.
+- Diagonal movement.
+- Turning while moving.
+- Stopping and changing direction.
+- Movement while facing a target.
+
+Prevent diagonal movement from becoming unintentionally faster than straight movement.
+
+7. Terrain-Aware Locomotion
+
+Ensure character movement works across:
+
+- Flat roads and pavements.
+- Grass and soil.
+- Sand and beaches.
+- Mountain slopes.
+- Hills and uneven terrain.
+- Stairs and ramps.
+- Indoor floors.
+
+Adjust movement and animation according to terrain where appropriate.
+
+Prevent foot penetration, floating characters and sudden vertical movement.
+
+8. Animation Synchronisation
+
+Connect the movement controller with the animation state machine from Phase 51.
+
+Requirements:
+
+- Match footstep timing with actual movement.
+- Avoid visible foot sliding.
+- Blend walking, running and sprinting smoothly.
+- Synchronise turning with movement direction.
+- Avoid animation snapping.
+- Ensure the character stops naturally.
+- Keep movement physics independent from visual animation.
+
+9. NPC Locomotion
+
+Apply the improved locomotion system to NPCs:
+
+- Walking during normal routines.
+- Running when appropriate to an existing gameplay event.
+- Natural stopping and turning.
+- Suitable movement speeds for different NPC roles.
+- Smooth transitions between idle and movement.
+- Correct navigation around obstacles and other people.
+
+Do not make every NPC run or sprint continuously.
+
+10. Camera Integration
+
+- Maintain smooth camera following.
+- Prevent sudden camera jumps during movement transitions.
+- Keep the character correctly framed.
+- Preserve existing camera modes.
+- Ensure camera behaviour works indoors and outdoors.
+- Maintain mobile touch-camera compatibility.
+
+11. Performance and Compatibility
+
+- Reuse animation clips and character rigs.
+- Avoid unnecessary animation calculations.
+- Update distant NPC animations less frequently.
+- Prevent physics and animation conflicts.
+- Avoid creating new objects every frame.
+- Preserve desktop and mobile performance.
+- Maintain compatibility with existing saves and controls.
+
+Do not reduce world size or remove existing systems to hide performance issues.
+
+12. Testing and Final Report
+
+Test walking, running and sprinting across representative areas in all 17 locations.
+
+Verify:
+
+1. Movement responsiveness.
+2. Walking animation quality.
+3. Running animation quality.
+4. Sprint animation quality.
+5. Acceleration and deceleration.
+6. Foot-ground contact.
+7. Direction changes and diagonal movement.
+8. Slope and stair movement.
+9. Desktop and mobile controls.
+10. Camera follow behaviour.
+11. NPC locomotion.
+12. Frame time and physics stability.
+
+Report actual movement speeds, animation states, controls implemented, tests executed, measured performance and remaining limitations.
+
+Important restrictions: Inspect before editing. Preserve all completed work from Phases 1–51. Use the existing Three.js architecture. Do not introduce unsupported APIs, perform Firebase Admin operations, modify cloud permissions or deploy the project.
+
+Complete and validate Phase 52 before proceeding.URBANVERSE — PHASE 53
+
+COMPLETE ADVANCED CHARACTER MOVEMENT AND INTERACTION
+
+Continue development of the existing UrbanVerse project.
+
+1. Inspect Existing Systems
+
+Inspect:
+
+- Phoenix Carter's character controller.
+- Celeste Morgan's character interactions.
+- NPC movement and navigation.
+- Animation state machine from Phase 51.
+- Walking, running and sprinting from Phase 52.
+- Character physics and collision.
+- Existing interactive objects and buildings.
+
+Preserve all completed work from Phases 1–52. Extend existing systems instead of creating conflicting controllers.
+
+2. Advanced Character Movement
+
+Implement natural movement actions:
+
+- Jumping.
+- Crouching.
+- Standing up.
+- Turning in place.
+- Side-stepping.
+- Backward movement.
+- Smooth directional changes.
+- Walking up and down stairs.
+- Moving across slopes.
+- Controlled movement on uneven terrain.
+
+Each action should have appropriate animations, transitions and collision handling.
+
+3. Climbing and Traversal
+
+Where suitable geometry and gameplay support it, implement:
+
+- Climbing accessible ladders.
+- Stepping over small obstacles.
+- Mounting and dismounting suitable platforms.
+- Moving across designated traversal areas.
+- Entering and leaving elevated accessible spaces.
+
+Do not allow arbitrary climbing through buildings, walls or inaccessible terrain.
+
+4. Sitting and Standing
+
+Improve interactions with furniture and designated locations:
+
+- Sit on suitable chairs and benches.
+- Sit naturally on sofas.
+- Stand up smoothly.
+- Align the character with the seat.
+- Prevent incorrect body positioning.
+- Support suitable NPC sitting behaviour.
+
+Preserve the existing building-interior interactions from Phase 44.
+
+5. Object Interaction
+
+Implement natural interaction animations for supported objects:
+
+- Opening and closing doors.
+- Using switches.
+- Interacting with counters.
+- Reaching for objects.
+- Picking up and placing supported objects.
+- Using workstations.
+- Interacting with suitable public facilities.
+
+Only activate interactions when the object is accessible and within a valid interaction range.
+
+6. Character Interaction System
+
+Create a consistent interaction framework:
+
+- Detect nearby interactive objects.
+- Identify valid interaction points.
+- Align the character correctly.
+- Play the appropriate animation.
+- Complete the interaction.
+- Return to the correct movement state.
+
+Show interaction prompts only when relevant. Avoid permanent interaction buttons or unnecessary HUD elements.
+
+7. Character-to-Character Interactions
+
+Support natural interactions between characters:
+
+- Facing another character.
+- Greeting gestures.
+- Conversation gestures.
+- Listening animations.
+- Hand gestures.
+- Suitable social interactions.
+- Natural movement after conversations.
+
+Preserve existing story dialogue and NPC relationships. Keep interactions age-appropriate and non-explicit.
+
+8. Environmental Movement
+
+Ensure character actions work correctly around:
+
+- Buildings and doorways.
+- Furniture and interiors.
+- Roads and pavements.
+- Parks and forests.
+- Beaches and shorelines.
+- Stairs and ramps.
+- Bridges and tunnels.
+- Suitable mountain paths.
+
+Prevent characters from passing through solid objects or becoming stuck in geometry.
+
+9. Animation State Integration
+
+Integrate every new action with the existing animation state machine.
+
+Requirements:
+
+- Smooth transitions between movement and interaction.
+- No conflicting animations.
+- Correct animation priority.
+- Appropriate animation duration.
+- Correct character orientation.
+- Proper return to idle or movement.
+- Synchronisation with physics and collision.
+
+10. Desktop and Mobile Controls
+
+Desktop:
+
+- Preserve existing movement keys.
+- Add compatible action inputs only where necessary.
+- Prevent conflicting key bindings.
+
+Mobile:
+
+- Preserve the existing virtual joystick.
+- Provide contextual action controls.
+- Keep touch targets usable.
+- Avoid unnecessary permanent buttons.
+- Ensure the interface adapts to different screen sizes.
+
+11. NPC Behaviour
+
+Enable NPCs to use suitable advanced movement:
+
+- Sit and stand during daily routines.
+- Interact with doors and workplaces.
+- Use accessible stairs.
+- Perform occupation-related interactions.
+- Navigate around furniture and obstacles.
+- Return to their normal schedules after interactions.
+
+Do not make every NPC perform every action. Use role-appropriate behaviours.
+
+12. Performance and Compatibility
+
+- Reuse existing animation assets.
+- Use efficient interaction detection.
+- Avoid unnecessary physics calculations.
+- Prevent duplicate interaction listeners.
+- Use LOD for distant NPCs.
+- Preserve mobile and desktop performance.
+- Maintain compatibility with existing saves.
+
+13. Testing and Final Report
+
+Test Phoenix Carter, Celeste Morgan and representative NPCs.
+
+Verify:
+
+1. Jumping and crouching.
+2. Stairs and slope traversal.
+3. Sitting and standing.
+4. Door and object interactions.
+5. Character-to-character interactions.
+6. Animation blending and state transitions.
+7. Collision and obstacle handling.
+8. Desktop and mobile controls.
+9. NPC routine compatibility.
+10. Frame time and memory usage.
+
+Report actual implemented actions, interaction types, test results, measured performance and remaining limitations.
+
+Important restrictions: Inspect before editing. Preserve all completed work from Phases 1–52. Use the current Three.js architecture. Do not introduce unsupported APIs, perform Firebase Admin operations, modify cloud permissions or deploy the project.
+
+Complete and validate Phase 53 before proceeding.URBANVERSE — PHASE 54
+
+COMPLETE CHARACTER PHYSICS AND COLLISION
+
+Continue development of the existing UrbanVerse project.
+
+1. Inspect Existing Physics Systems
+
+Inspect:
+
+- Player character physics.
+- NPC collision and movement.
+- Ground detection and terrain collision.
+- Building and interior collision.
+- Vehicle collision.
+- Existing physics engine or custom physics implementation.
+- Animation and movement synchronisation.
+
+Preserve all completed work from Phases 1–53. Do not introduce a second conflicting physics system.
+
+2. Human Character Physics
+
+Implement a consistent character physics controller supporting:
+
+- Gravity.
+- Ground detection.
+- Ground contact.
+- Vertical movement.
+- Jumping physics.
+- Landing detection.
+- Acceleration and deceleration.
+- Stable movement on slopes.
+- Collision response.
+- Controlled stopping.
+
+Characters must remain correctly positioned on the ground without floating or sinking.
+
+3. Collision Detection
+
+Implement accurate collision for:
+
+- Buildings and walls.
+- Doors and doorframes.
+- Furniture.
+- Floors and ceilings.
+- Stairs and ramps.
+- Roads and pavements.
+- Bridges and tunnels.
+- Trees and large vegetation.
+- Rocks and terrain obstacles.
+- Vehicles and other solid objects.
+
+Use appropriate collision shapes rather than unnecessarily complex mesh collisions everywhere.
+
+4. Character-to-Environment Collision
+
+Ensure characters:
+
+- Cannot walk through solid walls.
+- Cannot pass through closed doors.
+- Cannot fall through floors.
+- Cannot move through solid furniture.
+- Cannot enter inaccessible building areas.
+- Remain within valid terrain boundaries.
+- Can use legitimate entrances and pathways.
+
+Prevent collision gaps and unexpected movement through geometry.
+
+5. Slope and Uneven Terrain Physics
+
+Improve movement on:
+
+- Hills.
+- Mountain paths.
+- Sloping roads.
+- Uneven ground.
+- Sand.
+- Grass.
+- Rocky terrain.
+- Stairs and ramps.
+
+Requirements:
+
+- Stable ground detection.
+- Appropriate slope limits.
+- Natural uphill and downhill movement.
+- Correct foot-ground positioning.
+- Controlled sliding where appropriate.
+- No sudden vertical jumps caused by terrain transitions.
+
+6. Jumping and Landing Physics
+
+Implement consistent jumping behaviour:
+
+- Grounded-state verification before jumping.
+- Controlled jump impulse.
+- Gravity-based movement.
+- Airborne state detection.
+- Landing detection.
+- Smooth return to grounded movement.
+- Prevention of unintended repeated jumps.
+
+Synchronise jump and landing animations with actual physics.
+
+7. Character-to-Character Collision
+
+Implement suitable collision between:
+
+- Player and NPCs.
+- NPCs and other NPCs.
+- Characters in crowded public areas.
+
+Avoid characters occupying exactly the same space.
+
+Use efficient collision handling so large NPC populations do not require expensive all-to-all collision checks.
+
+8. Vehicle and Character Collision
+
+Ensure proper collision between characters and vehicles.
+
+Verify:
+
+- Characters cannot pass through solid vehicle bodies.
+- Vehicle movement does not cause unstable character movement.
+- Characters can approach valid vehicle entry points.
+- Existing vehicle entry and exit interactions remain functional.
+- Characters remain stable near parked vehicles.
+
+Do not implement the full vehicle movement upgrade here; preserve its existing systems for later phases.
+
+9. Physics and Animation Synchronisation
+
+- Keep physics responsible for actual character movement.
+- Keep animations responsible for visual body movement.
+- Synchronise foot placement with ground contact.
+- Prevent animation from pushing characters through collision objects.
+- Handle interrupted animations safely.
+- Prevent sudden position snapping.
+- Maintain consistent character orientation.
+
+10. NPC Physics Optimisation
+
+- Use efficient collision representations.
+- Apply spatial partitioning or broad-phase collision detection.
+- Avoid checking every NPC against every other NPC.
+- Reduce distant NPC physics update frequency.
+- Use appropriate simplified collision for distant characters.
+- Preserve accurate collision for nearby active characters.
+
+11. Desktop and Mobile Compatibility
+
+- Maintain stable character movement on desktop.
+- Preserve responsive mobile controls.
+- Avoid frame-rate-dependent movement.
+- Use delta-time-based physics updates.
+- Handle different screen sizes and device performance.
+- Prevent physics instability during frame drops.
+
+12. Compatibility
+
+Preserve all completed work from Phases 1–53:
+
+- All 17 locations.
+- Buildings and interiors.
+- Roads and transportation.
+- NPC identities and schedules.
+- Character models and animations.
+- Walking, running and sprinting.
+- Advanced character interactions.
+- Existing vehicles and gameplay.
+- Saved data and world streaming.
+
+Do not begin Phase 55 or any other future phase.
+
+13. Testing and Final Report
+
+Test representative characters and environments across all 17 locations.
+
+Verify:
+
+1. Gravity and ground detection.
+2. Building and furniture collision.
+3. Slope and stair movement.
+4. Jumping and landing.
+5. Character-to-character collision.
+6. Vehicle-to-character collision.
+7. Animation and physics synchronisation.
+8. Collision performance in crowded areas.
+9. Desktop and mobile stability.
+10. Memory usage and physics update performance.
+11. Existing gameplay and save compatibility.
+
+Report the actual physics implementation, collision methods, test results, measured performance and remaining limitations.
+
+Do not claim realistic physical simulation unless the relevant behaviour is implemented and tested.
+
+Important restrictions: Inspect before editing. Preserve all completed work from Phases 1–53. Use the existing Three.js architecture and current physics implementation. Do not introduce unsupported APIs, perform Firebase Admin operations, modify cloud permissions or deploy the project.
+
+Complete and validate Phase 54 before proceeding.URBANVERSE — PHASE 55
+
+COMPLETE VEHICLE ENTRY, EXIT AND MOVEMENT INTEGRATION
+
+Continue development of the existing UrbanVerse project.
+
+1. Inspect Existing Systems
+
+Inspect:
+
+- Phoenix Carter's character controller.
+- Existing vehicle models and interaction points.
+- Vehicle seating and interior systems.
+- Character animations from Phase 51.
+- Movement systems from Phases 52–53.
+- Physics and collision from Phase 54.
+- Existing camera and vehicle controls.
+- Mobile and desktop input systems.
+
+Preserve all completed work from Phases 1–54. Extend existing systems instead of creating duplicate controllers.
+
+2. Vehicle Entry System
+
+Implement realistic vehicle entry:
+
+- Detect nearby usable vehicles.
+- Identify valid driver and passenger doors.
+- Display a contextual interaction prompt.
+- Align the character with the correct door.
+- Play an appropriate approach animation.
+- Open the door where supported.
+- Play a natural entering animation.
+- Position the character correctly in the seat.
+- Close the door where supported.
+- Transfer control to the vehicle system.
+
+The player must not teleport directly into the vehicle without a valid interaction.
+
+3. Vehicle Seating and Occupancy
+
+Create reliable seating logic:
+
+- Correct driver-seat alignment.
+- Correct passenger-seat alignment.
+- Appropriate seated character posture.
+- Correct character orientation.
+- Hand and foot positioning where supported.
+- Seat occupancy tracking.
+- Prevention of multiple characters occupying the same seat.
+- Proper character visibility and animation handling.
+
+Support existing vehicle categories where compatible.
+
+4. Vehicle Exit System
+
+Implement natural vehicle exit:
+
+- Detect available exit doors.
+- Verify the exit position is safe and accessible.
+- Play the appropriate exit animation.
+- Open the correct door where supported.
+- Move the character outside the vehicle.
+- Restore normal character control.
+- Close the door where supported.
+- Restore the character camera.
+
+Prevent exiting into walls, buildings, other vehicles or inaccessible terrain.
+
+5. Character and Vehicle Control Handover
+
+Create a reliable state transition between:
+
+On foot
+
+- Character movement controls active.
+- Character camera active.
+- Character physics active.
+
+Inside vehicle
+
+- Vehicle controls active.
+- Appropriate vehicle camera active.
+- Character movement input disabled.
+- Seated character animation active.
+
+Exiting vehicle
+
+- Vehicle movement input safely disabled.
+- Exit animation active.
+- Character position and collision restored.
+- On-foot controls reactivated.
+
+Prevent both control systems from operating simultaneously.
+
+6. Camera Integration
+
+Implement smooth camera transitions:
+
+- On-foot third-person camera.
+- Vehicle follow camera.
+- Interior or cockpit camera where supported.
+- Smooth transition during entry.
+- Smooth transition during exit.
+- Correct camera positioning around vehicle geometry.
+- Collision-aware camera behaviour.
+
+Preserve existing camera settings and user preferences.
+
+7. Vehicle Door and Interior Interaction
+
+Where supported:
+
+- Correct door selection.
+- Door opening and closing animations.
+- Driver and passenger seating.
+- Steering wheel and dashboard alignment.
+- Interior camera positioning.
+- Seat occupancy state.
+- Appropriate interaction feedback.
+
+Do not create fake doors or inaccessible vehicle interiors.
+
+8. Physics and Collision Integration
+
+Ensure:
+
+- Character collision is handled correctly while entering.
+- Character collision does not interfere with seated vehicle movement.
+- Vehicle collision remains active.
+- Exit positions are checked before placement.
+- Character ground detection is restored after exiting.
+- Vehicle and character positions remain synchronised.
+- No duplicated physics bodies are created.
+
+9. Desktop and Mobile Controls
+
+Desktop:
+
+- Preserve existing interaction and vehicle-control keys.
+- Provide a clear entry and exit interaction.
+- Avoid conflicting key bindings.
+
+Mobile:
+
+- Use contextual entry and exit controls.
+- Switch between on-foot and driving controls automatically.
+- Keep driving controls hidden while on foot.
+- Keep on-foot movement controls hidden or inactive while driving.
+- Preserve responsive touch layouts.
+
+Do not add unnecessary permanent HUD buttons.
+
+10. NPC Vehicle Integration
+
+Where supported:
+
+- NPC drivers should enter and exit vehicles correctly.
+- NPC passengers should use suitable seats.
+- Seat occupancy must remain consistent.
+- NPCs should not walk through vehicle doors or bodies.
+- NPC vehicle interactions should work with existing schedules and routines.
+
+Do not make every NPC use vehicles continuously.
+
+11. Compatibility
+
+Preserve all completed Phases 1–54:
+
+- All 17 locations.
+- Character models and animations.
+- Walking, running and sprinting.
+- Advanced character interactions.
+- Character physics and collision.
+- Existing vehicles and vehicle controls.
+- NPC schedules and navigation.
+- Buildings and interiors.
+- Existing missions and saved data.
+
+Do not begin Phase 56 or any other future phase.
+
+12. Testing and Final Report
+
+Test vehicle entry and exit using representative vehicle categories and locations.
+
+Verify:
+
+1. Vehicle detection and interaction prompts.
+2. Character approach and entry animations.
+3. Driver and passenger seat positioning.
+4. Door functionality.
+5. Vehicle control handover.
+6. Camera transitions.
+7. Safe exit-position validation.
+8. Character physics restoration.
+9. NPC vehicle interactions.
+10. Desktop and mobile controls.
+11. Collision stability and performance.
+12. Existing save compatibility.
+
+Report actual vehicle categories tested, working entry and exit interactions, test results, measured performance and remaining limitations.
+
+Important restrictions: Inspect before editing. Preserve all completed work from Phases 1–54. Use the existing Three.js and physics architecture. Do not introduce unsupported APIs, perform Firebase Admin operations, modify cloud permissions or deploy the project.
+
+Complete and validate Phase 55 before proceeding. Good job please do this also I will be thankful to you

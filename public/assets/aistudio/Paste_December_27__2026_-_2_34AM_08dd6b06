@@ -1,0 +1,1231 @@
+ PHASE 101 — ADVANCED GLOBAL ECONOMY, FINANCIAL MARKETS AND DYNAMIC BUSINESS ECOSYSTEM
+
+Main Objective
+
+Build a persistent, interconnected economic simulation across UrbanVerse. Businesses should operate independently, NPCs should participate in economic activities, and market conditions should evolve based on supply, demand and world events.
+
+1. Global Economic Engine
+
+Implement a unified economic system tracking:
+
+- Money circulation
+- Consumer spending
+- Business revenue
+- Operating expenses
+- Employment income
+- Product demand
+- Supply availability
+- Regional economic activity
+- Inflation simulation
+- Economic growth and decline
+
+Use one consistent economic data model.
+
+2. Dynamic Business Ecosystem
+
+Support different business categories:
+
+- Restaurants and cafés
+- Supermarkets
+- Retail stores
+- Vehicle dealerships
+- Repair workshops
+- Hotels
+- Entertainment venues
+- Industrial businesses
+- Farms and agricultural businesses
+- Transport companies
+- Service providers
+
+Each business should have a persistent identity, location, ownership, employees and operating state.
+
+3. Supply and Demand System
+
+Implement:
+
+- Product availability
+- Inventory levels
+- Customer demand
+- Supplier relationships
+- Restocking
+- Shortages
+- Surplus inventory
+- Regional demand differences
+
+Prices should respond gradually to economic conditions within sensible limits.
+
+4. NPC Economic Behaviour
+
+Connect the economy with the NPC systems from Phases 91–100.
+
+NPCs should:
+
+- Receive simulated income.
+- Purchase appropriate products.
+- Visit relevant businesses.
+- Make spending decisions.
+- Consider available money and personal preferences.
+- Respond to changing prices.
+- Participate in employment and business activities.
+
+Avoid unlimited money creation or duplicate transactions.
+
+5. Employment and Salary System
+
+Implement:
+
+- Job vacancies
+- Recruitment
+- Employee records
+- Salary schedules
+- Promotions
+- Career progression
+- Employee performance
+- Business staffing requirements
+
+Integrate employment records with NPC identities and daily schedules.
+
+6. Player Economic Integration
+
+Connect the player's existing financial systems with the global economy.
+
+Support existing gameplay features such as:
+
+- Business ownership
+- Property ownership
+- Business income
+- Operating expenses
+- Purchases
+- Banking
+- Financial records
+- Economic progression
+
+Ensure player transactions and NPC transactions use consistent accounting rules.
+
+7. Financial Market Simulation
+
+Create a fictional in-game financial market.
+
+Possible features:
+
+- Company valuations
+- Business performance indicators
+- Market prices
+- Economic news
+- Regional market trends
+- Simulated investment portfolios
+- Market volatility
+
+All financial markets must remain fictional and use in-game currency. Do not connect to real financial accounts or real-money trading.
+
+8. Regional Economic Differences
+
+Allow different cities and settlements to develop distinct economies.
+
+Examples:
+
+- Industrial regions focus on manufacturing.
+- Coastal regions support marine businesses and tourism.
+- Agricultural areas support farming and food supply.
+- Major cities contain larger commercial sectors.
+- Tourist destinations experience changing seasonal demand.
+
+Use the existing geography and business locations.
+
+9. Economic Events
+
+Introduce dynamic events:
+
+- New business openings
+- Business closures
+- Product shortages
+- Increased tourism
+- Seasonal demand
+- New employment opportunities
+- Supply disruptions
+- Regional economic growth
+- Temporary price changes
+
+Events should have measurable and consistent effects.
+
+10. Business Ownership and Management
+
+Allow existing business ownership mechanics to interact with the economic engine.
+
+Implement:
+
+- Business financial summaries
+- Revenue and expense tracking
+- Inventory management
+- Employee management
+- Business performance
+- Profit and loss calculations
+- Business condition and operating status
+
+Do not create duplicate business-management interfaces.
+
+11. Economic Simulation at Scale
+
+Use efficient simulation levels:
+
+Nearby businesses: Detailed transactions and customer interactions.
+
+Regional businesses: Aggregated sales, inventory and employment updates.
+
+Distant businesses: Statistical economic simulation.
+
+Use scheduled updates, event-driven calculations and efficient data structures.
+
+12. Persistence and Accounting Integrity
+
+Ensure:
+
+- Persistent business identities
+- Consistent player balances
+- Accurate transaction records
+- Unique transaction IDs
+- Duplicate transaction prevention
+- Valid inventory calculations
+- Save and reload compatibility
+- Recovery from interrupted updates
+
+Use safe transaction handling for financial state changes.
+
+13. Testing
+
+Test:
+
+- NPC purchases
+- Business revenue
+- Employee salaries
+- Inventory changes
+- Supply and demand
+- Dynamic pricing
+- Business ownership
+- Regional economic differences
+- Financial calculations
+- Save and reload behaviour
+- Long-duration simulation
+- Mobile and desktop performance
+
+Include automated accounting consistency checks.
+
+14. Project Protection
+
+Inspect the existing project before implementation.
+
+Preserve all systems from Phases 1–100.
+
+Do not:
+
+- Delete existing businesses or properties.
+- Reset player financial records.
+- Replace working banking systems unnecessarily.
+- Introduce real-money financial services.
+- Add multiplayer interfaces.
+- Expose API credentials.
+- Modify Firebase administration permissions.
+- Deploy without approval.
+- Begin Phase 102.
+
+15. Completion Report
+
+Provide:
+
+1. Economic systems implemented
+2. Business categories supported
+3. NPC economic integration
+4. Financial market simulation status
+5. Files created or modified
+6. Actual test results
+7. Performance measurements
+8. Remaining limitations
+
+Clearly distinguish functional systems from simulated economic behaviour.
+
+COMPLETION CRITERION: UrbanVerse should have a connected fictional economy in which businesses, employees, customers, supply, demand and regional economic conditions influence one another consistently.PHASE 102 — ADVANCED BANKING, LOANS, CREDIT AND PERSONAL FINANCE SIMULATION
+
+Main Objective
+
+Develop a realistic in-game banking and financial management system. Players and NPCs should interact with banks, maintain accounts, make transactions, manage loans and participate in the fictional economy.
+
+1. Global Banking Network
+
+Create a fictional banking network with:
+
+- Multiple banks
+- Bank branches
+- ATMs
+- Digital banking services
+- Business banking
+- Personal banking
+- Bank account management
+
+Each bank should have a unique identity, location and financial records.
+
+2. Player Bank Accounts
+
+Implement:
+
+- Savings accounts
+- Current accounts
+- Multiple account support where appropriate
+- Account balances
+- Transaction history
+- Deposits
+- Withdrawals
+- Bank transfers
+- Account statements
+
+All balances must remain consistent with the existing player financial system.
+
+3. ATM System
+
+Create interactive ATMs throughout UrbanVerse.
+
+Features:
+
+- Withdraw in-game currency
+- Deposit money where supported
+- Check account balance
+- View recent transactions
+- Change simulated account PIN
+- Display transaction confirmation
+
+Protect account information and prevent duplicate transactions.
+
+4. Digital Banking Interface
+
+Create a clean in-game banking interface containing:
+
+- Account overview
+- Available balance
+- Recent transactions
+- Transfer interface
+- Loan information
+- Credit information
+- Financial statements
+- Bank notifications
+
+Keep it accessible through the existing phone or banking interaction system. Do not clutter the main HUD.
+
+5. Loan System
+
+Implement fictional in-game loans:
+
+- Personal loans
+- Vehicle loans
+- Property loans
+- Business loans
+- Education loans
+
+Each loan should define:
+
+- Principal amount
+- Interest rate
+- Repayment schedule
+- Remaining balance
+- Due dates
+- Loan status
+
+Use validated financial calculations and clear repayment rules.
+
+6. Credit Score Simulation
+
+Create an in-game credit profile based on:
+
+- Repayment history
+- Existing debt
+- Payment consistency
+- Account history
+- Financial behaviour
+
+Credit scores should change gradually according to documented game rules.
+
+Do not connect this system to real credit bureaus.
+
+7. Loan Repayment
+
+Implement:
+
+- Scheduled repayments
+- Manual repayments
+- Outstanding balance calculations
+- Interest calculations
+- Payment notifications
+- Missed-payment status
+- Early repayment rules
+
+Prevent duplicate deductions and invalid negative balances.
+
+8. NPC Banking Behaviour
+
+Integrate banking with NPC identities and occupations.
+
+NPCs should:
+
+- Receive simulated salaries
+- Maintain account balances
+- Make appropriate purchases
+- Pay recurring expenses
+- Repay simulated loans
+- Save money according to their financial profiles
+
+Use simplified background simulation for distant NPCs.
+
+9. Business Banking
+
+Allow businesses to maintain fictional bank accounts.
+
+Support:
+
+- Business deposits
+- Revenue deposits
+- Employee salary payments
+- Supplier payments
+- Operating expenses
+- Loan repayments
+- Financial statements
+
+Integrate with Phase 101's economic engine.
+
+10. Financial Notifications
+
+Implement notifications for:
+
+- Successful transactions
+- Failed transactions
+- Salary deposits
+- Loan repayments
+- Upcoming payment dates
+- Account activity
+- Business financial updates
+
+Avoid excessive notifications.
+
+11. Security and Data Integrity
+
+Implement:
+
+- Server-side validation where a trusted backend exists
+- Transaction identifiers
+- Duplicate transaction protection
+- Input validation
+- Secure account access
+- Safe balance updates
+- Save integrity checks
+
+Never expose secret credentials or trust client-side balance changes for authoritative financial operations.
+
+12. Testing
+
+Test:
+
+- Account creation
+- Deposits and withdrawals
+- Bank transfers
+- ATM interactions
+- Loan calculations
+- Repayment schedules
+- Credit score updates
+- NPC banking
+- Business accounts
+- Duplicate transaction prevention
+- Save and reload behaviour
+- Mobile and desktop compatibility
+
+13. Project Protection
+
+Inspect the existing banking, economy and save architecture first.
+
+Preserve all systems from Phases 1–101.
+
+Do not:
+
+- Reset existing financial balances.
+- Delete existing banking features.
+- Create duplicate financial ledgers.
+- Connect real banking accounts.
+- Introduce real-money transactions.
+- Add multiplayer interfaces.
+- Modify Firebase administration permissions.
+- Deploy without approval.
+- Begin Phase 103.
+
+14. Completion Report
+
+Provide:
+
+1. Banking features implemented
+2. Account types supported
+3. Loan and credit functionality
+4. NPC and business banking integration
+5. Files created or modified
+6. Actual test results
+7. Financial calculation validation
+8. Remaining limitations
+
+Clearly distinguish functional banking mechanics from simulated background activity.
+
+COMPLETION CRITERION: UrbanVerse should have a consistent fictional banking ecosystem connected to the player, NPCs, businesses and global economy.PHASE 103 — ADVANCED REAL ESTATE, PROPERTY MARKET AND DYNAMIC HOUSING SYSTEM
+
+Main Objective
+
+Develop a persistent real-estate simulation connecting residential properties, commercial buildings, property ownership, rental markets, housing demand and regional development.
+
+1. Global Property Database
+
+Create a unified property registry covering:
+
+- Houses
+- Apartments
+- Villas
+- Penthouses
+- Shops
+- Offices
+- Hotels
+- Warehouses
+- Factories
+- Farms
+- Commercial complexes
+- Industrial properties
+
+Every property must have a unique persistent ID.
+
+2. Property Ownership
+
+Support:
+
+- Player-owned properties
+- NPC-owned properties
+- Business-owned properties
+- Government-owned properties
+- Unoccupied properties
+- Properties available for sale
+
+Track ownership, purchase history and property status.
+
+3. Dynamic Property Market
+
+Develop a simulated market influenced by:
+
+- Location
+- Property category
+- Building condition
+- Nearby facilities
+- Regional demand
+- Business activity
+- Population changes
+- Infrastructure development
+- Economic conditions
+
+Property prices should change gradually and remain within sensible limits.
+
+4. Buying and Selling
+
+Allow players to:
+
+- Browse available properties
+- Visit properties physically
+- Inspect buildings
+- Purchase properties
+- Sell owned properties
+- Review property information
+- Compare property values
+
+Use the existing property interaction and financial systems.
+
+5. Rental Market
+
+Implement:
+
+- Residential rentals
+- Commercial rentals
+- Rental agreements
+- Rent collection
+- Payment schedules
+- Tenant records
+- Vacant properties
+- Lease expiration
+- Property maintenance responsibilities
+
+Prevent duplicate rent collection.
+
+6. NPC Housing Simulation
+
+NPCs should have suitable residential arrangements.
+
+Support:
+
+- Individual housing
+- Family homes
+- Shared accommodation
+- Apartments
+- Rental properties
+- Housing preferences
+- Residential relocation
+- Household formation
+
+Connect housing decisions to NPC income, relationships and life histories.
+
+7. Property Management
+
+Allow owners to manage:
+
+- Maintenance
+- Building condition
+- Repairs
+- Utility expenses
+- Rental income
+- Property occupancy
+- Operating costs
+- Property upgrades
+
+Display financial information through the existing property-management interface.
+
+8. Building Inspection and Interiors
+
+Integrate with existing building systems.
+
+Support:
+
+- Interior access where implemented
+- Room information
+- Building condition
+- Furniture and fixtures
+- Property entrances
+- Interactive inspection points
+- Visual property previews
+
+Do not create fake enterable interiors where none exist.
+
+9. Real Estate Businesses
+
+Introduce fictional:
+
+- Real estate agencies
+- Property developers
+- Rental agencies
+- Property management companies
+- Construction companies
+
+NPCs should participate in the property market through simplified background simulation.
+
+10. Regional Property Differences
+
+Different settlements should have distinct property markets.
+
+Consider:
+
+- Urban housing demand
+- Coastal tourism properties
+- Industrial property requirements
+- Agricultural land
+- Mountain-area properties
+- Commercial districts
+
+Use existing world geography and settlement identities.
+
+11. Property Development
+
+Support controlled development mechanics:
+
+- Building renovation
+- Property upgrades
+- Interior improvements
+- Commercial conversion where permitted
+- Land development
+- Building condition improvements
+
+Do not automatically alter terrain or replace existing city layouts.
+
+12. Population and Economy Integration
+
+Connect property activity with Phases 100–102.
+
+Ensure:
+
+- Housing demand responds to population changes.
+- Rent reflects simulated market conditions.
+- NPC income influences housing choices.
+- Businesses require suitable premises.
+- Property transactions update banking records.
+- Ownership changes persist correctly.
+
+13. Performance and Persistence
+
+Use:
+
+- Compact property records
+- Spatial indexing
+- Lazy loading
+- Background market updates
+- Event-driven valuation changes
+- Efficient save operations
+
+Do not load every property interior simultaneously.
+
+14. Testing
+
+Test:
+
+- Property registration
+- Ownership transfers
+- Buying and selling
+- Rental agreements
+- Rent collection
+- NPC housing decisions
+- Property valuation
+- Maintenance costs
+- Banking integration
+- Save and reload compatibility
+- Mobile and desktop performance
+
+15. Project Protection
+
+Inspect the existing property, economy, banking and building systems first.
+
+Preserve all systems from Phases 1–102.
+
+Do not:
+
+- Delete existing properties or buildings.
+- Reset player ownership.
+- Break existing property income.
+- Duplicate banking or financial ledgers.
+- Add multiplayer interfaces.
+- Modify Firebase administration permissions.
+- Deploy without approval.
+- Begin Phase 104.
+
+16. Completion Report
+
+Provide:
+
+1. Property categories implemented
+2. Buying and selling functionality
+3. Rental system status
+4. NPC housing integration
+5. Files created or modified
+6. Actual test results
+7. Performance measurements
+8. Remaining limitations
+
+Clearly distinguish fully functional property mechanics from simulated market activity.
+
+COMPLETION CRITERION: UrbanVerse should have a connected real-estate ecosystem in which property ownership, housing, rentals, businesses and market values evolve consistently.PHASE 104 — ADVANCED CONSTRUCTION, ARCHITECTURE AND CITY DEVELOPMENT SIMULATION
+
+Main Objective
+
+Develop a realistic construction and city-development system where buildings can be planned, constructed, renovated and maintained. NPC workers and construction businesses should participate in development activities.
+
+1. Construction Industry
+
+Create a connected construction ecosystem containing:
+
+- Construction companies
+- Architects
+- Engineers
+- Contractors
+- Construction workers
+- Building inspectors
+- Material suppliers
+- Property developers
+
+Give important companies and characters persistent identities.
+
+2. Building Planning System
+
+Implement a building-planning architecture supporting:
+
+- Residential buildings
+- Commercial buildings
+- Industrial buildings
+- Public facilities
+- Entertainment buildings
+- Agricultural structures
+- Infrastructure facilities
+
+Each project should have a unique ID, location, building category and construction plan.
+
+3. Construction Lifecycle
+
+Create realistic project stages:
+
+1. Planning
+2. Design
+3. Site preparation
+4. Foundation
+5. Structural construction
+6. Exterior development
+7. Interior construction
+8. Inspection
+9. Completion
+10. Maintenance
+
+Use staged visual progression instead of instantly spawning completed buildings.
+
+4. Construction Materials
+
+Simulate materials such as:
+
+- Concrete
+- Steel
+- Bricks
+- Glass
+- Timber
+- Roofing materials
+- Electrical components
+- Plumbing materials
+- Finishing materials
+
+Track material requirements, inventory, delivery and consumption.
+
+5. Construction Equipment
+
+Integrate suitable fictional construction equipment:
+
+- Excavators
+- Cranes
+- Bulldozers
+- Concrete mixers
+- Trucks
+- Forklifts
+- Road construction equipment
+
+Use existing vehicle models and physics where available. Do not duplicate vehicle systems.
+
+6. Construction Worker Simulation
+
+NPC workers should:
+
+- Travel to construction sites.
+- Follow simulated work schedules.
+- Perform assigned tasks.
+- Coordinate with supervisors.
+- Transport materials.
+- Operate supported equipment.
+- Take breaks.
+- Return home after work.
+
+Use simplified background simulation for distant workers.
+
+7. Architectural Design
+
+Support diverse building styles:
+
+- Modern architecture
+- Traditional architecture
+- Industrial architecture
+- Coastal architecture
+- Mountain architecture
+- Commercial architecture
+- Residential architecture
+
+Buildings should match their location, purpose and surrounding environment.
+
+8. Dynamic Construction Progress
+
+Construction progress should depend on:
+
+- Available materials
+- Workforce
+- Project budget
+- Construction schedule
+- Weather conditions
+- Equipment availability
+- Project requirements
+
+Prevent impossible or instant construction progress.
+
+9. City Development
+
+Allow controlled urban development through:
+
+- New residential areas
+- Commercial districts
+- Industrial facilities
+- Public buildings
+- Recreational spaces
+- Infrastructure projects
+
+Respect existing terrain, roads, protected areas and city layouts.
+
+Never randomly overwrite established buildings.
+
+10. Renovation and Upgrades
+
+Support:
+
+- Building repairs
+- Exterior renovations
+- Interior upgrades
+- Structural improvements
+- Energy-efficiency upgrades
+- Accessibility improvements
+- Building extensions where supported
+
+Property owners should see appropriate changes in building condition and value.
+
+11. Construction Economy Integration
+
+Connect construction with Phases 101–103.
+
+Support:
+
+- Project budgets
+- Company payments
+- Worker salaries
+- Material purchases
+- Equipment rental
+- Contractor expenses
+- Property valuation changes
+- Construction business revenue
+
+Use the existing financial ledger.
+
+12. Visual Realism
+
+Implement:
+
+- Construction barriers
+- Scaffolding
+- Building foundations
+- Construction machinery
+- Material storage areas
+- Temporary site structures
+- Construction lighting
+- Progressive building geometry
+
+Use appropriate LOD and instancing.
+
+13. Population and Simulation Scaling
+
+For large construction projects:
+
+- Simulate nearby workers individually.
+- Use simplified regional workforce simulation.
+- Aggregate distant construction activity.
+- Load construction geometry only when needed.
+- Limit expensive physics calculations.
+
+Do not simulate every construction worker in full detail simultaneously.
+
+14. Testing
+
+Test:
+
+- Project creation
+- Construction-stage transitions
+- Material consumption
+- Worker schedules
+- Equipment integration
+- Construction progress
+- Weather interactions
+- Financial calculations
+- Building persistence
+- Collision and navigation
+- Mobile and desktop performance
+
+15. Project Protection
+
+Inspect the existing world, buildings, property and economy systems first.
+
+Preserve all systems from Phases 1–103.
+
+Do not:
+
+- Delete existing buildings.
+- Replace established city layouts.
+- Damage existing roads or terrain.
+- Duplicate vehicle or financial systems.
+- Add multiplayer interfaces.
+- Modify Firebase administration permissions.
+- Deploy without approval.
+- Begin Phase 105.
+
+16. Completion Report
+
+Provide:
+
+1. Construction features implemented
+2. Building categories supported
+3. Construction lifecycle functionality
+4. Worker and equipment integration
+5. Files created or modified
+6. Actual test results
+7. Performance measurements
+8. Remaining limitations
+
+Clearly distinguish functional construction mechanics from background simulation.
+
+COMPLETION CRITERION: UrbanVerse should support a persistent construction ecosystem where buildings develop through staged construction, businesses manage projects, workers perform simulated tasks and city development remains consistent with the existing world.PHASE 105 — ADVANCED INDUSTRIAL MANUFACTURING, FACTORIES AND PRODUCTION CHAIN SIMULATION
+
+Main Objective
+
+Build a persistent industrial manufacturing ecosystem across UrbanVerse. Factories should produce goods, consume raw materials, employ NPCs, manage inventory and connect with businesses, transportation and the global economy.
+
+1. Industrial Facilities
+
+Develop different industrial facilities:
+
+- Automobile factories
+- Electronics factories
+- Textile factories
+- Food-processing plants
+- Steel plants
+- Furniture factories
+- Chemical manufacturing facilities
+- Construction-material factories
+- Packaging factories
+- Renewable-energy equipment factories
+- Warehouses and distribution centres
+
+Each facility must have a unique persistent ID and location.
+
+2. Factory Infrastructure
+
+Create realistic factory environments containing:
+
+- Production floors
+- Assembly areas
+- Storage sections
+- Loading docks
+- Administrative offices
+- Employee facilities
+- Quality-control laboratories
+- Equipment rooms
+- Delivery areas
+
+Use enterable interiors where supported by the existing building system.
+
+3. Manufacturing Process
+
+Implement a production lifecycle:
+
+1. Raw-material acquisition
+2. Material storage
+3. Production planning
+4. Manufacturing
+5. Assembly
+6. Quality inspection
+7. Packaging
+8. Finished-product storage
+9. Distribution
+
+Production must depend on available resources and factory capacity.
+
+4. Raw Materials and Inventory
+
+Create a shared inventory system for:
+
+- Metals
+- Timber
+- Glass
+- Textiles
+- Food ingredients
+- Electronic components
+- Plastics
+- Packaging materials
+- Construction supplies
+
+Track quantities, storage capacity, consumption and replenishment.
+
+5. Production Management
+
+Each factory should have:
+
+- Production capacity
+- Active production lines
+- Operating costs
+- Employee requirements
+- Material requirements
+- Production schedules
+- Maintenance status
+- Product output records
+
+Avoid unrealistic unlimited production.
+
+6. Industrial Machinery
+
+Introduce appropriate fictional machinery:
+
+- Assembly machines
+- Conveyor belts
+- Industrial robotic arms
+- Packaging machines
+- Processing equipment
+- Forklifts
+- Industrial cranes
+- Storage systems
+
+Machines should have suitable animations and functional states.
+
+7. NPC Workforce
+
+Connect the factory system with existing NPC simulation.
+
+Support:
+
+- Factory managers
+- Engineers
+- Machine operators
+- Technicians
+- Warehouse workers
+- Quality inspectors
+- Drivers
+- Administrative employees
+
+Workers should have schedules, workplaces, salaries and realistic movement around supported factory areas.
+
+8. Supply Chain Network
+
+Connect factories with:
+
+- Raw-material suppliers
+- Other factories
+- Warehouses
+- Retail stores
+- Construction companies
+- Commercial businesses
+- Distribution centres
+
+Products should move through the existing transportation network.
+
+9. Product Distribution
+
+Implement:
+
+- Inventory transfers
+- Delivery orders
+- Warehouse storage
+- Shipment tracking
+- Delivery schedules
+- Business orders
+- Stock availability
+
+Use existing trucks, ports, railways and other transport systems where implemented.
+
+10. Industrial Economy
+
+Connect manufacturing with Phases 101–104.
+
+Track:
+
+- Manufacturing expenses
+- Employee salaries
+- Raw-material costs
+- Product revenue
+- Operating profits
+- Equipment maintenance
+- Business ownership
+- Factory valuation
+
+Use the existing banking and financial ledger. Do not create a duplicate financial system.
+
+11. Dynamic Industrial Activity
+
+Factories should respond to:
+
+- Product demand
+- Material availability
+- Workforce availability
+- Operating costs
+- Economic conditions
+- Transportation delays
+- Equipment condition
+
+Factories may reduce production or temporarily pause when essential resources are unavailable.
+
+12. Visual and Audio Realism
+
+Implement:
+
+- Animated production machinery
+- Moving conveyor belts
+- Factory ventilation
+- Appropriate industrial ambience
+- Loading and unloading animations
+- Functional warning indicators
+- Realistic industrial lighting
+- Appropriate sound effects
+
+Keep audio and visual effects optimised for mobile devices.
+
+13. Environmental Management
+
+Include simplified environmental systems:
+
+- Industrial waste records
+- Recycling facilities
+- Energy consumption
+- Water consumption
+- Emission monitoring
+- Pollution-control equipment
+
+Represent environmental impacts through simulation values and visual indicators. Do not create unnecessary graphic pollution effects.
+
+14. Performance and Simulation
+
+Use:
+
+- Instanced machinery
+- LOD
+- Spatial loading
+- Background production calculations
+- Event-driven inventory updates
+- Aggregated distant factories
+- Efficient NPC schedules
+
+Do not continuously simulate every machine or worker at maximum detail.
+
+15. Testing
+
+Test:
+
+- Factory registration
+- Production cycles
+- Material consumption
+- Inventory updates
+- Worker schedules
+- Product creation
+- Warehouse transfers
+- Delivery integration
+- Financial transactions
+- Save and reload
+- Performance on desktop and mobile
+
+16. Project Protection
+
+Inspect the existing systems before implementation.
+
+Preserve all completed work from Phases 1–104.
+
+Do not:
+
+- Delete existing buildings or businesses.
+- Reset property ownership.
+- Break banking or inventory records.
+- Duplicate transportation systems.
+- Add multiplayer interfaces.
+- Modify Firebase administration permissions.
+- Deploy without approval.
+- Begin Phase 106.
+
+17. Completion Report
+
+Provide:
+
+1. Factory categories implemented
+2. Manufacturing functionality
+3. Inventory and supply-chain status
+4. NPC workforce integration
+5. Economic integration
+6. Files created or modified
+7. Actual test results
+8. Performance measurements
+9. Remaining limitations
+
+Clearly distinguish functional manufacturing from background economic simulation.
+
+COMPLETION CRITERION: UrbanVerse must have a connected industrial ecosystem in which factories manufacture products, workers perform simulated jobs, materials move through supply chains and businesses participate in a persistent economy.

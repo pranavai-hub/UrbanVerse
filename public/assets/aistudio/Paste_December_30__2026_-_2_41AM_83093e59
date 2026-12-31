@@ -1,0 +1,2436 @@
+ PHASE 121 — ADVANCED CHARACTER SKILLS, ABILITIES AND PROGRESSION SYSTEM
+
+OBJECTIVE
+
+Develop a comprehensive character progression system that allows the player to improve skills, unlock abilities, gain experience and develop individual character specialisations through gameplay.
+
+1. CHARACTER SKILL SYSTEM
+
+Introduce a structured skill framework with categories:
+
+- Driving
+- Flying
+- Swimming
+- Athletics
+- Strength
+- Stamina
+- Intelligence
+- Technology
+- Business
+- Negotiation
+- Social interaction
+- Navigation
+- Stealth-based gameplay
+- Mechanical knowledge
+- Leadership
+
+Connect skills to actual gameplay mechanics rather than displaying decorative statistics.
+
+2. EXPERIENCE AND LEVEL PROGRESSION
+
+Implement:
+
+- Character experience points
+- Individual skill experience
+- Character levels
+- Skill progression levels
+- Experience rewards
+- Progression notifications
+- Unlockable abilities
+- Character development history
+
+Ensure progression is balanced and does not allow unlimited or accidental level increases.
+
+3. CHARACTER-SPECIFIC SKILLS
+
+Give existing playable characters individual development profiles.
+
+Requirements:
+
+- Preserve existing character identities.
+- Allow different skill strengths.
+- Maintain separate progression records.
+- Support character switching.
+- Avoid duplicate progression data.
+
+Use existing character records wherever possible.
+
+4. ABILITY UNLOCK SYSTEM
+
+Introduce unlockable abilities associated with supported skills.
+
+Examples:
+
+- Improved vehicle handling
+- Advanced navigation assistance
+- Better stamina efficiency
+- Improved swimming control
+- Faster equipment management
+- Enhanced social interaction options
+- Improved technical problem-solving
+- Better business negotiation options
+
+Only implement abilities that have meaningful gameplay effects.
+
+5. SKILL DEVELOPMENT ACTIVITIES
+
+Allow progression through relevant activities:
+
+- Driving practice
+- Flying activities
+- Swimming
+- Sports participation
+- Educational activities
+- Business management
+- Technical projects
+- Social interactions
+- Exploration
+- Mission completion
+
+Make experience rewards dependent on actual completed activities.
+
+6. CHARACTER PROGRESSION DASHBOARD
+
+Create a clean interface displaying:
+
+- Character portrait
+- Character name
+- Overall level
+- Experience progress
+- Skill categories
+- Individual skill levels
+- Available abilities
+- Locked abilities
+- Progression history
+
+Integrate with the Phase 119 selection wheel and Phase 120 inventory interface.
+
+7. SKILL TREE SYSTEM
+
+Create an interactive skill tree featuring:
+
+- Skill branches
+- Unlock requirements
+- Progression paths
+- Ability descriptions
+- Locked and unlocked states
+- Skill prerequisites
+
+Prevent invalid unlocks and duplicate purchases.
+
+8. CHARACTER ATTRIBUTES
+
+Implement meaningful gameplay attributes:
+
+- Movement capability
+- Endurance
+- Vehicle control
+- Learning progression
+- Technical capability
+- Social capability
+- General fitness simulation
+
+Keep attributes consistent with the existing character animation, movement and gameplay systems.
+
+9. MISSION AND STORY INTEGRATION
+
+Connect progression with existing missions.
+
+Examples:
+
+- Certain missions recognise relevant skill levels.
+- Character abilities provide alternative gameplay options.
+- Skill development unlocks optional activities.
+- Story progression remains independent of unnecessary grinding.
+
+Never block the existing main storyline because of a newly introduced skill requirement.
+
+10. NPC SKILL PROGRESSION
+
+Extend the system to selected NPCs:
+
+- Athletes improve sports abilities.
+- Drivers improve driving proficiency.
+- Engineers develop technical expertise.
+- Business owners improve management skills.
+- Teachers and researchers develop professional knowledge.
+
+Use aggregated progression for background NPCs.
+
+11. SAVE AND DATA MANAGEMENT
+
+Ensure:
+
+- Character skills persist.
+- Experience is saved correctly.
+- Unlocks remain available after restarting.
+- Character switching preserves progression.
+- Existing save files remain compatible.
+- Invalid progression data is handled safely.
+
+12. VISUAL AND AUDIO DESIGN
+
+Add:
+
+- Smooth skill progression animations
+- Clear level indicators
+- Unlock notifications
+- Skill tree visual connections
+- Subtle achievement effects
+- Appropriate interface audio
+
+Maintain the existing UrbanVerse visual identity.
+
+13. PERFORMANCE AND OPTIMISATION
+
+- Use efficient progression calculations.
+- Avoid continuously updating inactive skill trees.
+- Aggregate background NPC progression.
+- Reuse existing character data.
+- Keep UI responsive on mobile and desktop.
+
+14. TESTING AND ACCEPTANCE CRITERIA
+
+Verify:
+
+1. Experience is awarded only for valid activities.
+2. Character levels update correctly.
+3. Skill progression works independently.
+4. Ability unlock requirements are enforced.
+5. Character-specific progression remains separate.
+6. Skill effects influence supported gameplay.
+7. Existing missions remain functional.
+8. Progression persists after restarting.
+9. Existing save data remains compatible.
+10. No unrelated systems are removed or reset.
+11. No new critical console errors are introduced.
+
+IMPORTANT DEVELOPMENT RULES
+
+- Inspect the existing project before editing.
+- Preserve all completed phases and existing systems.
+- Reuse existing character and progression architecture.
+- Do not create duplicate character records.
+- Do not overwrite existing story progression.
+- Do not modify Firebase or deployment configuration.
+- Do not introduce multiplayer interfaces.
+- Keep the interface minimal and responsive.
+- Implement Phase 121 only. Do not begin Phase 122.
+
+COMPLETION REPORT
+
+Report:
+
+- Files changed
+- Skills and abilities implemented
+- Progression mechanics completed
+- Character and mission integrations
+- Save-system test results
+- Known issues and unfinished features
+
+PHASE 121 TARGET: A DEEP, PERSISTENT AND GAMEPLAY-DRIVEN CHARACTER SKILL AND PROGRESSION ECOSYSTEM FOR URBANVERSE.PHASE 122 — ADVANCED CLOTHING, ACCESSORIES AND CHARACTER CUSTOMISATION SYSTEM
+
+OBJECTIVE
+
+Develop a detailed character customisation ecosystem that allows players to personalise existing playable characters through clothing, hairstyles, accessories and outfit combinations while preserving character identities and story continuity.
+
+1. CLOTHING CATEGORIES
+
+Introduce a comprehensive clothing collection:
+
+- T-shirts and shirts
+- Jackets and coats
+- Hoodies and sweatshirts
+- Trousers and jeans
+- Shorts
+- Formal suits
+- Traditional clothing
+- Sportswear
+- Casual outfits
+- Footwear
+- Seasonal clothing
+- Special event outfits
+
+Ensure every clothing item has a distinct design and appropriate character compatibility.
+
+2. ACCESSORIES
+
+Implement:
+
+- Watches
+- Glasses and sunglasses
+- Hats and caps
+- Jewellery
+- Backpacks
+- Belts
+- Scarves
+- Gloves
+- Other supported wearable accessories
+
+Support multiple compatible accessories without visual clipping.
+
+3. HAIRSTYLE AND APPEARANCE CUSTOMISATION
+
+Introduce supported options for:
+
+- Hairstyles
+- Hair colours
+- Facial hair
+- Eyewear
+- Cosmetic appearance presets
+
+Preserve each character's recognisable identity and existing story appearance.
+
+4. CHARACTER CUSTOMISATION MENU
+
+Create a modern interface featuring:
+
+- Character preview
+- Clothing categories
+- Item thumbnails
+- Outfit selection
+- Colour variations
+- Item descriptions
+- Ownership status
+- Purchase options
+- Equipped item indicators
+
+Allow players to rotate and inspect the character preview.
+
+5. OUTFIT MANAGEMENT
+
+Implement:
+
+- Save custom outfits
+- Rename outfits
+- Switch between saved outfits
+- Duplicate outfit combinations
+- Delete custom presets
+- Restore default appearance
+- Character-specific outfit collections
+
+Persist outfit selections through the existing save system.
+
+6. CLOTHING PHYSICS AND ANIMATIONS
+
+Improve:
+
+- Clothing movement during walking
+- Fabric response during running
+- Natural jacket and coat movement
+- Accessory attachment
+- Animation compatibility
+- Collision prevention
+
+Use efficient techniques and avoid unnecessary physics calculations.
+
+7. CLOTHING STORES AND SHOPPING
+
+Integrate with existing retail and economy systems.
+
+Create:
+
+- Fashion stores
+- Sportswear shops
+- Footwear stores
+- Luxury fashion outlets
+- Accessories shops
+- Department-store clothing sections
+
+Include fictional brands, prices, fitting areas and purchase interactions.
+
+8. CLOTHING CONDITION AND MAINTENANCE
+
+For supported items, introduce:
+
+- Item condition
+- Clothing care
+- Washing facilities
+- Repair interactions
+- Replacement options
+
+Keep the mechanics optional and avoid unnecessary repetitive gameplay.
+
+9. CHARACTER AND STORY INTEGRATION
+
+Ensure:
+
+- Character outfits remain persistent.
+- Story-specific outfits are preserved.
+- Mission-required clothing can be handled correctly.
+- Outfit changes do not break animations.
+- Character switching restores the correct appearance.
+- Existing cutscenes remain compatible.
+
+10. NPC CLOTHING ECOSYSTEM
+
+Give NPCs diverse clothing based on:
+
+- Occupation
+- Weather
+- Location
+- Time of day
+- Social setting
+- Personal preferences
+- Special events
+
+Use efficient outfit variation rather than loading excessive unique assets.
+
+11. WEATHER AND ENVIRONMENT INTEGRATION
+
+Connect clothing choices to existing environmental systems:
+
+- Rainwear during rainy weather
+- Seasonal outfit variations
+- Appropriate clothing for different environments
+- Optional comfort indicators
+
+Keep these features as gameplay simulation, not real-world appearance advice.
+
+12. VISUAL AND AUDIO DESIGN
+
+Add:
+
+- High-quality clothing textures
+- Realistic material appearance
+- Natural fabric movement
+- Smooth outfit transitions
+- Detailed accessory models
+- Appropriate interface sounds
+
+Maintain consistent visual quality across all playable characters.
+
+13. PERFORMANCE AND OPTIMISATION
+
+- Reuse clothing assets.
+- Use LOD for distant NPC clothing.
+- Optimise character preview rendering.
+- Avoid unnecessary physics calculations.
+- Load outfit assets on demand.
+- Maintain stable mobile and desktop performance.
+
+14. TESTING AND ACCEPTANCE CRITERIA
+
+Verify:
+
+1. Clothing categories display correctly.
+2. Clothing can be equipped and removed.
+3. Accessories attach correctly.
+4. Character appearance updates correctly.
+5. Saved outfits persist after restarting.
+6. Purchases update inventory and finances.
+7. NPC clothing variations work.
+8. Weather integration functions where implemented.
+9. Story outfits and cutscenes remain compatible.
+10. Existing save data remains intact.
+11. No unrelated systems are removed or reset.
+12. No new critical console errors are introduced.
+
+IMPORTANT DEVELOPMENT RULES
+
+- Inspect the existing project before editing.
+- Preserve every completed phase and existing system.
+- Reuse existing character, inventory and retail systems.
+- Do not duplicate character models unnecessarily.
+- Do not overwrite story-specific appearances.
+- Do not modify Firebase or deployment configuration.
+- Do not introduce multiplayer interfaces.
+- Keep the UI minimal and responsive.
+- Implement Phase 122 only. Do not begin Phase 123.
+
+COMPLETION REPORT
+
+Report:
+
+- Files changed
+- Clothing and accessory categories implemented
+- Customisation and outfit functionality
+- Store and economy integration
+- NPC appearance improvements
+- Tests actually performed
+- Known issues and unfinished features
+
+PHASE 122 TARGET: A COMPLETE, DETAILED AND PERSISTENT CHARACTER CLOTHING AND CUSTOMISATION ECOSYSTEM FOR URBANVERSE.PHASE 123 — ADVANCED CHARACTER ANIMATION AND INTERACTIVE ACTIONS SYSTEM
+
+OBJECTIVE
+
+Upgrade the character animation framework to create natural, responsive and context-aware character movements throughout UrbanVerse. Improve everyday actions, environmental interactions, transitions and NPC behaviour.
+
+1. ADVANCED MOVEMENT ANIMATIONS
+
+Implement:
+
+- Natural walking
+- Multiple walking speeds
+- Jogging and running
+- Sprinting
+- Smooth stopping and starting
+- Turning and direction changes
+- Backward movement
+- Sideways movement
+- Crouching
+- Jumping
+- Landing
+- Stair climbing
+- Slope movement
+
+Animations must respond smoothly to player input and terrain conditions.
+
+2. EVERYDAY CHARACTER ACTIONS
+
+Introduce contextual animations:
+
+- Sitting on chairs and benches
+- Standing and waiting
+- Reading books
+- Using smartphones
+- Typing on computers
+- Drinking and eating
+- Opening and closing doors
+- Picking up permitted objects
+- Carrying objects
+- Using public facilities
+- Greeting and waving
+- Conversational gestures
+
+Ensure each action is connected to a suitable interaction.
+
+3. ENVIRONMENTAL INTERACTIONS
+
+Allow characters to interact naturally with:
+
+- Doors and gates
+- Elevators
+- Staircases
+- Chairs and tables
+- Shop counters
+- ATMs
+- Public information displays
+- Vehicles
+- Benches
+- Interactive objects
+
+Use context-aware animation selection.
+
+4. CHARACTER ANIMATION TRANSITIONS
+
+Improve:
+
+- Idle-to-walk transitions
+- Walk-to-run transitions
+- Running-to-stopping transitions
+- Standing-to-sitting transitions
+- Sitting-to-standing transitions
+- Interaction-to-movement transitions
+- Vehicle entry and exit transitions
+
+Prevent sudden snapping, animation interruptions and character-position mismatches.
+
+5. FACIAL AND BODY EXPRESSIONS
+
+Introduce:
+
+- Natural blinking
+- Eye direction
+- Head movement
+- Facial expressions
+- Conversation gestures
+- Emotion-aware posture
+- Context-sensitive reactions
+
+Integrate with existing NPC personality and conversation systems.
+
+6. CHARACTER-TO-CHARACTER INTERACTIONS
+
+Implement:
+
+- Greetings
+- Handshakes
+- Friendly gestures
+- Conversations
+- Group discussions
+- Passing objects through safe interactions
+- Social reactions
+- Appropriate personal-space behaviour
+
+Preserve existing relationship and social-memory systems.
+
+7. NPC DAILY ANIMATION SYSTEM
+
+Connect animations with NPC routines:
+
+- Working
+- Studying
+- Shopping
+- Eating
+- Travelling
+- Exercising
+- Relaxing
+- Socialising
+- Waiting
+- Sleeping
+
+NPC animations should reflect their current activity and location.
+
+8. CLOTHING AND EQUIPMENT INTEGRATION
+
+Connect Phase 122 clothing and Phase 120 equipment systems.
+
+Ensure:
+
+- Clothing follows body movement.
+- Accessories remain correctly attached.
+- Equipment does not clip through character models.
+- Outfit changes preserve animation compatibility.
+
+9. ANIMATION BLENDING AND CONTROL
+
+Implement:
+
+- Smooth animation blending
+- Appropriate animation priorities
+- Context-sensitive action interruption
+- Input-responsive transitions
+- Animation state validation
+- Recovery from interrupted actions
+
+Prevent conflicting animations from running simultaneously.
+
+10. MOBILE AND DESKTOP CONTROLS
+
+Support:
+
+- Keyboard movement
+- Mouse interactions
+- Touch controls
+- Controller input where available
+- Context-sensitive interaction prompts
+
+Maintain responsive character control across devices.
+
+11. CINEMATIC AND CAMERA INTEGRATION
+
+Improve:
+
+- Interaction camera positioning
+- Dialogue camera transitions
+- Character framing
+- Environmental interaction camera angles
+- Smooth return to gameplay camera
+
+Avoid taking control away from the player unnecessarily.
+
+12. PERFORMANCE AND OPTIMISATION
+
+- Reuse animation clips where appropriate.
+- Use animation LOD for distant NPCs.
+- Reduce update frequency for inactive characters.
+- Avoid unnecessary skeletal calculations.
+- Optimise animation blending.
+- Maintain stable mobile and desktop performance.
+
+13. TESTING AND ACCEPTANCE CRITERIA
+
+Verify:
+
+1. Movement animations match player input.
+2. Everyday actions play correctly.
+3. Environmental interactions trigger suitable animations.
+4. Animation transitions are smooth.
+5. Facial and body expressions function where supported.
+6. NPC routines trigger appropriate animations.
+7. Clothing and equipment remain correctly attached.
+8. Character controls remain responsive.
+9. Existing missions and cutscenes remain compatible.
+10. Existing save data remains intact.
+11. No unrelated systems are removed or reset.
+12. No new critical console errors are introduced.
+
+IMPORTANT DEVELOPMENT RULES
+
+- Inspect the existing animation architecture before editing.
+- Preserve all completed phases and existing systems.
+- Reuse existing character rigs and animation clips.
+- Do not create duplicate character controllers.
+- Do not overwrite existing story animations.
+- Do not modify Firebase or deployment configuration.
+- Do not introduce multiplayer interfaces.
+- Keep controls consistent and responsive.
+- Implement Phase 123 only. Do not begin Phase 124.
+
+COMPLETION REPORT
+
+Report:
+
+- Files changed
+- Animation categories implemented
+- Environmental interactions added
+- NPC animation improvements
+- Camera and input integration
+- Tests actually performed
+- Known issues and unfinished features
+
+PHASE 123 TARGET: A NATURAL, RESPONSIVE AND CONTEXT-AWARE CHARACTER ANIMATION ECOSYSTEM ACROSS URBANVERSE.PHASE 124 — ADVANCED VEHICLE DASHBOARD, SPEEDOMETER AND DRIVING INFORMATION SYSTEM
+
+OBJECTIVE
+
+Develop a realistic, interactive vehicle dashboard system across UrbanVerse. Give every supported vehicle a functional instrument cluster displaying live driving information, vehicle condition and important alerts.
+
+1. UNIVERSAL VEHICLE DASHBOARD
+
+Create a dashboard system for all supported vehicle categories:
+
+- Cars
+- SUVs
+- Sports cars
+- Supercars
+- Motorcycles
+- Trucks
+- Buses
+- Vans
+- Emergency vehicles
+- Aircraft
+- Boats
+
+Adapt dashboard layouts according to each vehicle's actual features.
+
+2. DIGITAL SPEEDOMETER
+
+Implement:
+
+- Current vehicle speed
+- Speed unit selection (KM/H and MPH)
+- Smooth speedometer animation
+- Maximum speed indicator
+- Speed-limit awareness where supported
+- Accurate speed updates from vehicle physics
+
+The displayed speed must come from the actual vehicle movement system.
+
+3. ENGINE AND POWER INFORMATION
+
+Display:
+
+- Engine RPM
+- Engine temperature
+- Engine status
+- Fuel level
+- Battery status
+- Electric vehicle charge
+- Power output where supported
+- Warning indicators
+
+Use vehicle-specific data and avoid displaying irrelevant information.
+
+4. GEAR AND TRANSMISSION DISPLAY
+
+Implement:
+
+- Current gear
+- Automatic and manual transmission states
+- Reverse indicator
+- Neutral indicator
+- Park indicator where supported
+- Gear-change animations
+
+Synchronise the dashboard with the existing transmission system.
+
+5. FUEL AND ENERGY MANAGEMENT
+
+Display:
+
+- Remaining fuel
+- Estimated driving range
+- Fuel consumption
+- Refuelling status
+- Battery percentage
+- Charging status
+- Estimated electric range
+
+Connect these values to the existing vehicle economy and energy systems.
+
+6. VEHICLE CONDITION MONITORING
+
+Introduce:
+
+- Engine condition
+- Tyre condition
+- Brake condition
+- Battery condition
+- Vehicle service reminders
+- Maintenance notifications
+- General vehicle health indicators
+
+Use existing vehicle damage and repair data where available.
+
+7. WARNING AND ALERT SYSTEM
+
+Create contextual dashboard alerts for:
+
+- Low fuel
+- Low battery
+- Engine overheating
+- Maintenance requirements
+- Vehicle damage
+- Open doors
+- Parking brake status
+- Tyre pressure warnings where supported
+
+Avoid displaying false warnings or unsupported vehicle information.
+
+8. NAVIGATION AND DRIVING INFORMATION
+
+Integrate:
+
+- Current road name
+- GPS direction
+- Upcoming navigation instruction
+- Estimated arrival time
+- Remaining journey distance
+- Traffic information
+- Speed-limit information where available
+
+Reuse the existing GPS and navigation systems.
+
+9. VEHICLE-SPECIFIC DASHBOARD DESIGN
+
+Create distinct dashboard styles:
+
+- Luxury vehicles: premium digital displays.
+- Sports cars: performance-focused instrument clusters.
+- Trucks: larger operational information displays.
+- Buses: passenger and route information.
+- Motorcycles: compact instrument panels.
+- Electric vehicles: battery and energy-focused displays.
+- Aircraft and boats: only relevant supported instruments.
+
+Do not force an identical dashboard onto every vehicle.
+
+10. INTERIOR DASHBOARD VISUALISATION
+
+Improve first-person cockpit dashboards with:
+
+- Functional instrument screens
+- Realistic display materials
+- Illuminated controls
+- Animated gauges
+- Steering-wheel integration
+- Vehicle-specific dashboard geometry
+
+Ensure cockpit instruments match the information shown in the gameplay UI.
+
+11. PLAYER INTERACTIONS
+
+Allow the player to:
+
+- Switch dashboard display modes
+- Change speed units
+- View vehicle information
+- Open navigation information
+- Monitor vehicle condition
+- View maintenance alerts
+- Adjust supported dashboard settings
+
+Persist appropriate settings between sessions.
+
+12. AUDIO AND VISUAL FEEDBACK
+
+Add:
+
+- Subtle dashboard notification sounds
+- Indicator signals
+- Warning sounds
+- Gear-change feedback where appropriate
+- Smooth digital gauge animations
+- Adjustable dashboard brightness
+
+Avoid excessive flashing and distracting effects.
+
+13. PERFORMANCE AND OPTIMISATION
+
+- Update dashboard information efficiently.
+- Avoid unnecessary calculations.
+- Reuse existing vehicle physics data.
+- Render detailed dashboard interfaces only when needed.
+- Optimise cockpit displays for mobile and desktop.
+- Maintain stable gameplay performance.
+
+14. TESTING AND ACCEPTANCE CRITERIA
+
+Verify:
+
+1. Dashboard values match actual vehicle data.
+2. Speedometer updates accurately.
+3. Gear display synchronises with transmission.
+4. Fuel and battery information updates correctly.
+5. Vehicle condition warnings reflect actual data.
+6. Navigation information integrates correctly.
+7. Different vehicle categories use appropriate dashboards.
+8. Cockpit displays remain correctly aligned.
+9. Settings persist after restarting.
+10. Existing vehicle physics and handling remain unchanged.
+11. No unrelated systems are removed or reset.
+12. No new critical console errors are introduced.
+
+IMPORTANT DEVELOPMENT RULES
+
+- Inspect the existing vehicle architecture before editing.
+- Preserve all completed phases and existing systems.
+- Reuse existing vehicle physics, navigation and maintenance systems.
+- Do not create duplicate vehicle data.
+- Do not overwrite existing vehicle handling.
+- Do not modify Firebase or deployment configuration.
+- Do not introduce multiplayer interfaces.
+- Keep dashboard interfaces clean and responsive.
+- Implement Phase 124 only. Do not begin Phase 125.
+
+COMPLETION REPORT
+
+Report:
+
+- Files changed
+- Vehicle categories supported
+- Dashboard features implemented
+- Navigation and vehicle-data integration
+- Cockpit visual improvements
+- Tests actually performed
+- Known issues and unfinished features
+
+PHASE 124 TARGET: A REALISTIC, FULLY CONNECTED AND VEHICLE-SPECIFIC DASHBOARD AND DRIVING INFORMATION ECOSYSTEM FOR URBANVERSE.PHASE 125 — ADVANCED VEHICLE RADIO, MUSIC STATIONS AND AUDIO CONTROLS SYSTEM
+
+OBJECTIVE
+
+Develop a realistic, fully interactive in-vehicle entertainment and radio system across UrbanVerse. Allow players to listen to different fictional radio stations, select music, control playback and experience location-aware vehicle audio.
+
+1. VEHICLE RADIO INTERFACE
+
+Create a modern radio interface featuring:
+
+- Radio station name
+- Station logo
+- Currently playing track
+- Artist or performer name
+- Album artwork where available
+- Playback progress
+- Volume level
+- Current audio source
+- Station frequency or channel identifier
+
+Integrate the interface into existing vehicle dashboards and cockpit displays.
+
+2. RADIO STATION COLLECTION
+
+Create 20 fictional radio stations:
+
+1. UrbanVerse FM — Mainstream Hits
+2. Neon Pulse — Electronic Music
+3. Velocity Radio — High-Energy Music
+4. Classic Avenue — Classic Hits
+5. Skyline FM — Pop Music
+6. Rhythm District — Hip-Hop Instrumentals
+7. Ocean Breeze — Relaxing Music
+8. Midnight Drive — Night Driving Music
+9. Golden Era — Retro Music
+10. Horizon Radio — Cinematic Music
+11. Rock Nation — Rock Music
+12. Digital Waves — Synthwave
+13. Sunrise FM — Morning Music
+14. City Beats — Dance Music
+15. Country Roads — Country Music
+16. Jazz Boulevard — Jazz Music
+17. Discovery Radio — Science and Technology
+18. Urban News Network — News and Updates
+19. Sports Central — Sports Coverage
+20. Community Voice — Local Programmes
+
+Use original or properly licensed audio only. Do not reproduce copyrighted songs without permission.
+
+3. RADIO PLAYBACK SYSTEM
+
+Implement:
+
+- Play and pause
+- Next station
+- Previous station
+- Track selection where supported
+- Volume adjustment
+- Mute
+- Station favourites
+- Radio on/off
+- Automatic station restoration
+- Smooth audio transitions
+
+Ensure the system works with the existing audio architecture.
+
+4. MUSIC LIBRARY INTEGRATION
+
+Connect the radio system with the existing UrbanVerse soundtrack.
+
+Include the confirmed original tracks:
+
+- Song 001 — RUN INTO THE UNKNOWN
+- Song 002 — THE WORLD IS YOURS
+
+Do not automatically add these tracks to every station. Use an appropriate station playlist and preserve the original soundtrack files.
+
+5. INDEPENDENT AUDIO SOURCES
+
+Support:
+
+- Radio stations
+- In-game music playlists
+- News broadcasts
+- Sports commentary
+- Community programmes
+
+Ensure only the intended audio source plays at a time.
+
+6. VEHICLE-SPECIFIC RADIO INTEGRATION
+
+Connect the radio to:
+
+- Cars
+- SUVs
+- Sports cars
+- Supercars
+- Trucks
+- Buses
+- Motorcycles where supported
+
+Integrate radio controls into compatible vehicle dashboards and cockpit interfaces.
+
+7. LOCATION-AWARE AUDIO
+
+Implement appropriate audio behaviour:
+
+- Music plays through vehicle speakers.
+- Audio volume responds to supported vehicle interior/exterior transitions.
+- Entering or exiting a vehicle handles audio transitions smoothly.
+- Vehicle radio does not unintentionally overlap with environmental music.
+- Radio playback can be remembered between vehicle sessions.
+
+8. RADIO HOSTS AND BROADCAST PROGRAMMES
+
+Introduce fictional radio presenters and programmes:
+
+- Morning shows
+- Evening shows
+- Music programmes
+- Interviews
+- News bulletins
+- Weather reports
+- Sports discussions
+- Community announcements
+
+Use existing NPC and media systems.
+
+9. DYNAMIC WORLD NEWS
+
+Connect radio announcements to actual simulated events:
+
+- Weather changes
+- Sports results
+- City development
+- Public service announcements
+- Transportation updates
+- Community events
+
+Do not generate false reports about events that have not occurred.
+
+10. RADIO UI AND VISUAL DESIGN
+
+Create:
+
+- Compact vehicle radio panel
+- Full radio station selection screen
+- Station logos
+- Track artwork
+- Animated audio visualiser
+- Favourite station indicators
+- Smooth station switching
+
+Keep the interface minimal and responsive.
+
+11. AUDIO QUALITY AND SOUND DESIGN
+
+Implement:
+
+- Smooth volume fading
+- Consistent audio levels
+- Suitable vehicle speaker effects
+- Clear station transitions
+- Optional equaliser presets
+- Independent music and effects volume settings
+
+Prevent overlapping playback and audio interruptions.
+
+12. PERFORMANCE AND OPTIMISATION
+
+- Load audio assets on demand.
+- Avoid loading every station simultaneously.
+- Cache suitable audio metadata.
+- Stop unused audio sources.
+- Optimise audio playback for mobile and desktop.
+- Respect browser autoplay restrictions.
+
+13. TESTING AND ACCEPTANCE CRITERIA
+
+Verify:
+
+1. All implemented stations appear correctly.
+2. Station switching works.
+3. Playback and pause work.
+4. Volume and mute controls function.
+5. Track information matches actual playback.
+6. Original UrbanVerse tracks are preserved.
+7. Vehicle entry and exit transitions work.
+8. Radio audio does not overlap incorrectly with other music.
+9. Audio settings persist correctly.
+10. Browser audio restrictions are handled gracefully.
+11. Existing soundtrack and environmental audio remain functional.
+12. No unrelated systems are removed or reset.
+13. No new critical console errors are introduced.
+
+IMPORTANT DEVELOPMENT RULES
+
+- Inspect existing audio and soundtrack architecture first.
+- Preserve all completed phases and existing music.
+- Use original or properly licensed audio.
+- Do not recreate or overwrite existing tracks.
+- Do not claim audio works if only placeholder files exist.
+- Do not modify Firebase or deployment configuration.
+- Do not introduce multiplayer interfaces.
+- Keep the radio interface minimal and responsive.
+- Implement Phase 125 only. Do not begin Phase 126.
+
+COMPLETION REPORT
+
+Report:
+
+- Files changed
+- Radio stations implemented
+- Original music integration
+- Playback and audio controls
+- Vehicle integration
+- Tests actually performed
+- Known issues and unfinished features
+
+PHASE 125 TARGET: A COMPLETE, IMMERSIVE AND INTERACTIVE VEHICLE RADIO AND MUSIC ECOSYSTEM FOR URBANVERSE.PHASE 126 — ADVANCED VEHICLE CUSTOMISATION AND GARAGE EXPERIENCE SYSTEM
+
+OBJECTIVE
+
+Build a detailed vehicle customisation ecosystem that allows players to purchase, modify, personalise, store and manage their vehicles through realistic garages and workshops.
+
+1. ADVANCED GARAGE SYSTEM
+
+Create fully interactive garages featuring:
+
+- Personal vehicle storage.
+- Vehicle inspection areas.
+- Customisation workstations.
+- Repair and maintenance areas.
+- Vehicle parking spaces.
+- Garage doors and lighting.
+- Interactive vehicle lifts.
+- Vehicle collection management.
+
+Garages should have different layouts and capacities depending on their location and type.
+
+2. VEHICLE APPEARANCE CUSTOMISATION
+
+Allow players to customise:
+
+- Body paint.
+- Metallic and matte finishes.
+- Primary and secondary colours.
+- Custom paint patterns.
+- Vehicle wraps.
+- Racing stripes.
+- Window tint.
+- Wheel colours.
+- Interior colours.
+- Decorative accessories.
+- Number plates.
+
+Provide a live 3D preview of modifications.
+
+3. WHEELS AND TYRES
+
+Implement:
+
+- Multiple wheel designs.
+- Different wheel sizes.
+- Wheel finishes.
+- Tyre appearance.
+- Compatible tyre categories.
+- Custom wheel colours.
+- Visual fitment adjustments.
+
+Ensure modifications respect vehicle compatibility.
+
+4. PERFORMANCE CUSTOMISATION
+
+Introduce upgrade categories:
+
+- Engine upgrades.
+- Transmission upgrades.
+- Braking systems.
+- Suspension.
+- Steering.
+- Tyre performance.
+- Vehicle handling.
+- Electric motor upgrades where applicable.
+
+Every upgrade must affect the actual supported vehicle simulation rather than merely changing displayed statistics.
+
+5. INTERIOR CUSTOMISATION
+
+Allow supported vehicles to receive:
+
+- Dashboard themes.
+- Seat materials and colours.
+- Steering wheel styles.
+- Interior lighting.
+- Display themes.
+- Interior decorative accessories.
+
+Preserve existing cockpit and dashboard systems.
+
+6. GARAGE MANAGEMENT
+
+Implement:
+
+- Vehicle storage.
+- Vehicle retrieval.
+- Vehicle naming.
+- Vehicle inspection.
+- Vehicle sorting.
+- Vehicle ownership records.
+- Upgrade history.
+- Vehicle condition records.
+- Garage capacity management.
+
+7. CUSTOMISATION WORKSHOPS
+
+Introduce different workshop types:
+
+- General vehicle workshops.
+- Performance garages.
+- Paint shops.
+- Wheel and tyre centres.
+- Premium customisation studios.
+- Electric vehicle service centres.
+
+Make each workshop visually distinct and interactive.
+
+8. CUSTOMISATION ECONOMY
+
+Connect modifications to the existing economy:
+
+- Upgrade prices.
+- Workshop service charges.
+- Repair costs.
+- Vehicle resale valuation.
+- Customisation expenses.
+- Transaction history.
+
+Use the existing financial and business systems. Avoid creating a separate disconnected economy.
+
+9. VEHICLE INSPECTION
+
+Create an inspection interface displaying:
+
+- Vehicle condition.
+- Engine condition.
+- Tyre condition.
+- Brake condition.
+- Fuel or battery status.
+- Installed upgrades.
+- Maintenance requirements.
+
+Only display information supported by the actual vehicle simulation.
+
+10. INTERACTIVE CUSTOMISATION CAMERA
+
+Create camera modes:
+
+- Full vehicle view.
+- Front inspection.
+- Rear inspection.
+- Side inspection.
+- Wheel inspection.
+- Interior inspection.
+- Dashboard inspection.
+
+Allow smooth camera movement and rotation without disrupting the existing driving camera.
+
+11. CUSTOMISATION PRESETS
+
+Allow players to:
+
+- Save customisation configurations.
+- Rename configurations.
+- Apply saved configurations.
+- Compare different configurations.
+- Restore previous configurations.
+
+Ensure presets are compatible with the selected vehicle.
+
+12. VEHICLE COMPATIBILITY
+
+Support the existing vehicle categories:
+
+- Cars.
+- SUVs.
+- Sports cars.
+- Supercars.
+- Motorcycles.
+- Trucks.
+- Buses.
+- Emergency vehicles.
+- Aircraft and boats where appropriate.
+
+Only provide modifications suitable for each vehicle category.
+
+13. VISUAL REALISM
+
+Improve:
+
+- Paint reflections.
+- Material quality.
+- Wheel appearance.
+- Interior detailing.
+- Workshop environments.
+- Vehicle inspection animations.
+- Customisation transitions.
+
+Avoid excessive lighting and unnecessary visual effects.
+
+14. PERFORMANCE OPTIMISATION
+
+- Load workshop assets when needed.
+- Optimise vehicle preview rendering.
+- Avoid unnecessary high-resolution textures.
+- Support mobile and desktop.
+- Preserve existing frame-rate performance.
+
+15. TESTING AND ACCEPTANCE CRITERIA
+
+Verify:
+
+1. Garages load correctly.
+2. Vehicles can be stored and retrieved.
+3. Paint and appearance modifications work.
+4. Compatible performance upgrades affect actual simulation.
+5. Interior modifications display correctly.
+6. Vehicle presets save and restore correctly.
+7. Workshop purchases update the existing economy.
+8. Vehicle ownership remains consistent.
+9. Existing vehicle physics remain functional.
+10. No unrelated systems are removed.
+11. No new critical console errors appear.
+
+IMPORTANT DEVELOPMENT RULES
+
+- Inspect the existing vehicle, garage, economy and persistence systems first.
+- Reuse existing vehicle models and infrastructure.
+- Preserve all previously completed phases.
+- Do not reset existing vehicle ownership or customisations.
+- Do not modify Firebase or deployment settings.
+- Do not introduce multiplayer interfaces.
+- Do not replace working systems with placeholders.
+- Implement Phase 126 only. Do not begin Phase 127.
+
+COMPLETION REPORT
+
+Report:
+
+- Files changed.
+- Garage locations implemented.
+- Customisation features completed.
+- Performance upgrades implemented.
+- Vehicle categories supported.
+- Persistence functionality.
+- Tests actually performed.
+- Known issues and unfinished features.
+
+PHASE 126 TARGET: A REALISTIC, INTERACTIVE AND FULLY CONNECTED VEHICLE CUSTOMISATION AND GARAGE ECOSYSTEM IN URBANVERSE.PHASE 127 — ADVANCED PUBLIC TRANSPORTATION AND PASSENGER EXPERIENCE SYSTEM
+
+OBJECTIVE
+
+Develop a realistic public transportation ecosystem across UrbanVerse, including buses, taxis, passenger services, bus terminals, transport schedules, ticketing and dynamic passenger behaviour.
+
+1. CITY BUS NETWORK
+
+Implement a complete city bus network featuring:
+
+- Multiple bus routes.
+- Unique route numbers.
+- Designated bus stops.
+- Bus terminals.
+- Realistic bus liveries.
+- Different bus categories.
+- Route-specific destinations.
+- Scheduled services.
+- Dynamic passenger demand.
+
+Connect the network to existing roads, settlements and city districts.
+
+2. BUS TYPES
+
+Introduce different bus categories:
+
+- Standard city buses.
+- Electric buses.
+- Double-decker buses.
+- Articulated buses.
+- Intercity coaches.
+- Luxury coaches.
+- School buses.
+- Mini buses.
+- Airport shuttle buses.
+
+Each category should have appropriate dimensions, seating arrangements and driving characteristics.
+
+3. PASSENGER SYSTEM
+
+Develop intelligent passenger behaviour:
+
+- NPCs walking towards bus stops.
+- Passengers waiting for suitable routes.
+- Passengers boarding and exiting.
+- Seat selection.
+- Standing passengers where supported.
+- Passenger conversations.
+- Destination-based travel.
+- Passenger reactions to delays.
+
+Connect passenger behaviour with the existing NPC intelligence and population simulation.
+
+4. BUS STOP INFRASTRUCTURE
+
+Create realistic bus stops with:
+
+- Bus shelters.
+- Benches.
+- Route information boards.
+- Digital arrival displays.
+- Timetables.
+- Passenger waiting areas.
+- Accessibility features.
+- Lighting and signage.
+
+Differentiate small roadside stops from major city terminals.
+
+5. BUS TERMINALS AND DEPOTS
+
+Create interactive transportation facilities:
+
+- Central bus terminals.
+- Regional bus stations.
+- Bus depots.
+- Vehicle maintenance areas.
+- Passenger waiting halls.
+- Ticket counters.
+- Information desks.
+- Parking and departure bays.
+
+Allow buses to enter, stop, load passengers and depart naturally.
+
+6. TRANSPORT SCHEDULES
+
+Implement:
+
+- Departure schedules.
+- Arrival schedules.
+- Route operating hours.
+- Dynamic delays.
+- Estimated arrival times.
+- Service frequency.
+- Peak-hour passenger demand.
+
+Ensure schedules are connected to the actual simulated transport system.
+
+7. TICKETING AND FARES
+
+Introduce:
+
+- Single-journey tickets.
+- Return tickets.
+- Daily passes.
+- Weekly passes.
+- Monthly travel passes.
+- Digital ticketing.
+- Ticket inspection.
+- Fare calculation based on supported route distance.
+
+Connect transactions to the existing economy and player wallet.
+
+8. TAXI AND PRIVATE HIRE SERVICES
+
+Develop:
+
+- Taxi stands.
+- NPC taxi drivers.
+- Passenger pickup and drop-off.
+- Destination selection.
+- Fare estimation.
+- Journey tracking.
+- Taxi availability.
+- Passenger feedback.
+
+Allow the player to use compatible taxi services.
+
+9. INTERCITY TRANSPORTATION
+
+Create connections between settlements through:
+
+- Intercity buses.
+- Regional coaches.
+- Express services.
+- Major transport terminals.
+
+Connect routes to the existing world geography and road network.
+
+10. PLAYER PASSENGER EXPERIENCE
+
+Allow the player to:
+
+- View nearby transport stops.
+- Check available routes.
+- View estimated arrivals.
+- Purchase tickets.
+- Board supported vehicles.
+- Select destinations.
+- Travel as a passenger.
+- Exit at designated stops.
+
+Ensure passenger interactions are responsive on mobile and desktop.
+
+11. TRANSPORT INFORMATION SYSTEM
+
+Create a dedicated transport interface showing:
+
+- Nearby stops.
+- Available routes.
+- Destination names.
+- Arrival estimates.
+- Fare information.
+- Service status.
+- Journey duration.
+- Transfer information where supported.
+
+Connect the interface to actual route and vehicle data.
+
+12. DYNAMIC TRANSPORT EVENTS
+
+Introduce realistic events:
+
+- Traffic-related delays.
+- Temporary route diversions.
+- Increased passenger demand.
+- Vehicle breakdown notifications.
+- Service cancellations.
+- Special event transportation.
+- Weather-related service adjustments.
+
+Events must be reflected in the simulation rather than being purely decorative notifications.
+
+13. ACCESSIBILITY AND PASSENGER COMFORT
+
+Include:
+
+- Wheelchair-accessible vehicles where supported.
+- Priority seating.
+- Clear passenger information.
+- Accessible boarding arrangements.
+- Suitable passenger waiting areas.
+
+14. AUDIO AND ANIMATION
+
+Implement:
+
+- Bus arrival announcements.
+- Passenger boarding animations.
+- Door opening and closing.
+- Terminal announcements.
+- Vehicle departure sounds.
+- Appropriate passenger ambience.
+
+Use original or properly licensed audio.
+
+15. PERFORMANCE AND OPTIMISATION
+
+- Use efficient NPC simulation.
+- Apply LOD to distant vehicles.
+- Avoid rendering unnecessary passengers.
+- Optimise route calculations.
+- Stream terminal environments when required.
+- Maintain mobile and desktop performance.
+
+16. TESTING AND ACCEPTANCE CRITERIA
+
+Verify:
+
+1. Public transport routes load correctly.
+2. Buses follow valid road routes.
+3. Vehicles stop at designated stops.
+4. Passengers can board and exit.
+5. Passenger destinations work correctly.
+6. Timetables reflect simulated services.
+7. Ticket purchases update the existing economy.
+8. Taxi services function correctly.
+9. Transport information matches actual service data.
+10. Dynamic delays update appropriately.
+11. Accessibility features work where implemented.
+12. Existing traffic and vehicle systems remain functional.
+13. No unrelated systems are removed.
+14. No new critical console errors appear.
+
+IMPORTANT DEVELOPMENT RULES
+
+- Inspect existing roads, vehicles, NPCs, economy and navigation systems first.
+- Reuse existing transport infrastructure.
+- Preserve all previously completed phases.
+- Do not create disconnected duplicate transportation systems.
+- Do not reset existing routes or NPC data.
+- Do not modify Firebase or deployment settings.
+- Do not introduce multiplayer interfaces.
+- Implement Phase 127 only. Do not begin Phase 128.
+
+COMPLETION REPORT
+
+Report:
+
+- Files changed.
+- Bus types implemented.
+- Routes and terminals created.
+- Passenger behaviours completed.
+- Ticketing functionality.
+- Taxi integration.
+- Tests actually performed.
+- Known issues and unfinished features.
+
+PHASE 127 TARGET: A COMPLETE, REALISTIC AND INTERACTIVE PUBLIC TRANSPORTATION AND PASSENGER ECOSYSTEM FOR URBANVERSE.PHASE 128 — ADVANCED AVIATION, AIRPORTS AND AIRCRAFT OPERATIONS SYSTEM
+
+OBJECTIVE
+
+Develop a realistic aviation ecosystem across UrbanVerse, featuring detailed airports, passenger services, aircraft, flight operations, air traffic simulation and interactive aviation experiences.
+
+1. AIRPORT INFRASTRUCTURE
+
+Create fully developed airports featuring:
+
+- International airports.
+- Domestic airports.
+- Regional airports.
+- Private aviation facilities.
+- Cargo airports.
+- Airport terminals.
+- Runways.
+- Taxiways.
+- Aircraft parking stands.
+- Hangars.
+- Control towers.
+- Airport service roads.
+
+Integrate airports naturally into the existing world geography.
+
+2. AIRCRAFT COLLECTION
+
+Introduce different aircraft categories:
+
+- Commercial passenger aircraft.
+- Regional passenger aircraft.
+- Private jets.
+- Cargo aircraft.
+- Small propeller aircraft.
+- Business aircraft.
+- Helicopters.
+- Emergency medical aircraft.
+- Airport service aircraft.
+
+Give each aircraft appropriate visual characteristics and supported flight behaviour.
+
+3. AIRPORT TERMINAL EXPERIENCE
+
+Develop interactive terminal environments featuring:
+
+- Check-in counters.
+- Security screening areas.
+- Departure lounges.
+- Arrival halls.
+- Baggage collection.
+- Boarding gates.
+- Information desks.
+- Restaurants and shops.
+- Passenger seating.
+- Digital flight information displays.
+
+Allow passengers to move naturally through terminal spaces.
+
+4. FLIGHT SCHEDULE SYSTEM
+
+Implement:
+
+- Flight numbers.
+- Departure information.
+- Arrival information.
+- Destination cities.
+- Airline identities.
+- Boarding status.
+- Estimated arrival times.
+- Delayed flights.
+- Cancelled flights.
+- Gate assignments.
+
+Display information based on actual simulated flight states.
+
+5. AIRLINE ECOSYSTEM
+
+Create fictional airlines with:
+
+- Unique airline names.
+- Logos.
+- Aircraft liveries.
+- Route networks.
+- Passenger services.
+- Flight schedules.
+- Business operations.
+
+Connect airline activity to the existing global economy.
+
+6. AIRCRAFT FLIGHT SIMULATION
+
+Improve aircraft behaviour with:
+
+- Ground movement.
+- Taxiing.
+- Take-off and landing animations.
+- Flight movement.
+- Aircraft turning.
+- Altitude changes.
+- Landing gear animations.
+- Engine effects.
+- Aircraft lighting.
+- Weather-responsive behaviour.
+
+Keep flight behaviour consistent with the existing physics and world systems.
+
+7. AIR TRAFFIC SIMULATION
+
+Create a coordinated aviation environment:
+
+- Aircraft moving between airports.
+- Airport ground traffic.
+- Aircraft parking management.
+- Arrival and departure coordination.
+- Airport congestion.
+- Flight status updates.
+- Aircraft ground-service coordination.
+
+Use simulated air traffic management. Do not represent it as a real-world certified aviation control system.
+
+8. PASSENGER FLIGHT EXPERIENCE
+
+Allow the player to:
+
+- Browse available flights.
+- Select destinations.
+- Purchase tickets.
+- Visit airport terminals.
+- Check in.
+- Receive boarding information.
+- Board supported aircraft.
+- Experience passenger travel.
+- Arrive at destination airports.
+
+Connect ticket purchases to the existing economy.
+
+9. AIRPORT GROUND SERVICES
+
+Introduce:
+
+- Baggage transport vehicles.
+- Passenger buses.
+- Catering vehicles.
+- Airport maintenance vehicles.
+- Ground support equipment.
+- Aircraft cleaning services.
+- Refuelling service simulations.
+
+Keep all ground vehicles integrated with existing vehicle systems.
+
+10. CARGO AVIATION
+
+Implement:
+
+- Cargo terminals.
+- Freight handling.
+- Cargo aircraft.
+- Warehouse connections.
+- Shipment tracking.
+- Loading and unloading animations.
+- Airport logistics management.
+
+Connect cargo transportation to the existing wholesale and logistics ecosystem.
+
+11. AIRPORT STAFF AND NPCs
+
+Introduce:
+
+- Pilots.
+- Cabin crew.
+- Airport security staff.
+- Ground staff.
+- Check-in employees.
+- Baggage handlers.
+- Airport managers.
+- Passengers.
+- Airport maintenance workers.
+
+Reuse the existing NPC intelligence, schedules and conversation systems.
+
+12. WEATHER AND AVIATION ENVIRONMENT
+
+Connect aviation with existing environmental systems:
+
+- Rain.
+- Clouds.
+- Fog.
+- Wind simulation.
+- Day and night conditions.
+- Visibility changes.
+- Weather-related flight delays.
+
+Use appropriate simulated aviation behaviour without presenting the game as a real flight-training tool.
+
+13. AIRCRAFT INTERIOR EXPERIENCE
+
+Create detailed interiors for supported passenger aircraft:
+
+- Passenger seats.
+- Aisles.
+- Overhead storage.
+- Cabin lighting.
+- Windows.
+- Passenger information displays.
+- Cabin announcements.
+- Cockpit visualisation.
+
+Allow passenger camera views and appropriate cabin animations.
+
+14. AVIATION AUDIO SYSTEM
+
+Include:
+
+- Airport ambience.
+- Boarding announcements.
+- Departure announcements.
+- Aircraft engine audio.
+- Cabin ambience.
+- Passenger conversations.
+- Airport information announcements.
+
+Use original or properly licensed audio assets.
+
+15. PERFORMANCE AND OPTIMISATION
+
+- Stream airport environments.
+- Use LOD for distant aircraft.
+- Optimise terminal NPCs.
+- Avoid unnecessary interior rendering.
+- Manage aircraft simulation efficiently.
+- Maintain mobile and desktop compatibility.
+
+16. TESTING AND ACCEPTANCE CRITERIA
+
+Verify:
+
+1. Airports load correctly.
+2. Aircraft appear in appropriate locations.
+3. Flight schedules update correctly.
+4. Aircraft ground movement functions.
+5. Supported flight animations work.
+6. Passenger boarding and arrival work.
+7. Ticket purchases update the existing economy.
+8. Airport NPCs behave correctly.
+9. Cargo operations integrate with logistics.
+10. Weather affects supported aviation systems.
+11. Aircraft audio works correctly.
+12. Existing world and vehicle systems remain functional.
+13. No unrelated systems are removed.
+14. No new critical console errors appear.
+
+IMPORTANT DEVELOPMENT RULES
+
+- Inspect existing world, aircraft, vehicle, NPC, weather and economy systems first.
+- Reuse existing infrastructure.
+- Preserve all previously completed phases.
+- Do not create disconnected duplicate systems.
+- Do not reset existing airports, vehicles or world data.
+- Do not modify Firebase or deployment settings.
+- Do not introduce multiplayer interfaces.
+- Do not claim simulated aviation is real-world flight certification.
+- Implement Phase 128 only. Do not begin Phase 129.
+
+COMPLETION REPORT
+
+Report:
+
+- Files changed.
+- Airports implemented.
+- Aircraft categories supported.
+- Flight simulation features.
+- Passenger services.
+- Airline and cargo systems.
+- Tests actually performed.
+- Known issues and unfinished features.
+
+PHASE 128 TARGET: A COMPLETE, IMMERSIVE AND INTERACTIVE AVIATION AND AIRPORT ECOSYSTEM FOR URBANVERSE.PHASE 129 — ADVANCED MARINE TRANSPORTATION AND HARBOUR OPERATIONS SYSTEM
+
+OBJECTIVE
+
+Develop a realistic marine transportation ecosystem across UrbanVerse, featuring detailed ports, harbours, passenger ferries, commercial vessels, maritime businesses, water transportation routes and interactive marine experiences.
+
+1. PORT AND HARBOUR INFRASTRUCTURE
+
+Create detailed maritime facilities featuring:
+
+- International commercial ports.
+- Passenger ferry terminals.
+- Fishing harbours.
+- Private marinas.
+- Cargo terminals.
+- Container yards.
+- Ship maintenance facilities.
+- Warehouses.
+- Docking areas.
+- Waterfront promenades.
+- Harbour administration buildings.
+
+Integrate all facilities naturally with the existing coastline and water geography.
+
+2. MARINE VEHICLE COLLECTION
+
+Introduce different vessel categories:
+
+- Passenger ferries.
+- Luxury yachts.
+- Speedboats.
+- Fishing boats.
+- Cargo ships.
+- Container ships.
+- Cruise ships.
+- Tugboats.
+- Water taxis.
+- Rescue vessels.
+- Harbour service boats.
+- Sailboats.
+
+Each category should have appropriate visual design, scale and supported movement behaviour.
+
+3. MARINE TRANSPORTATION NETWORK
+
+Develop:
+
+- Passenger ferry routes.
+- Intercity water transport.
+- Harbour connections.
+- Waterfront taxi routes.
+- Commercial shipping routes.
+- Marina connections.
+- Designated docking locations.
+
+Connect routes to actual water geography and avoid unrealistic land crossings.
+
+4. PASSENGER FERRY EXPERIENCE
+
+Allow players to:
+
+- Browse available ferry services.
+- View destinations.
+- Check departure schedules.
+- Purchase tickets.
+- Enter ferry terminals.
+- Board supported vessels.
+- Travel as passengers.
+- View waterfront scenery.
+- Exit at designated destinations.
+
+Connect ticketing with the existing economy.
+
+5. PORT OPERATIONS
+
+Introduce realistic port activities:
+
+- Ship arrivals and departures.
+- Vessel docking animations.
+- Cargo handling.
+- Container storage.
+- Harbour vehicle movement.
+- Passenger terminal operations.
+- Vessel maintenance.
+- Port administration.
+
+Ensure each operation is connected to the existing simulation.
+
+6. CARGO AND SHIPPING ECOSYSTEM
+
+Implement:
+
+- Container transportation.
+- Commercial freight.
+- Cargo manifests.
+- Warehouse integration.
+- Shipment tracking.
+- Delivery status.
+- Shipping company businesses.
+- Import and export simulation.
+
+Connect maritime logistics with the existing wholesale, warehouse and economic systems.
+
+7. MARINE VEHICLE PHYSICS
+
+Improve supported vessel behaviour:
+
+- Floating and buoyancy simulation.
+- Forward and reverse movement.
+- Turning and steering.
+- Acceleration and deceleration.
+- Wave response.
+- Water resistance.
+- Vessel stability.
+- Docking behaviour.
+
+Ensure watercraft interact correctly with existing water physics.
+
+8. MARINA AND YACHT EXPERIENCE
+
+Create premium marina environments featuring:
+
+- Yacht parking.
+- Boat rental services.
+- Marina offices.
+- Waterfront restaurants.
+- Passenger facilities.
+- Maintenance workshops.
+- Yacht ownership management.
+
+Connect owned vessels with the existing vehicle and property systems.
+
+9. FISHING HARBOUR ECOSYSTEM
+
+Introduce:
+
+- Fishing boats.
+- Fish markets.
+- Fishing warehouses.
+- Harbour workers.
+- Seafood transportation.
+- Fishing business operations.
+- Waterfront trading activities.
+
+Reuse existing agriculture, food production and retail systems where appropriate.
+
+10. MARITIME NPC ECOSYSTEM
+
+Introduce:
+
+- Ferry passengers.
+- Ship captains.
+- Harbour workers.
+- Dock employees.
+- Fishing crews.
+- Marina managers.
+- Shipping company employees.
+- Waterfront vendors.
+- Marine maintenance staff.
+
+Use existing NPC intelligence, schedules and conversation systems.
+
+11. MARINE WEATHER AND ENVIRONMENT
+
+Connect marine transportation to:
+
+- Wind.
+- Rain.
+- Fog.
+- Waves.
+- Day and night.
+- Storm ambience.
+- Visibility changes.
+- Weather-related service delays.
+
+Keep environmental effects consistent with existing weather and water systems.
+
+12. UNDERWATER AND WATERFRONT VISUALS
+
+Improve:
+
+- Water reflections.
+- Shoreline interaction.
+- Harbour water appearance.
+- Vessel wake effects.
+- Dockside animations.
+- Coastal ambience.
+- Waterfront lighting.
+- Marine environmental details.
+
+Avoid excessive visual effects.
+
+13. MARINE AUDIO SYSTEM
+
+Implement:
+
+- Harbour ambience.
+- Vessel engine audio.
+- Ferry announcements.
+- Docking sounds.
+- Water movement.
+- Seagull and coastal ambience.
+- Passenger conversations.
+- Port announcements.
+
+Use original or properly licensed audio.
+
+14. MARINE NAVIGATION INTERFACE
+
+Create an interface displaying:
+
+- Available marine destinations.
+- Ferry routes.
+- Departure information.
+- Estimated journey duration.
+- Vessel status.
+- Docking locations.
+- Passenger ticket information.
+
+Connect it to actual simulated route and vessel data.
+
+15. PERFORMANCE OPTIMISATION
+
+- Stream harbour environments.
+- Use LOD for distant vessels.
+- Optimise water rendering.
+- Manage NPC populations efficiently.
+- Avoid unnecessary physics calculations.
+- Maintain mobile and desktop compatibility.
+
+16. TESTING AND ACCEPTANCE CRITERIA
+
+Verify:
+
+1. Harbour environments load correctly.
+2. Marine vehicles spawn in valid locations.
+3. Vessels move through valid water routes.
+4. Docking behaviour works.
+5. Ferry passengers can board and exit.
+6. Ticket purchases update the existing economy.
+7. Cargo operations connect with logistics.
+8. NPC behaviour works correctly.
+9. Weather affects supported marine systems.
+10. Water physics remain stable.
+11. Existing vehicle and water systems remain functional.
+12. No unrelated systems are removed.
+13. No new critical console errors appear.
+
+IMPORTANT DEVELOPMENT RULES
+
+- Inspect existing water, vehicle, navigation, economy and NPC systems first.
+- Reuse existing infrastructure.
+- Preserve all previously completed phases.
+- Do not create disconnected duplicate systems.
+- Do not reset existing world or vehicle data.
+- Do not modify Firebase or deployment settings.
+- Do not introduce multiplayer interfaces.
+- Do not claim simulated marine operations are real-world navigation systems.
+- Implement Phase 129 only. Do not begin Phase 130.
+
+COMPLETION REPORT
+
+Report:
+
+- Files changed.
+- Harbours and ports implemented.
+- Marine vehicle categories supported.
+- Passenger transportation features.
+- Cargo and shipping integration.
+- Water physics improvements.
+- Tests actually performed.
+- Known issues and unfinished features.
+
+PHASE 129 TARGET: A COMPLETE, IMMERSIVE AND INTERACTIVE MARINE TRANSPORTATION AND HARBOUR ECOSYSTEM FOR URBANVERSE.PHASE 130 — ADVANCED TRAFFIC INTELLIGENCE AND ROAD INFRASTRUCTURE SYSTEM
+
+OBJECTIVE
+
+Develop a highly realistic road infrastructure and intelligent traffic ecosystem across UrbanVerse. Improve road networks, intersections, traffic signals, vehicle behaviour, pedestrian safety and city-wide traffic management.
+
+1. ADVANCED ROAD NETWORK
+
+Improve the existing road infrastructure with:
+
+- Urban streets.
+- Residential roads.
+- Commercial roads.
+- Industrial roads.
+- Multi-lane roads.
+- Highways.
+- Expressways.
+- Service roads.
+- Elevated roads.
+- Underpasses.
+- Tunnels.
+- Bridges.
+- Roundabouts.
+
+Ensure roads follow the existing irregular world geography.
+
+2. ROAD SURFACE REALISM
+
+Introduce different road surfaces:
+
+- Asphalt.
+- Concrete.
+- Cobblestone.
+- Brick roads.
+- Gravel roads.
+- Dirt roads.
+- Worn-out road sections.
+
+Add appropriate road markings, lane dividers, junction markings, pedestrian crossings and surface variations.
+
+3. INTELLIGENT TRAFFIC SIGNALS
+
+Develop an adaptive traffic signal system featuring:
+
+- Red, yellow and green signals.
+- Pedestrian signals.
+- Turning indicators.
+- Traffic-light timers.
+- Junction coordination.
+- Traffic-responsive signal timing.
+- Emergency vehicle priority simulation.
+- Night-time signal operation.
+
+Ensure signals respond to actual traffic conditions.
+
+4. ADVANCED NPC TRAFFIC AI
+
+Improve vehicle traffic intelligence:
+
+- Lane following.
+- Safe following distances.
+- Speed adaptation.
+- Intersection navigation.
+- Turning behaviour.
+- Lane changing.
+- Parking behaviour.
+- Traffic queue management.
+- Route selection.
+- Response to road closures.
+
+Avoid unrealistic sudden movements and unnecessary vehicle collisions.
+
+5. PEDESTRIAN INFRASTRUCTURE
+
+Create:
+
+- Footpaths.
+- Sidewalks.
+- Pedestrian crossings.
+- Footbridges.
+- Pedestrian underpasses.
+- Traffic islands.
+- Accessible walking paths.
+- Roadside barriers.
+
+Connect pedestrian movement with the existing NPC simulation.
+
+6. ROAD SIGNS AND STREET FURNITURE
+
+Add:
+
+- Speed limit signs.
+- Direction signs.
+- Highway information boards.
+- Street name signs.
+- Parking signs.
+- Warning signs.
+- Traffic control signs.
+- Bus stop signs.
+- Roadside barriers.
+- Reflective road markers.
+
+Ensure signs are appropriate to their locations.
+
+7. HIGHWAY INFRASTRUCTURE
+
+Develop:
+
+- Highway entrances and exits.
+- Interchanges.
+- Toll plazas.
+- Rest stops.
+- Fuel stations.
+- Electric vehicle charging stations.
+- Highway service areas.
+- Emergency stopping areas.
+- Directional signage.
+
+Connect highways to existing settlements and transportation facilities.
+
+8. PARKING ECOSYSTEM
+
+Implement:
+
+- Street parking.
+- Public parking lots.
+- Multi-storey parking.
+- Underground parking.
+- Shopping centre parking.
+- Airport parking.
+- Residential parking.
+- Commercial parking.
+
+Include available-space indicators and appropriate parking behaviour.
+
+9. TRAFFIC MANAGEMENT CENTRE
+
+Create an interactive city traffic management facility featuring:
+
+- Traffic monitoring displays.
+- Road congestion information.
+- Traffic signal status.
+- Road closure information.
+- Incident notifications.
+- Traffic flow statistics.
+- Infrastructure maintenance information.
+
+Connect displays to actual simulated traffic data.
+
+10. ROAD MAINTENANCE SYSTEM
+
+Introduce:
+
+- Road inspection.
+- Pothole detection simulation.
+- Road repair vehicles.
+- Construction zones.
+- Temporary diversions.
+- Road resurfacing.
+- Lane closure management.
+- Maintenance schedules.
+
+Ensure maintenance activities visibly affect the world.
+
+11. DYNAMIC TRAFFIC EVENTS
+
+Support:
+
+- Rush-hour congestion.
+- Weather-related slowdowns.
+- Public event traffic.
+- Temporary road closures.
+- Construction delays.
+- Vehicle breakdowns.
+- Parking congestion.
+- Emergency service responses.
+
+Ensure events affect actual traffic behaviour.
+
+12. PUBLIC TRANSPORT INTEGRATION
+
+Connect road infrastructure with:
+
+- City buses.
+- Intercity coaches.
+- Taxis.
+- Airport shuttles.
+- Emergency vehicles.
+- Delivery vehicles.
+
+Preserve Phase 127 public transportation functionality.
+
+13. VEHICLE AND PEDESTRIAN SAFETY
+
+Implement sensible simulated traffic behaviour:
+
+- Stop-line compliance.
+- Pedestrian crossing priority.
+- Safe vehicle spacing.
+- Appropriate turning speeds.
+- Collision avoidance.
+- Emergency vehicle awareness.
+- Road hazard response.
+
+14. VISUAL AND AUDIO REALISM
+
+Improve:
+
+- Road surface details.
+- Vehicle tyre-road interaction.
+- Traffic ambience.
+- Horns.
+- Signal sounds.
+- Highway ambience.
+- Construction sounds.
+- Night-time road visibility.
+
+Use original or properly licensed audio assets.
+
+15. PERFORMANCE OPTIMISATION
+
+- Use spatial partitioning.
+- Apply vehicle LOD.
+- Optimise traffic AI updates.
+- Avoid unnecessary collision calculations.
+- Stream distant road infrastructure.
+- Preserve mobile and desktop performance.
+
+16. TESTING AND ACCEPTANCE CRITERIA
+
+Verify:
+
+1. Road networks connect correctly.
+2. Vehicles follow valid roads.
+3. Traffic signals operate correctly.
+4. Vehicles respond to signals.
+5. Lane-changing behaviour works.
+6. Pedestrian crossings function.
+7. Parking systems operate correctly.
+8. Road closures affect navigation.
+9. Maintenance events update the road network.
+10. Public transportation remains functional.
+11. Traffic simulation remains performant.
+12. Existing vehicle physics are preserved.
+13. No unrelated systems are removed.
+14. No new critical console errors appear.
+
+IMPORTANT DEVELOPMENT RULES
+
+- Inspect existing road, traffic, vehicle, navigation and NPC systems first.
+- Reuse existing road networks and infrastructure.
+- Preserve all previously completed phases.
+- Do not create disconnected duplicate traffic systems.
+- Do not reset existing roads, routes or vehicle data.
+- Do not modify Firebase or deployment settings.
+- Do not introduce multiplayer interfaces.
+- Prioritise realistic behaviour over simply increasing vehicle counts.
+- Implement Phase 130 only. Do not begin Phase 131.
+
+COMPLETION REPORT
+
+Report:
+
+- Files changed.
+- Road infrastructure improvements.
+- Traffic AI features.
+- Traffic signal functionality.
+- Parking systems.
+- Pedestrian infrastructure.
+- Road maintenance features.
+- Tests actually performed.
+- Known issues and unfinished features.
+
+PHASE 130 TARGET: A COMPLETE, INTELLIGENT AND REALISTIC ROAD INFRASTRUCTURE AND TRAFFIC ECOSYSTEM FOR URBANVERSE. Do each phases carefully take enough time. 

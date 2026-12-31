@@ -1,0 +1,998 @@
+ URBANVERSE — PHASE 31
+
+COMPLETE RAILWAY AND METRO TRANSPORTATION
+
+PRIMARY OBJECTIVE
+
+Build a realistic, connected and functional railway and metro transportation network across UrbanVerse.
+
+Integrate railway infrastructure with all 17 developed locations, the existing road network and the transportation architecture.
+
+1. INSPECT THE EXISTING PROJECT
+
+Before implementation:
+
+- Inspect the existing world coordinates and terrain.
+- Review Phases 28, 29 and 30.
+- Identify suitable railway corridors.
+- Inspect existing rail assets, if any.
+- Identify locations suitable for railway stations, metro stations, freight terminals and depots.
+- Check terrain constraints, including mountains, rivers, forests and developed areas.
+- Preserve all existing roads, highways, bridges, tunnels and buildings.
+
+Do not rebuild existing systems unnecessarily.
+
+2. ISLAND-WIDE RAILWAY NETWORK
+
+Design a connected railway network serving the major regions.
+
+Include connections to:
+
+- Vice Bay City.
+- Metrovale City.
+- Sunridge Hills.
+- Ironridge Industrial Zone.
+- Paradise Beach.
+- Evergreen Forest.
+- Frostpeak Mountains.
+- Zenith Lake.
+- Riverview Town.
+- UrbanVerse International Airport.
+- Westridge Cliffs.
+- Oceanview Bay.
+- Silver Sands Beach.
+- Dreamland Entertainment.
+- Greenfield Farms.
+- Port Royale Harbor.
+- Eastern Frontier.
+
+Not every location requires a station. Choose realistic station locations based on geography, population and transport demand.
+
+3. RAILWAY TRACK SYSTEM
+
+Create realistic railway infrastructure:
+
+- Mainline railway tracks.
+- Regional railway tracks.
+- Passenger railway lines.
+- Freight railway lines.
+- Urban railway connections.
+- Railway sidings.
+- Yard tracks.
+- Train depot tracks.
+- Railway junctions.
+- Level crossings where appropriate.
+
+Track geometry must follow realistic gradients and curves.
+
+4. TRACK STRUCTURAL DETAILS
+
+Implement:
+
+- Two-rail track geometry.
+- Sleepers.
+- Ballast.
+- Track foundations.
+- Rail fasteners.
+- Trackside signs.
+- Signal infrastructure.
+- Railway fencing.
+- Drainage.
+- Trackside maintenance access.
+
+Use reusable components and efficient rendering.
+
+5. METRO SYSTEM
+
+Develop an urban metro network, prioritising Vice Bay City and Metrovale City.
+
+Include:
+
+- Underground metro sections.
+- Elevated metro sections.
+- Surface metro sections where appropriate.
+- Multiple stations.
+- Interchange stations.
+- Station entrances and exits.
+- Platforms.
+- Passenger circulation areas.
+- Escalators and stairs where appropriate.
+- Metro depots.
+- Train turnaround and maintenance areas.
+
+Ensure underground sections fit the existing terrain and building geometry.
+
+6. RAILWAY STATIONS
+
+Create distinct and functional stations.
+
+Include:
+
+- Major central railway stations.
+- Regional stations.
+- Suburban stations.
+- Metro stations.
+- Airport railway station.
+- Port freight terminal.
+- Industrial freight station.
+- Rural railway stops.
+
+Station features:
+
+- Platforms.
+- Ticketing areas.
+- Waiting halls.
+- Entrances and exits.
+- Platform signs.
+- Passenger information displays.
+- Benches.
+- Lighting.
+- Accessibility features.
+- Pedestrian connections.
+
+Make stations architecturally distinct according to their locations.
+
+7. TRAIN SYSTEM
+
+Integrate suitable train categories:
+
+- Intercity passenger trains.
+- Regional passenger trains.
+- Metro trains.
+- Commuter trains.
+- Freight trains.
+- Maintenance trains.
+
+Each category should have suitable exterior models, carriages, doors, windows, headlights and interiors where meaningful.
+
+Do not display a large train catalogue in the normal gameplay HUD.
+
+8. TRAIN MOVEMENT AND PHYSICS
+
+Implement functional train movement.
+
+Include:
+
+- Track-following movement.
+- Train acceleration and braking.
+- Speed control.
+- Correct train orientation.
+- Carriage alignment.
+- Station stopping.
+- Door opening and closing.
+- Passenger boarding and exiting.
+- Junction switching.
+- Depot entry and exit.
+- Collision and track-boundary validation.
+
+Trains must follow valid railway paths rather than moving freely across the terrain.
+
+9. RAILWAY SCHEDULES
+
+Implement a basic transport timetable system.
+
+Include:
+
+- Passenger departure schedules.
+- Arrival schedules.
+- Station stopping patterns.
+- Metro service intervals.
+- Freight movement schedules.
+- Depot schedules.
+- Day and night service variations where appropriate.
+
+Schedules must remain consistent with the game clock.
+
+10. NPC AND PASSENGER INTEGRATION
+
+Use the existing NPC architecture.
+
+Support:
+
+- Passengers entering stations.
+- Waiting on platforms.
+- Boarding trains.
+- Leaving trains.
+- Walking through station interiors.
+- Commuting between destinations.
+- Railway employees.
+- Station staff.
+- Train operators.
+- Freight workers.
+
+Use LOD and background simulation for distant passengers. Do not continuously render the full target NPC population.
+
+11. FREIGHT RAILWAY SYSTEM
+
+Connect appropriate industrial and logistics locations.
+
+Include:
+
+- Industrial freight terminals.
+- Port freight connections.
+- Agricultural freight access.
+- Warehousing connections.
+- Loading and unloading areas.
+- Freight train scheduling.
+
+Use the existing economy and world systems only where already supported. Do not create a separate incompatible economy.
+
+12. RAILWAY AND ROAD INTERACTIONS
+
+Integrate railways with existing road infrastructure.
+
+Include:
+
+- Railway bridges.
+- Railway tunnels.
+- Road overpasses.
+- Underpasses.
+- Level crossings.
+- Crossing barriers.
+- Warning signs.
+- Road and railway separation.
+
+Avoid unsafe or physically impossible intersections.
+
+13. MAP AND NAVIGATION INTEGRATION
+
+Add railway information to the existing map.
+
+Support:
+
+- Station locations.
+- Railway routes.
+- Metro lines.
+- Interchange stations.
+- Passenger destinations.
+- Train route information.
+- Valid station-to-station path calculations.
+
+Keep navigation information contextual rather than adding permanent clutter to the main HUD.
+
+14. VISUAL REALISM
+
+Create realistic railway environments using:
+
+- Steel rails.
+- Concrete and gravel foundations.
+- Detailed station architecture.
+- Realistic train materials.
+- Platform markings.
+- Trackside vegetation.
+- Signal equipment.
+- Restrained station lighting.
+- Appropriate underground lighting.
+
+Avoid repetitive station designs and excessive artificial lighting.
+
+15. PERFORMANCE OPTIMISATION
+
+Maintain the existing Three.js architecture.
+
+Use:
+
+- Instanced track components.
+- Efficient train meshes.
+- LOD for distant trains and stations.
+- Chunk-based railway loading.
+- Efficient passenger simulation.
+- Optimised collision.
+- Reusable materials.
+- Proper resource disposal.
+
+Do not sacrifice existing world quality to improve performance.
+
+16. TESTING AND VALIDATION
+
+Test:
+
+1. Railway connectivity.
+2. Track geometry and alignment.
+3. Train movement on curves and gradients.
+4. Station stopping accuracy.
+5. Passenger boarding and exiting.
+6. Metro underground and elevated sections.
+7. Railway bridge and tunnel connections.
+8. Freight terminal connections.
+9. Train schedules and game-clock integration.
+10. Road and railway crossing functionality.
+11. Map and navigation accuracy.
+12. Chunk streaming and performance.
+13. Desktop and mobile compatibility.
+
+Run available automated tests, build checks and browser tests.
+
+STRICT DEVELOPMENT RULES
+
+- Preserve all working features from Phases 1–30.
+- Do not delete unrelated files.
+- Do not change existing world coordinates unnecessarily.
+- Do not rebuild the road and highway systems without justification.
+- Do not begin airport and aviation redevelopment.
+- Do not begin port and marine transportation redevelopment.
+- Do not perform Firebase administration or deployment operations.
+- Do not introduce unsupported external services.
+- Do not claim simulated features are fully functional real-time systems.
+- Report actual implementation and test results.
+
+FINAL ACCEPTANCE CONDITION
+
+UrbanVerse must contain a functional railway and metro transportation network with connected tracks, stations, trains, schedules, passenger movement and freight infrastructure.
+
+Provide a completion report containing:
+
+- Railway routes completed.
+- Metro lines developed.
+- Stations created.
+- Train categories implemented.
+- Passenger and freight functionality.
+- Navigation integration.
+- Performance measurements.
+- Test results and remaining limitations.
+
+Complete and test Phase 31 before starting Phase 32.URBANVERSE — PHASE 32
+
+COMPLETE AIRPORT AND AVIATION NETWORK
+
+PRIMARY OBJECTIVE
+
+Transform UrbanVerse International Airport into a fully developed, realistic and functional aviation hub.
+
+Build supporting aviation infrastructure across the island where geographically appropriate. Integrate aircraft, airport operations, passenger systems and flight navigation with the existing world.
+
+1. INSPECT THE EXISTING PROJECT
+
+Before implementation:
+
+- Inspect the existing UrbanVerse International Airport from Phase 20.
+- Inspect the existing world coordinates, terrain and airport access roads.
+- Review the existing vehicle, NPC, railway and navigation systems.
+- Identify incomplete terminals, runways, taxiways and aircraft assets.
+- Check whether existing airport buildings and infrastructure can be upgraded.
+- Preserve all working features from Phases 1–31.
+
+Do not unnecessarily rebuild the existing airport.
+
+2. AIRPORT INFRASTRUCTURE
+
+Develop a complete international airport with:
+
+- Main passenger terminal.
+- Domestic terminal.
+- International terminal.
+- Departure halls.
+- Arrival halls.
+- Check-in counters.
+- Security areas.
+- Immigration facilities.
+- Baggage claim areas.
+- Baggage handling systems.
+- Waiting lounges.
+- Airport shops and restaurants.
+- Restrooms.
+- Information counters.
+- Airport administration offices.
+- Emergency service facilities.
+
+Make important terminal areas explorable and interactive where practical.
+
+3. RUNWAY SYSTEM
+
+Create realistic runway infrastructure.
+
+Include:
+
+- Main runway.
+- Secondary runway where geographically justified.
+- Runway surface markings.
+- Centreline markings.
+- Threshold markings.
+- Runway edge lights.
+- Runway signs.
+- Runway end safety areas.
+- Suitable drainage.
+- Runway collision and surface alignment.
+
+Runways must be correctly aligned with the terrain and aircraft movement system.
+
+4. TAXIWAYS AND AIRCRAFT PARKING
+
+Build the complete ground movement infrastructure:
+
+- Taxiways.
+- Taxiway intersections.
+- Aircraft holding areas.
+- Aprons.
+- Aircraft parking stands.
+- Passenger boarding positions.
+- Hangars.
+- Maintenance areas.
+- Ground service vehicle routes.
+- Airport service roads.
+
+Ensure taxiways connect correctly to runways and parking areas.
+
+5. AIRCRAFT SYSTEM
+
+Integrate realistic aircraft categories:
+
+- Commercial passenger aircraft.
+- Regional passenger aircraft.
+- Private jets.
+- Cargo aircraft.
+- Helicopters.
+- Airport utility aircraft.
+
+Each aircraft should have appropriate exterior geometry, proportions, landing gear, wings, engines, doors and other visible components.
+
+Build aircraft interiors where meaningful and technically feasible.
+
+6. AIRCRAFT MOVEMENT
+
+Implement functional aircraft movement within the simulation.
+
+Include:
+
+- Aircraft parked at gates.
+- Taxi movement.
+- Runway alignment.
+- Take-off state transitions.
+- Flight movement.
+- Landing state transitions.
+- Taxiing after landing.
+- Parking at assigned stands.
+- Helicopter landing and departure.
+
+Aircraft must use valid movement paths and appropriate state transitions.
+
+Do not present a basic scripted animation as a complete flight simulation.
+
+7. FLIGHT ROUTE NETWORK
+
+Create fictional in-game flight routes connecting UrbanVerse International Airport to suitable destinations.
+
+Include:
+
+- Regional flight routes.
+- Long-distance routes.
+- Domestic routes.
+- International routes within the fictional game world.
+- Cargo flight routes.
+- Helicopter routes where appropriate.
+
+Use a consistent world coordinate and flight-path system.
+
+Flight routes must not conflict with terrain or create invalid navigation paths.
+
+8. AIR TRAFFIC MANAGEMENT
+
+Develop an in-game aviation management system.
+
+Include:
+
+- Aircraft traffic scheduling.
+- Runway occupancy state.
+- Aircraft movement coordination.
+- Gate assignments.
+- Taxiway occupancy.
+- Departure and arrival queues.
+- Airport operational status.
+- Basic aircraft separation and conflict checks.
+
+Use simplified, game-appropriate simulation rather than claiming real-world aviation certification or operational accuracy.
+
+9. AIRPORT PASSENGER SYSTEM
+
+Integrate existing NPC systems.
+
+Include:
+
+- Passengers arriving at the airport.
+- Check-in interactions.
+- Waiting passengers.
+- Boarding processes.
+- Arriving passengers.
+- Baggage collection.
+- Airport staff.
+- Security personnel.
+- Ground service workers.
+- Pilots and cabin crew.
+
+Use existing NPC identities and simulation architecture.
+
+Use background simulation and LOD for distant crowds.
+
+10. GROUND SUPPORT VEHICLES
+
+Integrate suitable airport vehicles:
+
+- Passenger buses.
+- Baggage tractors.
+- Luggage carts.
+- Airport service vans.
+- Fuel service vehicles.
+- Catering vehicles.
+- Maintenance vehicles.
+- Emergency response vehicles.
+- Aircraft towing vehicles.
+
+Vehicles should use the existing vehicle architecture and appropriate airport paths.
+
+11. AIRPORT RAILWAY AND ROAD CONNECTIONS
+
+Connect the airport to existing transportation systems.
+
+Include:
+
+- Airport access roads.
+- Passenger drop-off areas.
+- Pickup areas.
+- Parking facilities.
+- Taxi stands.
+- Bus terminals.
+- Railway station integration.
+- Metro connection where geographically appropriate.
+- Freight access roads.
+
+Preserve the existing Phase 28–31 transportation networks.
+
+12. AIRPORT BUILDING AND INTERIOR REALISM
+
+Improve airport architecture with:
+
+- Large glass façades.
+- Realistic roof structures.
+- Terminal entrances.
+- Departure gates.
+- Boarding bridges.
+- Escalators.
+- Elevators.
+- Seating areas.
+- Interior signs.
+- Check-in equipment.
+- Airport displays.
+- Realistic flooring and wall materials.
+
+Use varied architectural details rather than repeated generic buildings.
+
+13. HELICOPTER INFRASTRUCTURE
+
+Create suitable helicopter facilities:
+
+- Airport helipads.
+- Hospital helipads where appropriate.
+- Emergency landing areas.
+- Private helicopter landing facilities.
+
+Integrate helicopter movement with existing vehicle and aviation systems.
+
+14. MAP AND NAVIGATION INTEGRATION
+
+Update the existing world map with:
+
+- Airport location.
+- Runway information.
+- Passenger terminals.
+- Aircraft parking areas.
+- Helipads.
+- Railway connections.
+- Airport road entrances.
+- Flight destination information.
+
+Keep normal gameplay navigation uncluttered.
+
+15. VISUAL REALISM
+
+Improve the aviation environment with:
+
+- Realistic runway and taxiway materials.
+- Aircraft surface materials.
+- Terminal glass and structural materials.
+- Airport lighting.
+- Ground markings.
+- Hangar details.
+- Aircraft shadows.
+- Appropriate environmental ambience.
+- Realistic daylight and nighttime presentation.
+
+Avoid excessive artificial lighting and unrealistic aircraft proportions.
+
+16. PERFORMANCE OPTIMISATION
+
+Maintain compatibility with the existing Three.js project.
+
+Use:
+
+- Aircraft LOD.
+- Efficient airport geometry.
+- Instanced ground markings and repeated objects.
+- Chunk-based loading.
+- Efficient passenger simulation.
+- Reusable materials.
+- Optimised shadows.
+- Proper resource disposal.
+
+Do not render every passenger or aircraft at maximum detail continuously.
+
+17. TESTING AND VALIDATION
+
+Test:
+
+1. Airport terrain and runway alignment.
+2. Taxiway connectivity.
+3. Aircraft parking positions.
+4. Aircraft taxi movement.
+5. Take-off and landing state transitions.
+6. Flight route navigation.
+7. Airport passenger interactions.
+8. Ground vehicle movement.
+9. Airport railway and road connections.
+10. Terminal interiors and entrances.
+11. Map integration.
+12. Chunk streaming and performance.
+13. Desktop and mobile compatibility.
+
+Run available automated tests, build checks and browser tests.
+
+STRICT DEVELOPMENT RULES
+
+- Preserve all working features from Phases 1–31.
+- Do not delete unrelated files.
+- Do not change existing world coordinates unnecessarily.
+- Do not rebuild existing transportation systems without justification.
+- Do not begin port and marine transportation development.
+- Do not perform Firebase administration or deployment operations.
+- Do not introduce unsupported external services.
+- Do not claim placeholder aircraft behaviour is a complete flight simulation.
+- Report actual implementation and test results.
+
+FINAL ACCEPTANCE CONDITION
+
+UrbanVerse International Airport must function as a detailed, explorable aviation hub with realistic infrastructure, aircraft movement, passenger operations and connected ground transportation.
+
+Provide a completion report containing:
+
+- Airport infrastructure completed.
+- Runways and taxiways developed.
+- Aircraft categories implemented.
+- Flight route functionality.
+- Passenger and ground operations.
+- Railway and road connectivity.
+- Performance measurements.
+- Test results and remaining limitations.
+
+Complete and test Phase 32 before starting Phase 33.URBANVERSE — PHASE 33
+
+COMPLETE PORTS, HARBORS AND MARINE TRANSPORTATION
+
+PRIMARY OBJECTIVE
+
+Transform Port Royale Harbor into a realistic, functional marine transportation hub.
+
+Develop supporting harbours, marinas, docks, cargo terminals and marine routes throughout the island wherever geographically appropriate.
+
+Integrate all marine infrastructure with the existing roads, highways, railway, airport and world systems.
+
+1. INSPECT THE EXISTING PROJECT
+
+Before implementation:
+
+- Inspect Port Royale Harbor from Phase 26.
+- Inspect Oceanview Bay, Silver Sands Beach and other coastal locations.
+- Review existing ocean, coastline, rivers and water geometry.
+- Inspect existing boat and marine vehicle systems.
+- Review road, railway, NPC and navigation integrations.
+- Identify incomplete docks, piers, terminals and shipping facilities.
+- Preserve all working features from Phases 1–32.
+
+Do not unnecessarily rebuild completed coastal locations.
+
+2. PORT AND HARBOR NETWORK
+
+Develop appropriate marine facilities:
+
+- Major commercial port.
+- International shipping harbor.
+- Passenger ferry terminal.
+- Cargo harbor.
+- Fishing harbor.
+- Private marina.
+- Yacht harbor.
+- Industrial marine terminal.
+- Small coastal docks.
+- River docks where geographically appropriate.
+
+Each location should have a distinct layout based on its purpose and geography.
+
+3. PORT ROYALE COMMERCIAL PORT
+
+Upgrade Port Royale Harbor into a detailed commercial port.
+
+Include:
+
+- Large cargo terminals.
+- Container storage areas.
+- Container cranes.
+- Loading and unloading zones.
+- Freight warehouses.
+- Port administration buildings.
+- Customs facilities.
+- Inspection buildings.
+- Dockside roads.
+- Railway freight connections.
+- Truck parking.
+- Ship berthing areas.
+- Port maintenance facilities.
+
+Make important buildings and areas explorable where practical.
+
+4. DOCKS AND WATERFRONT STRUCTURES
+
+Create realistic marine structures:
+
+- Concrete docks.
+- Wooden piers.
+- Floating docks.
+- Passenger boarding platforms.
+- Cargo loading platforms.
+- Breakwaters.
+- Seawalls.
+- Mooring points.
+- Bollards.
+- Gangways.
+- Dock ladders.
+- Harbour barriers.
+- Marine navigation markers.
+
+Structures must connect correctly to the shoreline and water surface.
+
+5. MARINE VEHICLE SYSTEM
+
+Integrate suitable marine vehicle categories:
+
+- Small motorboats.
+- Fishing boats.
+- Speedboats.
+- Sailboats.
+- Yachts.
+- Passenger ferries.
+- Cargo ships.
+- Container ships.
+- Tugboats.
+- Coast guard vessels.
+- Marine service boats.
+- Recreational watercraft.
+
+Use the existing vehicle architecture wherever possible.
+
+Give each category appropriate dimensions, exterior structures, propulsion characteristics and interaction points.
+
+6. MARINE VEHICLE FUNCTIONALITY
+
+Implement:
+
+- Water-based movement.
+- Steering.
+- Acceleration and deceleration.
+- Reverse movement.
+- Turning behaviour.
+- Docking.
+- Undocking.
+- Mooring.
+- Passenger boarding.
+- Vehicle entry and exit.
+- Boat and ship collision.
+- Water surface alignment.
+
+Use suitable buoyancy and water interaction systems.
+
+Do not apply ordinary road-vehicle physics directly to boats and ships.
+
+7. MARINE ROUTE NETWORK
+
+Create functional water transportation routes.
+
+Include:
+
+- Passenger ferry routes.
+- Island coastal routes.
+- Commercial shipping routes.
+- Port-to-port routes.
+- Marina connections.
+- Fishing routes.
+- Suitable river navigation routes where depth and geography permit.
+
+Routes must follow navigable water areas and avoid land, shallow terrain and invalid obstacles.
+
+8. PASSENGER FERRY SYSTEM
+
+Develop a functional passenger ferry service.
+
+Include:
+
+- Ferry terminals.
+- Boarding platforms.
+- Ferry schedules.
+- Departure and arrival times.
+- Passenger waiting areas.
+- Boarding and exiting interactions.
+- Ferry route information.
+- Docking positions.
+- Passenger NPC integration.
+
+Use the existing NPC population system and game clock.
+
+9. CARGO AND SHIPPING SYSTEM
+
+Integrate commercial marine operations.
+
+Include:
+
+- Cargo ships.
+- Container handling.
+- Port storage areas.
+- Freight terminals.
+- Loading and unloading interactions.
+- Port worker NPCs.
+- Cargo transport connections.
+- Ship arrival and departure schedules.
+
+Use existing world and economy systems where supported.
+
+Do not create a separate incompatible financial system.
+
+10. MARINA AND RECREATIONAL BOATING
+
+Develop realistic recreational marine facilities.
+
+Include:
+
+- Yacht marinas.
+- Boat parking spaces.
+- Private docks.
+- Boat rental locations.
+- Waterfront restaurants.
+- Marina service buildings.
+- Passenger walkways.
+- Boat maintenance facilities.
+
+Integrate recreational activities naturally into the world.
+
+11. MARINE NPC SYSTEM
+
+Use existing NPC architecture for:
+
+- Dock workers.
+- Port employees.
+- Ship crews.
+- Ferry staff.
+- Fishermen.
+- Marina workers.
+- Customs staff.
+- Passengers.
+- Marine maintenance workers.
+
+Give NPCs suitable clothing, professions, schedules and locations.
+
+Use background simulation and LOD for distant populations.
+
+12. ROAD AND RAILWAY INTEGRATION
+
+Connect marine facilities to existing land transportation.
+
+Include:
+
+- Port access roads.
+- Freight truck routes.
+- Cargo railway connections.
+- Passenger drop-off areas.
+- Parking facilities.
+- Pedestrian access.
+- Warehouse connections.
+- Public transportation access.
+
+Ensure the port works as part of the wider island transportation network.
+
+13. MAP AND MARINE NAVIGATION
+
+Integrate marine infrastructure into the existing map.
+
+Support:
+
+- Port locations.
+- Harbour locations.
+- Marina locations.
+- Docking positions.
+- Ferry terminals.
+- Marine routes.
+- Navigable water areas.
+- Boat destinations.
+- Passenger ferry connections.
+
+Ensure GPS and marine navigation use valid water-based routes rather than ordinary road paths.
+
+14. VISUAL REALISM
+
+Improve the appearance of marine environments with:
+
+- Realistic dock materials.
+- Concrete and metal structures.
+- Weathered wood.
+- Container details.
+- Ship exterior materials.
+- Harbour equipment.
+- Navigation markers.
+- Water reflections.
+- Appropriate coastal vegetation.
+- Restrained port lighting.
+- Natural daytime and nighttime presentation.
+
+Avoid repetitive port layouts and excessive artificial lighting.
+
+15. PERFORMANCE OPTIMISATION
+
+Maintain compatibility with the existing Three.js architecture.
+
+Use:
+
+- Marine vehicle LOD.
+- Instanced containers and dock details.
+- Efficient water rendering.
+- Chunk-based coastal loading.
+- Reusable materials.
+- Optimised collision.
+- Efficient NPC simulation.
+- Proper resource disposal.
+
+Do not render every ship, passenger or container at maximum detail continuously.
+
+16. TESTING AND VALIDATION
+
+Test:
+
+1. Port and harbour geometry.
+2. Dock and shoreline alignment.
+3. Marine vehicle movement.
+4. Boat buoyancy and water interaction.
+5. Docking and undocking.
+6. Ferry schedules and passenger boarding.
+7. Cargo terminal functionality.
+8. Marine route navigation.
+9. Water obstacle detection.
+10. Road and railway freight connections.
+11. Map integration.
+12. Chunk loading and unloading.
+13. Desktop and mobile performance.
+
+Run available automated tests, build checks and browser tests.
+
+STRICT DEVELOPMENT RULES
+
+- Preserve all working features from Phases 1–32.
+- Do not delete unrelated files.
+- Do not change existing world coordinates unnecessarily.
+- Do not rebuild completed coastal regions without justification.
+- Do not begin public transportation redevelopment.
+- Do not begin the separate ocean and water realism upgrade.
+- Do not perform Firebase administration or deployment operations.
+- Do not introduce unsupported external services.
+- Do not claim placeholder marine movement is a complete simulation.
+- Report actual implementation and test results.
+
+FINAL ACCEPTANCE CONDITION
+
+UrbanVerse must contain functional ports, harbours, docks, marinas, passenger ferry services, cargo infrastructure and marine navigation integrated with the existing world.
+
+Provide a completion report containing:
+
+- Ports and harbours developed.
+- Docking infrastructure completed.
+- Marine vehicle categories implemented.
+- Ferry and shipping functionality.
+- Cargo and passenger systems.
+- Road and railway integration.
+- Performance measurements.
+- Test results and remaining limitations.
+
+Complete and test Phase 33 before starting Phase 34.

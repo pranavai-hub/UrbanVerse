@@ -1,0 +1,1072 @@
+URBANVERSE — PHASE 56
+
+COMPLETE ANIMAL SPECIES AND 3D MODEL SYSTEM
+
+You are continuing development of my existing UrbanVerse open-world game.
+
+Your task is to implement PHASE 56: COMPLETE ANIMAL SPECIES AND 3D MODEL SYSTEM.
+
+IMPORTANT:
+Inspect the complete existing project before making changes. Preserve all previously completed phases (1–55), existing systems, world locations, player data, controls, maps, vehicles and game functionality.
+
+Do not rebuild the project from scratch. Do not delete unrelated files.
+
+1. COMPLETE ANIMAL SPECIES LIBRARY
+
+Create a diverse animal species library covering:
+
+LAND ANIMALS:
+
+- Deer, foxes, rabbits, squirrels, wild boars.
+- Elephants, giraffes and other suitable large mammals.
+- Wolves, bears and other suitable wildlife.
+- Horses, cows, goats, sheep and pigs.
+- Dogs and cats.
+
+BIRDS:
+
+- Eagles, hawks, owls and seagulls.
+- Pigeons, crows, sparrows and parrots.
+- Peacocks, ducks, geese and herons.
+
+REPTILES AND AMPHIBIANS:
+
+- Turtles, tortoises and lizards.
+- Frogs and suitable snake species.
+- Other climate-appropriate species.
+
+MARINE ANIMALS:
+
+- Multiple fish species.
+- Dolphins, whales and seals.
+- Sea turtles, crabs and octopuses.
+- Starfish and other marine life.
+
+Choose species according to UrbanVerse's actual geography, climate and habitats. Do not distribute every species across every location.
+
+2. REALISTIC 3D ANIMAL MODELS
+
+Create realistic models with:
+
+- Correct body proportions and anatomy.
+- Species-specific head and body structures.
+- Realistic eyes, ears, noses and mouths.
+- Fur, feathers, scales and skin materials.
+- Natural colour and pattern variations.
+- Detailed legs, paws, claws, wings and tails.
+- Realistic body deformation during movement.
+
+Avoid blocky, cartoon-like or low-quality models.
+
+3. SKELETON AND RIGGING
+
+Implement appropriate skeletal rigs for:
+
+- Quadrupedal animals.
+- Two-legged animals.
+- Flying birds.
+- Swimming animals.
+- Reptiles and other suitable species.
+
+Ensure joints deform naturally and body proportions remain correct during animation.
+
+4. ANIMATION ASSET LIBRARY
+
+Create species-appropriate animations:
+
+- Idle and breathing.
+- Walking and running.
+- Turning and looking around.
+- Jumping and hopping.
+- Flying and landing.
+- Swimming and diving.
+- Grazing and pecking.
+- Resting and sleeping.
+- Tail, ear, wing and head movement.
+
+Use smooth animation transitions.
+
+5. SPECIES VARIATIONS
+
+Create controlled procedural variations:
+
+- Different fur and feather colours.
+- Different patterns and markings.
+- Different body sizes within realistic species limits.
+- Different visual characteristics.
+- Appropriate age and appearance variations.
+
+Reuse efficient base models and modular assets rather than creating unnecessary duplicate meshes.
+
+6. LOCATION COMPATIBILITY
+
+Prepare animal assets for appropriate existing locations:
+
+- Evergreen Forest.
+- Frostpeak Mountains.
+- Zenith Lake.
+- Riverview Town.
+- Greenfield Farms.
+- Paradise Beach.
+- Silver Sands Beach.
+- Oceanview Bay.
+- Westridge Cliffs.
+- Port Royale Harbor.
+- Other suitable UrbanVerse environments.
+
+Create a species-to-habitat compatibility registry.
+
+7. TECHNICAL IMPLEMENTATION
+
+Use the existing Three.js architecture and asset pipeline.
+
+Implement:
+
+- Central animal asset registry.
+- Species metadata.
+- Model and texture loading.
+- Skeleton and animation management.
+- GLTF/GLB compatibility where appropriate.
+- Asset caching and disposal.
+- Near, medium and distant LOD models.
+- Efficient instancing where appropriate.
+- Mobile and desktop compatibility.
+
+Do not create 200,000 individual detailed models in this phase. The large population system belongs to Phase 57.
+
+8. VISUAL QUALITY
+
+The animals should look convincing within the existing world:
+
+- Natural proportions.
+- Realistic materials.
+- Appropriate lighting.
+- Natural movement.
+- Proper ground and water alignment.
+- No floating or incorrectly positioned models.
+
+9. TESTING
+
+Test:
+
+- Every implemented species model.
+- Skeleton deformation.
+- Animation transitions.
+- Texture loading.
+- Habitat compatibility.
+- LOD transitions.
+- Memory consumption.
+- Desktop performance.
+- Mobile performance.
+- Compatibility with existing game systems.
+
+10. STRICT DEVELOPMENT RULES
+
+1. Inspect before implementation.
+2. Preserve all previous phases.
+3. Do not introduce fake or non-functional systems.
+4. Do not start Phase 57 yet.
+5. Do not modify Firebase permissions or deploy anything.
+6. Do not remove existing game features.
+7. Fix errors introduced by this phase.
+8. Report actual test results rather than invented results.
+
+FINAL ACCEPTANCE CRITERIA
+
+Phase 56 is complete only when the animal model library, appropriate rigs, animations, species registry and technical integration have been implemented and tested.
+
+At completion, provide:
+
+- Species implemented.
+- Models created or reused.
+- Animation assets implemented.
+- Locations supported.
+- Files modified.
+- Tests passed and failed.
+- Known limitations.
+- Confirmation that previous phases remain functional.
+
+Do not claim completion if any required component remains a placeholder.URBANVERSE — PHASE 57
+
+COMPLETE 200,000 ANIMAL POPULATION SYSTEM
+
+Continue development of the existing UrbanVerse project.
+
+Implement PHASE 57: COMPLETE 200,000 ANIMAL POPULATION SYSTEM.
+
+IMPORTANT: First inspect Phase 56 and the existing animal model registry. Reuse the implemented species, models, rigs, animations and asset-loading systems. Preserve all previous phases and existing gameplay features.
+
+1. POPULATION TARGET
+
+Build a world population simulation supporting 200,000 animal identities across the UrbanVerse world.
+
+The target means:
+
+- 200,000 registered animal identities.
+- Persistent or reproducible animal identity records.
+- Habitat-based population distribution.
+- Individual or group-level simulation.
+- Efficient population tracking.
+- Consistent population state across world regions.
+
+Do not attempt to render all 200,000 animals simultaneously.
+
+2. ANIMAL POPULATION CATEGORIES
+
+Distribute animals across suitable species groups:
+
+LAND WILDLIFE:
+
+- Deer, foxes, rabbits and squirrels.
+- Wild boars and other suitable mammals.
+- Other species supported by Phase 56.
+
+BIRDS:
+
+- Eagles, owls, seagulls, pigeons, parrots and other registered birds.
+
+FARM ANIMALS:
+
+- Cows, goats, sheep, pigs, chickens, ducks and horses.
+
+MARINE LIFE:
+
+- Fish, dolphins, whales, seals, turtles and other registered marine species.
+
+SMALL WILDLIFE:
+
+- Appropriate small mammals, amphibians and reptiles.
+
+Do not invent unsupported species models. Use the Phase 56 registry.
+
+3. POPULATION DISTRIBUTION
+
+Create a realistic population distribution across:
+
+- Evergreen Forest.
+- Frostpeak Mountains.
+- Zenith Lake.
+- Riverview Town.
+- Greenfield Farms.
+- Paradise Beach.
+- Silver Sands Beach.
+- Oceanview Bay.
+- Westridge Cliffs.
+- Port Royale Harbor.
+- Other suitable habitats.
+
+Population density must depend on habitat suitability, climate, terrain, available resources and species compatibility.
+
+Avoid placing marine animals on dry land or unsuitable wildlife in urban environments.
+
+4. UNIQUE ANIMAL IDENTITIES
+
+Each animal identity should support:
+
+- Unique persistent ID.
+- Species.
+- Habitat.
+- Current world region.
+- Position or approximate location.
+- Age category.
+- Appearance variation.
+- Group membership where applicable.
+- Current simulation state.
+- Relevant activity and movement data.
+
+Use deterministic procedural generation so identities and appearances remain consistent when regions reload.
+
+5. LARGE-SCALE POPULATION SIMULATION
+
+Implement an efficient simulation architecture:
+
+NEAR PLAYER:
+
+- Detailed 3D animal models.
+- Full movement and animation.
+- Individual behaviour and interactions.
+
+MEDIUM DISTANCE:
+
+- Simplified models.
+- Reduced animation frequency.
+- Lightweight movement simulation.
+
+FAR DISTANCE:
+
+- Statistical or group-level simulation.
+- Approximate population counts.
+- Lightweight regional movement.
+- No unnecessary detailed 3D rendering.
+
+UNLOADED REGIONS:
+
+- Store compact simulation records.
+- Update important population changes efficiently.
+- Restore animals when regions load.
+
+6. ANIMAL GROUPS
+
+Support realistic population structures:
+
+- Herds.
+- Flocks.
+- Schools of fish.
+- Family groups.
+- Solitary animals.
+- Colony-based populations.
+
+Maintain group membership and reasonable separation between groups.
+
+7. POPULATION PERSISTENCE
+
+Integrate with the existing world-state and save architecture.
+
+Support:
+
+- Stable animal IDs.
+- Population consistency.
+- Region-based state storage.
+- Efficient save and restore.
+- Deterministic respawning rules.
+- Protection against accidental population duplication.
+
+Do not introduce unnecessary Firebase requests for every animal. Use efficient local simulation and existing cloud-save architecture only where appropriate.
+
+8. PERFORMANCE AND MEMORY
+
+The 200,000 identity target must not cause excessive memory use.
+
+Implement:
+
+- Spatial partitioning.
+- Spatial indexing.
+- Data-oriented population records.
+- Instancing.
+- LOD.
+- Visibility culling.
+- Region streaming.
+- Simulation update prioritisation.
+- Object pooling where useful.
+- Efficient memory cleanup.
+
+Measure actual performance on desktop and mobile.
+
+Do not reduce the population target simply to improve FPS. Optimise the simulation architecture instead.
+
+9. DEBUG AND VALIDATION
+
+Create developer-side validation tools, not unnecessary player-facing dashboards.
+
+Verify:
+
+- Population registry totals.
+- Duplicate identity detection.
+- Species distribution.
+- Habitat compatibility.
+- Region loading and unloading.
+- Population persistence.
+- Simulation consistency.
+- Memory consumption.
+- Frame time and performance.
+
+If 200,000 identities cannot be practically initialised or tested in the current environment, implement the scalable architecture and clearly report the verified capacity. Never fabricate successful tests.
+
+10. STRICT RULES
+
+- Preserve Phases 1–56.
+- Reuse Phase 56 animal assets.
+- Do not replace existing working systems.
+- Do not generate 200,000 separate high-detail meshes.
+- Do not begin Phase 58.
+- Do not deploy or modify Firebase permissions.
+- Do not introduce unnecessary external services.
+- Fix errors caused by this phase.
+- Document all limitations honestly.
+
+FINAL ACCEPTANCE CRITERIA
+
+Phase 57 is complete when the 200,000-identity population architecture is implemented, the population registry is validated, regional distribution works, persistence is tested and performance is measured.
+
+Provide a report containing:
+
+1. Total registered animal identities.
+2. Species distribution.
+3. Regional distribution.
+4. Simulation architecture.
+5. Persistence results.
+6. Performance and memory measurements.
+7. Tests passed and failed.
+8. Files modified.
+9. Known limitations.
+
+Do not claim that all 200,000 animals are individually rendered. The target is a living, scalable animal population simulation.URBANVERSE — PHASE 58
+
+COMPLETE WILDLIFE BEHAVIOUR AND ANIMATION
+
+Continue development of the existing UrbanVerse project.
+
+Implement PHASE 58: COMPLETE WILDLIFE BEHAVIOUR AND ANIMATION.
+
+IMPORTANT:
+Inspect the existing Phase 56 animal asset library and Phase 57 population simulation before implementation. Reuse existing models, rigs, animation assets, animal identities and population records.
+
+Preserve all previous phases (1–57). Do not rebuild the project or remove existing functionality.
+
+1. NATURAL ANIMAL BEHAVIOUR
+
+Implement species-specific behaviour rather than using one generic behaviour for every animal.
+
+Animals should be able to:
+
+- Stand naturally.
+- Look around.
+- Walk and run.
+- Rest and sleep.
+- Search for food.
+- Drink water.
+- Groom themselves.
+- React to environmental changes.
+- Move between nearby locations.
+- Interact with compatible members of their species.
+
+2. LAND ANIMAL BEHAVIOUR
+
+Implement appropriate behaviours for:
+
+- Deer grazing and moving in herds.
+- Rabbits hopping and exploring.
+- Foxes walking and exploring their surroundings.
+- Squirrels climbing and moving between suitable surfaces.
+- Horses grazing, walking and running.
+- Cows and sheep grazing in fields.
+- Dogs and cats displaying suitable domestic behaviours.
+- Other registered land species using species-specific behaviour profiles.
+
+3. BIRD BEHAVIOUR
+
+Implement:
+
+- Walking and hopping.
+- Flying and landing.
+- Wing flapping.
+- Perching on branches and suitable structures.
+- Searching for food.
+- Drinking water.
+- Flocking and coordinated movement.
+- Resting and grooming.
+- Natural head and neck movement.
+
+Ensure flight paths and landing animations look believable.
+
+4. MARINE ANIMAL BEHAVIOUR
+
+Implement:
+
+- Natural swimming.
+- Turning and changing direction.
+- Diving and surfacing.
+- Schooling fish movement.
+- Dolphins swimming in groups.
+- Sea turtles moving through suitable water.
+- Resting and other appropriate marine activities.
+
+Keep marine animals aligned with the water surface or underwater environment as appropriate.
+
+5. ANIMATION SYSTEM
+
+Connect animal behaviour states to the Phase 56 animation library.
+
+Support:
+
+- Idle animation.
+- Walking.
+- Running.
+- Turning.
+- Jumping and hopping.
+- Flying.
+- Landing.
+- Swimming.
+- Eating.
+- Drinking.
+- Resting.
+- Sleeping.
+- Grooming.
+
+Use smooth transitions and prevent sudden animation changes.
+
+6. ANIMAL SENSES AND REACTIONS
+
+Create lightweight perception systems.
+
+Animals should react appropriately to:
+
+- Nearby movement.
+- Environmental sounds.
+- Weather changes.
+- Nearby vehicles.
+- The player's presence.
+- Other animals.
+- Suitable food and water locations.
+
+Use species-specific awareness ranges and response styles.
+
+Keep these systems focused on natural wildlife behaviour, not combat simulation.
+
+7. GROUP BEHAVIOUR
+
+Support:
+
+- Herd movement.
+- Bird flock coordination.
+- Fish schooling.
+- Family groups.
+- Group resting.
+- Group movement between nearby locations.
+
+Prevent animals from overlapping excessively or moving in unnatural formations.
+
+8. ENVIRONMENTAL INTERACTION
+
+Animals should interact with:
+
+- Grass and vegetation.
+- Trees and branches.
+- Rivers and lakes.
+- Beaches and coastlines.
+- Suitable rocks and terrain.
+- Farms and animal enclosures.
+
+Implement ground alignment, water boundaries and basic environmental collision.
+
+9. DAY AND NIGHT BEHAVIOUR
+
+Connect wildlife activity to the existing world clock.
+
+Support:
+
+- Day-active species.
+- Night-active species.
+- Resting periods.
+- Feeding schedules.
+- Species-specific activity changes.
+- Weather-dependent activity where appropriate.
+
+Do not give every species the same daily routine.
+
+10. PERFORMANCE
+
+Support the 200,000-animal population architecture from Phase 57.
+
+Use:
+
+- Detailed animation near the player.
+- Reduced animation updates at medium distance.
+- Simplified behaviour in distant regions.
+- Group simulation where appropriate.
+- Animation instancing or efficient shared assets where suitable.
+- Proper update scheduling and object cleanup.
+
+Never simulate every animal with expensive continuous updates.
+
+11. AUDIO INTEGRATION
+
+Connect the existing or planned audio architecture:
+
+- Species-specific calls.
+- Wing sounds.
+- Footsteps.
+- Hooves.
+- Water movement.
+- Grazing and other suitable environmental sounds.
+
+Use spatial audio and distance-based volume. Avoid repetitive or excessively loud sounds.
+
+12. TESTING
+
+Test:
+
+- Species-specific behaviour.
+- Animation transitions.
+- Ground alignment.
+- Swimming and flying.
+- Group coordination.
+- Environmental reactions.
+- Day/night activity.
+- Population compatibility.
+- Performance and memory.
+- Desktop and mobile operation.
+
+13. STRICT DEVELOPMENT RULES
+
+- Preserve Phases 1–57.
+- Reuse existing animal identities and models.
+- Do not duplicate the population system.
+- Do not replace working animation systems.
+- Do not begin Phase 59.
+- Do not introduce fake behaviour.
+- Do not deploy or modify Firebase permissions.
+- Fix errors introduced by this phase.
+- Report actual test results and limitations.
+
+FINAL ACCEPTANCE CRITERIA
+
+Phase 58 is complete when registered animal species demonstrate appropriate behaviour, animations, environmental reactions and efficient simulation at different distances.
+
+Provide:
+
+1. Species with implemented behaviours.
+2. Animations connected.
+3. Group behaviour results.
+4. Environmental interactions.
+5. Audio integration results.
+6. Performance measurements.
+7. Tests passed and failed.
+8. Files modified.
+9. Known limitations.
+
+Do not claim that unimplemented or untested behaviours are functional.URBANVERSE — PHASE 59
+
+COMPLETE HABITATS, MIGRATION AND ECOSYSTEM SIMULATION
+
+Continue development of the existing UrbanVerse project.
+
+Implement PHASE 59: COMPLETE HABITATS, MIGRATION AND ECOSYSTEM SIMULATION.
+
+IMPORTANT:
+Inspect Phases 56, 57 and 58 before implementation. Reuse the existing animal models, population identities, behaviour systems, animations, terrain, vegetation, water and weather systems.
+
+Preserve all previous phases (1–58). Do not rebuild the game or remove existing features.
+
+1. COMPLETE HABITAT SYSTEM
+
+Create a habitat registry for the entire UrbanVerse world.
+
+Support suitable habitats such as:
+
+- Tropical and temperate forests.
+- Grasslands and open fields.
+- Mountain environments.
+- Lakes and freshwater wetlands.
+- Rivers and riverbanks.
+- Coastal environments.
+- Beaches and cliffs.
+- Marine and underwater environments.
+- Farms and managed animal habitats.
+- Suitable urban green spaces.
+
+Each habitat must have:
+
+- Unique habitat ID.
+- Geographic boundaries.
+- Terrain information.
+- Vegetation information.
+- Climate conditions.
+- Water availability.
+- Suitable species.
+- Population capacity estimates.
+- Habitat condition.
+
+2. SPECIES-HABITAT COMPATIBILITY
+
+Create a compatibility system connecting registered animal species with appropriate habitats.
+
+Consider:
+
+- Climate tolerance.
+- Terrain suitability.
+- Water requirements.
+- Vegetation availability.
+- Food availability.
+- Shelter availability.
+- Species-specific habitat preferences.
+
+Prevent unrealistic population placement.
+
+3. MIGRATION SYSTEM
+
+Implement realistic regional animal migration.
+
+Support:
+
+- Seasonal migration.
+- Local movement between habitats.
+- Movement towards suitable food and water.
+- Movement away from unsuitable environmental conditions.
+- Migration routes and destination regions.
+- Group migration.
+- Return migration where appropriate.
+
+Migration must use actual world geography and navigable terrain or water.
+
+Do not teleport visible animals between locations. Use regional simulation for distant movement and gradual transitions when animals enter visible areas.
+
+4. ENVIRONMENTAL CONDITIONS
+
+Connect habitats to:
+
+- Temperature.
+- Rainfall.
+- Wind.
+- Day/night cycles.
+- Seasonal conditions.
+- Water availability.
+- Vegetation growth.
+- Terrain conditions.
+
+Use these conditions to influence animal activity and habitat suitability.
+
+5. FOOD AND RESOURCE AVAILABILITY
+
+Create a lightweight ecosystem resource system.
+
+Support:
+
+- Grass and vegetation.
+- Suitable plants.
+- Fruits and seeds.
+- Freshwater sources.
+- Marine food resources.
+- Species-specific food preferences.
+
+Resources should change according to time and environmental conditions.
+
+Do not implement detailed violent predator-prey encounters.
+
+6. ECOSYSTEM POPULATION BALANCE
+
+Maintain population balance using:
+
+- Habitat capacity.
+- Resource availability.
+- Regional population density.
+- Migration.
+- Natural population changes.
+- Species compatibility.
+
+Avoid uncontrolled population growth or sudden disappearance of entire populations.
+
+Use configurable, scientifically plausible simulation parameters rather than inventing precise ecological claims.
+
+7. HABITAT INTERACTION
+
+Connect animals with their environments.
+
+Examples:
+
+- Deer resting beneath suitable trees.
+- Birds nesting or perching in suitable locations.
+- Fish occupying appropriate water regions.
+- Marine animals following suitable ocean habitats.
+- Farm animals remaining within suitable managed areas.
+- Animals using water sources and vegetation.
+
+8. HABITAT CONDITION AND ENVIRONMENTAL CHANGE
+
+Implement:
+
+- Vegetation condition tracking.
+- Water availability.
+- Habitat quality.
+- Seasonal changes.
+- Environmental disturbance.
+- Habitat restoration where supported by gameplay.
+
+Changes should influence regional animal activity and distribution.
+
+9. WORLD INTEGRATION
+
+Connect the ecosystem to all appropriate UrbanVerse locations:
+
+- Evergreen Forest.
+- Frostpeak Mountains.
+- Zenith Lake.
+- Riverview Town.
+- Greenfield Farms.
+- Paradise Beach.
+- Silver Sands Beach.
+- Oceanview Bay.
+- Westridge Cliffs.
+- Port Royale Harbor.
+- Eastern Frontier.
+
+Use actual world coordinates and terrain boundaries. Do not create disconnected artificial habitat maps.
+
+10. PERFORMANCE AND SCALABILITY
+
+Integrate with the 200,000 animal identity system.
+
+Implement:
+
+- Regional habitat simulation.
+- Background migration calculations.
+- Spatial indexing.
+- Efficient resource updates.
+- Lightweight distant population simulation.
+- Cached habitat metadata.
+- LOD-aware animal activation.
+- Efficient save and restore.
+
+Avoid continuous expensive simulation for every animal.
+
+11. DEBUGGING AND VALIDATION
+
+Create developer-side tests for:
+
+- Habitat boundaries.
+- Species compatibility.
+- Migration routes.
+- Resource availability.
+- Population balance.
+- Seasonal transitions.
+- Water and terrain compatibility.
+- Regional persistence.
+- Simulation performance.
+
+12. STRICT DEVELOPMENT RULES
+
+- Preserve Phases 1–58.
+- Reuse the existing population and behaviour systems.
+- Do not duplicate animal identities.
+- Do not create unrealistic migration routes.
+- Do not begin Phase 60.
+- Do not deploy the game.
+- Do not modify Firebase permissions.
+- Fix errors introduced by this phase.
+- Report actual results and limitations.
+
+FINAL ACCEPTANCE CRITERIA
+
+Phase 59 is complete when habitat regions are registered, species compatibility works, migration operates across suitable locations, environmental conditions influence ecosystem behaviour and population simulation remains efficient.
+
+Provide:
+
+1. Habitats implemented.
+2. Species-habitat compatibility results.
+3. Migration routes implemented.
+4. Resource simulation results.
+5. Population balance results.
+6. Performance measurements.
+7. Tests passed and failed.
+8. Files modified.
+9. Known limitations.
+
+Do not claim complete ecological simulation if only basic regional movement has been implemented.URBANVERSE — PHASE 60
+
+COMPLETE MARINE, FLYING AND LAND ANIMAL SYSTEMS
+
+Continue development of the existing UrbanVerse project.
+
+Implement PHASE 60: COMPLETE MARINE, FLYING AND LAND ANIMAL SYSTEMS.
+
+IMPORTANT:
+Inspect Phases 56–59 and the complete existing game architecture before implementation. Reuse existing animal models, population identities, animations, habitat definitions, migration systems and environmental simulation.
+
+Preserve all previous phases (1–59). Do not rebuild the project or remove working features.
+
+1. COMPLETE LAND ANIMAL SYSTEM
+
+Integrate registered land animals into the world.
+
+Support:
+
+- Mammals.
+- Farm animals.
+- Domestic animals.
+- Reptiles.
+- Amphibians.
+- Small wildlife.
+
+Implement:
+
+- Terrain-aware movement.
+- Ground collision and alignment.
+- Walking, running and jumping.
+- Grazing and resting.
+- Water-source interaction.
+- Habitat-based distribution.
+- Group movement.
+- Day/night activity.
+
+Animals must remain correctly positioned on uneven terrain and must not float, sink or pass through solid surfaces.
+
+2. COMPLETE FLYING ANIMAL SYSTEM
+
+Integrate birds and other registered flying species.
+
+Implement:
+
+- Takeoff.
+- Landing.
+- Wing movement.
+- Gliding.
+- Turning and banking.
+- Altitude control.
+- Perching.
+- Flocking.
+- Navigation between suitable locations.
+- Wind-aware flight movement.
+
+Flying animals must respect terrain, buildings and suitable flight boundaries.
+
+Use smooth transitions between ground and flight animations.
+
+3. COMPLETE MARINE ANIMAL SYSTEM
+
+Integrate marine species into oceans, rivers and lakes.
+
+Implement:
+
+- Swimming.
+- Diving.
+- Surfacing.
+- Turning.
+- Group swimming.
+- Fish schooling.
+- Water-depth awareness.
+- Suitable underwater movement.
+- Marine habitat distribution.
+
+Connect marine animals to the existing water system without creating an expensive independent water simulation.
+
+4. LAND, AIR AND WATER BOUNDARIES
+
+Create a unified environment compatibility system.
+
+Animals must understand:
+
+- Walkable terrain.
+- Flyable air regions.
+- Suitable water regions.
+- Shorelines.
+- River boundaries.
+- Lake boundaries.
+- Ocean boundaries.
+- Obstacles and environmental collision.
+
+Prevent inappropriate movement between incompatible environments.
+
+5. TRANSITION BETWEEN ENVIRONMENTS
+
+Support natural transitions where species permit them.
+
+Examples:
+
+- Birds landing and taking off.
+- Ducks entering and leaving water.
+- Turtles moving between beaches and water.
+- Semi-aquatic species using land and water.
+- Animals crossing suitable terrain.
+
+Use appropriate movement and animation states.
+
+6. WORLD LOCATION INTEGRATION
+
+Integrate animal systems across:
+
+- Evergreen Forest.
+- Frostpeak Mountains.
+- Zenith Lake.
+- Riverview Town.
+- Greenfield Farms.
+- Paradise Beach.
+- Silver Sands Beach.
+- Oceanview Bay.
+- Westridge Cliffs.
+- Port Royale Harbor.
+- Eastern Frontier.
+- Other compatible regions.
+
+Use actual world coordinates and existing habitat metadata.
+
+7. INTERACTION WITH THE PLAYER
+
+Implement natural wildlife reactions:
+
+- Animals notice nearby player movement.
+- Suitable animals may approach or move away.
+- Birds react to nearby disturbances.
+- Marine animals respond to nearby watercraft.
+- Domestic animals can support appropriate interactions.
+- The player can observe animals without forcing interactions.
+
+Avoid unrealistic reactions shared by every species.
+
+8. AUDIO AND ANIMATION INTEGRATION
+
+Connect:
+
+- Animal calls.
+- Birdsong.
+- Wing sounds.
+- Hoof sounds.
+- Footsteps.
+- Swimming sounds.
+- Water movement.
+- Species-specific idle and movement animations.
+
+Use spatial audio and distance-based sound attenuation.
+
+9. POPULATION AND PERFORMANCE INTEGRATION
+
+Maintain compatibility with the 200,000 animal identity system.
+
+Implement:
+
+- Detailed nearby animal simulation.
+- Simplified medium-distance simulation.
+- Lightweight distant population simulation.
+- Region streaming.
+- Spatial indexing.
+- Animation update prioritisation.
+- Efficient object pooling.
+- Proper asset disposal.
+
+Do not render or continuously update all 200,000 animals as detailed 3D models.
+
+10. TESTING
+
+Test:
+
+- Land movement.
+- Flying movement.
+- Marine movement.
+- Takeoff and landing.
+- Swimming and diving.
+- Terrain collision.
+- Water boundaries.
+- Habitat compatibility.
+- Animal population persistence.
+- Animation transitions.
+- Spatial audio.
+- Desktop and mobile performance.
+
+11. STRICT DEVELOPMENT RULES
+
+- Preserve Phases 1–59.
+- Reuse existing animal assets and systems.
+- Do not duplicate population records.
+- Do not replace working world physics.
+- Do not begin Phase 61.
+- Do not deploy the project.
+- Do not modify Firebase permissions.
+- Fix errors introduced by this phase.
+- Report actual test results and limitations.
+
+FINAL ACCEPTANCE CRITERIA
+
+Phase 60 is complete when land, flying and marine animal systems work together across appropriate UrbanVerse habitats, with correct movement, collision, animations, audio and scalable population integration.
+
+Provide:
+
+1. Land species integrated.
+2. Flying species integrated.
+3. Marine species integrated.
+4. Movement and transition results.
+5. Habitat compatibility results.
+6. Performance measurements.
+7. Tests passed and failed.
+8. Files modified.
+9. Known limitations.
+
+Do not claim functionality that has not been implemented and tested.

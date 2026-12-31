@@ -1,0 +1,1130 @@
+ PHASE 96 — ADVANCED REALISTIC VOICE ACTING, DIALOGUE DELIVERY AND LIP-SYNCHRONISATION SYSTEM
+
+Main Objective
+
+Develop a realistic voice-performance system for UrbanVerse. NPCs should have distinctive voices, natural speech delivery, synchronised lip movements and expressive dialogue animations.
+
+1. Unique NPC Voice Profiles
+
+Create individual voice profiles for important named characters.
+
+Each profile should define:
+
+- Voice identity
+- Speaking pitch
+- Speaking speed
+- Vocal tone
+- Accent configuration
+- Pronunciation style
+- Emotional delivery
+- Speech pauses
+- Communication style
+
+Avoid giving every NPC an identical voice.
+
+2. Character-Specific Voice Acting
+
+Connect voices to NPC personalities and identities.
+
+Examples:
+
+- Confident characters speak assertively.
+- Reserved characters speak more quietly and carefully.
+- Humorous characters use expressive delivery.
+- Professional characters use appropriate formal speech.
+- Emotional characters change their delivery according to context.
+
+These are voice-performance settings, not fixed personality stereotypes.
+
+3. Emotional Voice Expression
+
+Support context-aware delivery:
+
+- Happiness
+- Sadness
+- Surprise
+- Curiosity
+- Frustration
+- Concern
+- Excitement
+- Calmness
+
+Use appropriate changes in pitch, pacing, emphasis and pauses.
+
+Avoid exaggerated or repetitive emotional effects.
+
+4. Advanced Lip Synchronisation
+
+Implement realistic mouth movement during speech.
+
+Requirements:
+
+- Phoneme or viseme-based animation where supported.
+- Jaw movement.
+- Lip opening and closing.
+- Lip rounding.
+- Mouth shape transitions.
+- Speech timing synchronisation.
+- Smooth transitions between speaking and idle states.
+
+Synchronise mouth movements with actual audio timing rather than using random mouth animations.
+
+5. Facial Performance Integration
+
+Connect voice delivery with existing facial systems from earlier phases.
+
+Support:
+
+- Eye movement
+- Eyebrow movement
+- Facial expressions
+- Head movement
+- Natural blinking
+- Listening expressions
+- Speaking expressions
+- Emotion-dependent facial changes
+
+Facial animation must remain compatible with existing character rigs.
+
+6. Body Language During Conversations
+
+Implement:
+
+- Natural hand gestures
+- Head nodding
+- Listening posture
+- Speaking posture
+- Looking toward conversation partners
+- Appropriate personal-space behaviour
+- Smooth animation transitions
+
+Avoid repetitive gestures and excessive movement.
+
+7. Dialogue Performance System
+
+Create a dialogue-performance controller that coordinates:
+
+- Dialogue text
+- Audio playback
+- Lip synchronisation
+- Facial expressions
+- Body animation
+- Subtitles
+- Conversation state
+
+All components should remain synchronised.
+
+8. Cinematic Story Conversations
+
+Improve important story conversations with:
+
+- Context-aware camera framing
+- Character-focused camera transitions
+- Natural dialogue pacing
+- Appropriate reaction animations
+- Environmental audio
+- Optional subtitles
+- Smooth scene transitions
+
+Do not force cinematic cameras during ordinary conversations.
+
+9. Voice Asset Management
+
+Develop an efficient voice asset system:
+
+- Reusable audio resources
+- Streaming where supported
+- Audio caching
+- Compression
+- Character voice configuration
+- Asset loading and unloading
+- Fallback dialogue delivery
+
+Do not generate unlimited voice files or load every NPC voice asset simultaneously.
+
+10. Voice Technology Integration
+
+Inspect the actual speech and audio integrations from Phase 95.
+
+Support configurable adapters for:
+
+- Text-to-speech providers
+- Speech synthesis
+- Phoneme or viseme timing
+- Audio playback
+- Voice profile configuration
+
+Do not expose API keys in frontend code.
+
+If a provider is unavailable, implement the integration interface and clearly report that live voice generation still requires configuration.
+
+11. Performance Optimisation
+
+Ensure:
+
+- Audio resources are released correctly.
+- Lip animation uses efficient updates.
+- Only active speaking characters receive detailed speech animation.
+- Distant NPCs use simplified animation.
+- Mobile devices receive appropriate quality settings.
+- Audio processing does not block rendering.
+
+12. Testing
+
+Test:
+
+- Different NPC voice profiles
+- Speech timing
+- Lip synchronisation
+- Facial animation
+- Emotion-aware delivery
+- Subtitle synchronisation
+- Dialogue interruption
+- Multiple speaking characters
+- Audio loading and cleanup
+- Mobile and desktop performance
+
+Record actual test results.
+
+13. Project Protection
+
+Inspect the existing codebase and Phase 95 implementation before changing anything.
+
+Preserve all existing systems from Phases 1–95.
+
+Do not:
+
+- Delete unrelated files.
+- Replace character rigs unnecessarily.
+- Break existing dialogue or microphone functionality.
+- Add multiplayer interfaces.
+- Expose private API credentials.
+- Modify Firebase administration permissions.
+- Deploy without approval.
+- Begin Phase 97.
+
+14. Completion Report
+
+Provide:
+
+1. Voice profiles implemented
+2. Voice integration status
+3. Lip-synchronisation results
+4. Facial and body animation improvements
+5. Files created or modified
+6. Actual test results
+7. Performance measurements
+8. Remaining limitations
+
+Clearly distinguish real audio integration from simulated voice behaviour.
+
+COMPLETION CRITERION: Important NPCs have distinct voice profiles and coordinated speech, facial expressions, body language and lip movements. The system must work reliably without compromising game performance.PHASE 97 — ADVANCED DYNAMIC CONVERSATIONS, REAL-TIME DIALOGUE AND GROUP DISCUSSIONS
+
+Main Objective
+
+Develop a dynamic conversation system where NPCs can independently start, join, continue and end conversations. Dialogue should respond to character personalities, relationships, memories, emotions and current world events.
+
+1. Dynamic Conversation Engine
+
+Implement:
+
+- NPC-initiated conversations.
+- Player-initiated conversations.
+- Context-aware responses.
+- Natural conversation continuation.
+- Follow-up questions.
+- Topic changes.
+- Conversation interruptions.
+- Appropriate conversation endings.
+
+Avoid repetitive scripted exchanges.
+
+2. Multi-Character Conversations
+
+Support conversations involving multiple NPCs.
+
+Requirements:
+
+- Two-person conversations.
+- Small group discussions.
+- NPCs taking turns speaking.
+- Characters responding to previous speakers.
+- Natural pauses between speakers.
+- Appropriate listening animations.
+- Conversation participants joining and leaving.
+
+Prevent multiple NPCs from speaking simultaneously unless intentional.
+
+3. Conversation Topic Intelligence
+
+Create a topic-management system covering:
+
+- Daily activities
+- Local events
+- Businesses
+- Work
+- Entertainment
+- Hobbies
+- Relationships
+- City locations
+- Weather
+- Story events
+
+NPCs should only discuss information they plausibly know.
+
+4. Real-Time Context Awareness
+
+Conversations should adapt to:
+
+- Current location
+- Time of day
+- Weather
+- Nearby characters
+- Recent events
+- Character activities
+- Player actions
+- Existing relationships
+
+Avoid irrelevant responses.
+
+5. NPC Social Conversation Behaviour
+
+Implement:
+
+- Greetings
+- Introductions
+- Questions and answers
+- Opinions
+- Agreement and disagreement
+- Humorous exchanges
+- Friendly discussions
+- Group reactions
+- Topic transitions
+- Conversation closure
+
+Keep disagreements non-graphic and context-appropriate.
+
+6. Memory Integration
+
+Connect conversations to Phases 91–93.
+
+NPCs should:
+
+- Remember important discussions.
+- Recognise recurring topics.
+- Refer to shared experiences.
+- Avoid contradicting established memories.
+- Update relationships through meaningful interactions.
+
+Do not store every spoken sentence permanently.
+
+7. Personality-Based Dialogue
+
+Ensure each NPC has a distinct communication style based on personality.
+
+Vary:
+
+- Vocabulary
+- Speaking speed
+- Formality
+- Humour
+- Conversation length
+- Willingness to participate
+- Preferred topics
+
+Avoid giving every NPC the same responses.
+
+8. Voice and Animation Integration
+
+Connect with Phases 95–96:
+
+- Voice playback
+- Microphone input
+- Speech recognition
+- Lip synchronisation
+- Facial expressions
+- Eye contact
+- Body gestures
+- Listening animations
+- Subtitle timing
+
+Use a text-based fallback whenever voice services are unavailable.
+
+9. Conversation State Management
+
+Implement clear states:
+
+- Idle
+- Approaching
+- Greeting
+- Listening
+- Thinking
+- Speaking
+- Waiting
+- Interrupted
+- Ending
+
+Ensure NPCs cannot become permanently stuck in conversation states.
+
+10. World Integration
+
+Allow conversations to influence appropriate game systems.
+
+Examples:
+
+- NPCs share local information.
+- Characters discuss community events.
+- Friends arrange activities.
+- Workers discuss workplace events.
+- Story characters reveal information when appropriate.
+
+Important mission information must respect story progression and player discovery.
+
+11. Performance and Population Scaling
+
+Support the 600,000 NPC identity target through simulation levels.
+
+- Nearby NPCs: detailed conversation simulation.
+- Medium-distance NPCs: simplified social updates.
+- Distant NPCs: statistical background activity.
+
+Limit active group conversations, audio playback and expensive AI requests according to device capability.
+
+12. Testing
+
+Test:
+
+- Two-person conversations
+- Multi-NPC discussions
+- Speaking-turn management
+- Conversation interruptions
+- Memory consistency
+- Personality-based dialogue
+- Voice and subtitle synchronisation
+- NPC joining and leaving
+- Network and provider failures
+- Mobile and desktop performance
+
+13. Project Protection
+
+Inspect the existing codebase before implementation.
+
+Preserve all existing systems from Phases 1–96.
+
+Do not:
+
+- Delete unrelated files.
+- Replace working dialogue architecture unnecessarily.
+- Break NPC memories or relationships.
+- Break voice and animation systems.
+- Add multiplayer interfaces.
+- Expose API credentials.
+- Modify Firebase administration permissions.
+- Deploy without approval.
+- Begin Phase 98.
+
+14. Completion Report
+
+Report:
+
+1. Dynamic conversation features implemented
+2. Group conversation capabilities
+3. Voice integration status
+4. Files changed
+5. Actual test results
+6. Performance measurements
+7. Remaining limitations
+
+Clearly identify functional, simulated and unavailable features.
+
+COMPLETION CRITERION: NPCs can participate in context-aware individual and group conversations, take natural speaking turns and maintain consistent dialogue with their personalities and memories.PHASE 98 — ADVANCED NPC KNOWLEDGE, LEARNING AND INFORMATION-SHARING SYSTEM
+
+Main Objective
+
+Develop a knowledge and learning architecture that allows NPCs to acquire information, remember experiences, share relevant knowledge and update their decisions based on what they learn.
+
+1. Individual Knowledge System
+
+Give each NPC a knowledge profile containing:
+
+- Personal knowledge
+- Occupational knowledge
+- Local area knowledge
+- Social knowledge
+- Personal experiences
+- Interests and hobbies
+- Skills and abilities
+- Relevant world information
+
+Knowledge must reflect the NPC's background and experiences.
+
+2. Learning From Experiences
+
+NPCs should update their knowledge through:
+
+- Everyday activities
+- Conversations
+- Workplace experiences
+- Exploration
+- Social interactions
+- Public events
+- Successful and unsuccessful decisions
+
+Learning should be gradual and consistent rather than instantaneous.
+
+3. Information-Sharing Network
+
+Allow NPCs to exchange relevant information through:
+
+- Conversations
+- Friends and family
+- Workplace discussions
+- Community gatherings
+- Local announcements
+- Shared experiences
+
+Information should spread gradually through believable social connections.
+
+4. Knowledge Accuracy and Verification
+
+Implement information categories:
+
+- Verified information
+- Personal observations
+- Unconfirmed information
+- Outdated information
+- Incorrect information
+
+NPCs should not automatically treat every statement as true.
+
+Include source tracking and confidence values for important information.
+
+5. Local Area Awareness
+
+NPCs should develop knowledge of:
+
+- Streets and neighbourhoods
+- Shops and businesses
+- Public facilities
+- Transport routes
+- Workplaces
+- Recreational locations
+- Important landmarks
+
+Knowledge should depend on their actual experiences and routines.
+
+6. Occupational Learning
+
+NPCs should gradually develop job-related knowledge.
+
+Examples:
+
+- Shop employees learn business routines.
+- Drivers become familiar with routes.
+- Restaurant workers learn workplace procedures.
+- Technicians improve relevant simulated skills.
+- Managers learn business-related information.
+
+Integrate with existing occupations and economic systems.
+
+7. Knowledge-Based Conversations
+
+Connect knowledge to the dialogue system from Phases 95–97.
+
+NPCs should:
+
+- Answer questions based on what they know.
+- Explain familiar locations.
+- Share relevant experiences.
+- Admit when they do not know something.
+- Correct outdated information when new evidence becomes available.
+
+Never invent knowledge that an NPC has no reasonable way to obtain.
+
+8. Learning and Personality Integration
+
+Connect learning with:
+
+- Personality
+- Memories
+- Emotional states
+- Relationships
+- Personal goals
+- Existing skills
+
+Different NPCs may learn, explore and share information at different simulated rates.
+
+9. Dynamic World Information
+
+Allow NPC knowledge to update when relevant world events occur.
+
+Examples:
+
+- A new business opens.
+- A road becomes unavailable.
+- A public event is announced.
+- A transport service changes.
+- A familiar character moves to a new location.
+
+Use event-based updates instead of continuously recalculating every NPC.
+
+10. Population Scaling
+
+UrbanVerse targets 600,000 NPC identities.
+
+Use:
+
+- Detailed knowledge profiles for important NPCs.
+- Compact knowledge summaries for ordinary NPCs.
+- Shared information templates with individual variations.
+- Background information propagation.
+- Spatial and relevance-based updates.
+- Memory compression and efficient retrieval.
+
+Do not create expensive learning processes for every NPC simultaneously.
+
+11. Persistence
+
+Preserve important knowledge across sessions.
+
+Requirements:
+
+- Stable NPC identities
+- Persistent important discoveries
+- Knowledge source tracking
+- Controlled information updates
+- Save compatibility
+- Duplicate prevention
+- Bounded storage
+
+12. Testing
+
+Test:
+
+- Knowledge acquisition
+- Information sharing
+- Knowledge accuracy
+- Confidence and source tracking
+- Occupational learning
+- Location awareness
+- Dialogue consistency
+- Save and reload behaviour
+- Population performance
+- Mobile and desktop compatibility
+
+13. Project Protection
+
+Inspect the existing codebase before implementation.
+
+Preserve all systems from Phases 1–97.
+
+Do not:
+
+- Delete unrelated files.
+- Replace existing NPC intelligence unnecessarily.
+- Break memories, relationships or conversations.
+- Add multiplayer interfaces.
+- Expose API credentials.
+- Modify Firebase administration permissions.
+- Deploy without approval.
+- Begin Phase 99.
+
+14. Completion Report
+
+Provide:
+
+1. Knowledge systems implemented
+2. Learning capabilities completed
+3. Information-sharing functionality
+4. Files created or modified
+5. Actual test results
+6. Performance measurements
+7. Remaining limitations
+
+Clearly distinguish functional learning from rule-based or simulated behaviour.
+
+COMPLETION CRITERION: NPCs should possess individual knowledge, learn from relevant experiences, exchange information and use what they know to make more consistent decisions and conversations.PHASE 99 — ADVANCED NPC LIFE STORIES, PERSONAL HISTORY AND BACKGROUND SIMULATION SYSTEM
+
+Main Objective
+
+Create a dynamic life-story system in which NPCs have individual backgrounds, personal goals, important relationships and evolving life events. Their lives should continue naturally throughout the UrbanVerse world.
+
+1. Individual Life History
+
+Give important NPCs a structured personal history containing:
+
+- Background and hometown
+- Family information
+- Education
+- Occupation history
+- Important life experiences
+- Personal achievements
+- Previous relationships
+- Interests and hobbies
+- Personal ambitions
+
+Generate coherent backgrounds that fit the game's fictional world.
+
+2. NPC Life Timeline
+
+Create a chronological timeline of significant events:
+
+- Starting a new job
+- Moving to a different home
+- Meeting new people
+- Developing friendships
+- Learning new skills
+- Attending important events
+- Achieving personal goals
+- Experiencing major story events
+
+Events should have consistent timestamps and character references.
+
+3. Independent Life Progression
+
+NPCs should continue their simulated lives without the player.
+
+Examples:
+
+- Characters attend work.
+- Friends meet periodically.
+- Families participate in shared activities.
+- People develop new interests.
+- NPCs change jobs when appropriate.
+- Characters move between locations.
+- Personal goals progress over time.
+
+Do not make every event happen instantly or randomly.
+
+4. Family and Social Life
+
+Develop relationships involving:
+
+- Parents and children
+- Siblings
+- Extended family
+- Friends
+- Colleagues
+- Neighbours
+- Community connections
+
+Maintain consistent family relationships and social histories.
+
+5. Personal Storylines
+
+Give selected NPCs individual storylines.
+
+Examples:
+
+- Career development
+- Building a business
+- Learning a profession
+- Reconnecting with friends
+- Exploring the city
+- Achieving personal ambitions
+- Participating in community activities
+
+Some storylines should develop independently of the main player campaign.
+
+6. Dynamic Life Events
+
+Implement an event system for:
+
+- Birthdays
+- Celebrations
+- Job changes
+- New friendships
+- Community gatherings
+- Educational achievements
+- Business developments
+- Relocation
+- Personal milestones
+
+Use appropriate event probabilities and scheduling. Avoid creating events that contradict established character histories.
+
+7. Player Interaction
+
+The player should be able to discover NPC life stories naturally through:
+
+- Conversations
+- Shared activities
+- Character relationships
+- Story missions
+- Environmental storytelling
+- Relevant world events
+
+Do not reveal every character's entire background immediately.
+
+8. Memory and Knowledge Integration
+
+Connect with Phases 91–98.
+
+Ensure:
+
+- Life events update relevant memories.
+- Important relationships remain consistent.
+- NPCs learn about events they experience or hear about.
+- Conversations reflect personal histories.
+- Knowledge spreads only through plausible information channels.
+
+9. Background Simulation
+
+NPC lives must continue when characters are outside the player's active area.
+
+Use:
+
+- Scheduled event processing
+- Time-based progression
+- Compact life-state records
+- Statistical background simulation
+- Event-driven updates
+- Efficient persistence
+
+Do not continuously simulate every individual NPC in full 3D.
+
+10. Population Scaling
+
+UrbanVerse targets 600,000 NPC identities.
+
+Use different simulation levels:
+
+- Important named NPCs: detailed life histories and persistent storylines.
+- Ordinary NPCs: compact personal histories and simplified life progression.
+- Distant population: aggregated statistical life simulation.
+
+Use procedural generation with reproducible identities and controlled variation.
+
+11. Save and Persistence
+
+Persist important life events and character progression.
+
+Requirements:
+
+- Stable character IDs
+- Chronological event records
+- Consistent relationship references
+- Save and reload compatibility
+- Bounded storage
+- Duplicate-event prevention
+- Recovery from interrupted simulation
+
+12. Testing
+
+Test:
+
+- Life-history generation
+- Character timeline consistency
+- Family relationships
+- Independent life progression
+- Personal storyline progression
+- Background simulation
+- Memory integration
+- Save and reload behaviour
+- Population performance
+- Mobile and desktop compatibility
+
+13. Project Protection
+
+Inspect the existing project before implementation.
+
+Preserve all systems from Phases 1–98.
+
+Do not:
+
+- Delete unrelated files.
+- Replace the existing NPC architecture unnecessarily.
+- Break existing storylines or missions.
+- Reset established character identities.
+- Add multiplayer interfaces.
+- Modify Firebase administration permissions.
+- Deploy without approval.
+- Begin Phase 100.
+
+14. Completion Report
+
+Provide:
+
+1. Life-history features implemented
+2. NPC storylines created
+3. Background simulation functionality
+4. Files created or modified
+5. Actual test results
+6. Performance measurements
+7. Remaining limitations
+
+Clearly distinguish fully implemented life simulation from simplified background simulation.
+
+COMPLETION CRITERION: NPCs should have coherent personal histories, evolving life events and independent background progression that remains consistent across game sessions.PHASE 100 — ADVANCED GLOBAL NPC POPULATION, SOCIETY AND CIVILIZATION SIMULATION SYSTEM
+
+Main Objective
+
+Develop a large-scale society simulation connecting NPC populations, families, communities, employment, businesses, public services and city development.
+
+The world should continue evolving even when the player is exploring another location.
+
+1. Global Population System
+
+Develop a unified population simulation for the target of 600,000 NPC identities.
+
+Track:
+
+- Population distribution
+- Age groups
+- Occupations
+- Household structures
+- Residential locations
+- Employment status
+- Social connections
+- Community membership
+- Population movement
+
+Use reproducible procedural identities and persistent records.
+
+Do not attempt to render all 600,000 NPCs simultaneously.
+
+2. Household and Family Simulation
+
+Create realistic household structures:
+
+- Individual households
+- Families
+- Shared accommodation
+- Multi-generational households
+- Family relationships
+- Household schedules
+- Shared activities
+- Residential changes
+
+Maintain consistent family identities and relationships.
+
+3. Community Simulation
+
+Develop neighbourhood communities with:
+
+- Local residents
+- Community gatherings
+- Public activities
+- Neighbourhood relationships
+- Local businesses
+- Community events
+- Shared facilities
+- Local information networks
+
+Different communities should have distinct characteristics.
+
+4. Employment and Workforce Simulation
+
+Connect NPCs to the existing economy.
+
+Simulate:
+
+- Employees
+- Employers
+- Business owners
+- Professionals
+- Public-service workers
+- Transport workers
+- Independent occupations
+- Job vacancies
+- Recruitment
+- Career progression
+
+Employment changes should affect schedules and economic activity.
+
+5. Business and Economic Society
+
+Develop interactions between population and businesses.
+
+Support:
+
+- Customer activity
+- Employee schedules
+- Business demand
+- Stock and supply simulation
+- Business performance
+- New business openings
+- Business closures
+- Local economic changes
+
+Integrate with the existing financial and business architecture rather than creating duplicate systems.
+
+6. Population Movement
+
+Simulate population movement between:
+
+- Homes
+- Workplaces
+- Commercial areas
+- Schools and educational facilities
+- Recreational areas
+- Public facilities
+- Different settlements
+
+Use existing transportation and navigation systems.
+
+Background movement should be simulated statistically when detailed navigation is unnecessary.
+
+7. Social Network Simulation
+
+Connect NPCs through:
+
+- Family networks
+- Friendships
+- Professional connections
+- Neighbourhood relationships
+- Community organisations
+- Shared interests
+
+Social networks should evolve through meaningful events and interactions.
+
+8. Education and Public Services
+
+Integrate suitable fictional institutions:
+
+- Schools
+- Colleges
+- Universities
+- Hospitals
+- Emergency services
+- Public transport facilities
+- Community centres
+- Government service buildings
+
+NPC schedules should reflect relevant institutions and their activities.
+
+9. City Development Simulation
+
+Allow settlements to evolve through:
+
+- Population growth and decline
+- Business activity
+- Employment changes
+- Residential demand
+- Infrastructure development
+- Community needs
+- Public-service demand
+
+Do not automatically construct buildings or alter terrain without a validated world-development system.
+
+10. Global Events and Society
+
+Create world-level events such as:
+
+- Festivals
+- Public celebrations
+- Community programmes
+- Business exhibitions
+- Sporting events
+- Cultural gatherings
+- Transport disruptions
+- City development announcements
+
+NPC participation should depend on location, availability, interests and relationships.
+
+11. Time-Based Civilization Simulation
+
+Integrate the existing day-night and calendar systems.
+
+Support:
+
+- Daily population cycles
+- Work schedules
+- Weekend activities
+- Seasonal events
+- Business operating schedules
+- Long-term population trends
+
+Use deterministic time advancement and prevent duplicate event processing.
+
+12. Population Simulation Architecture
+
+Implement three simulation levels:
+
+Level 1 — Active population
+
+- Detailed nearby NPCs
+- Full movement and animation
+- Social interactions
+- Individual decision-making
+
+Level 2 — Regional population
+
+- Simplified schedules
+- Statistical travel
+- Employment and business activity
+- Lightweight social updates
+
+Level 3 — Global background population
+
+- Aggregated population statistics
+- Long-term social and economic changes
+- Scheduled event processing
+- Compact persistent state
+
+Use spatial partitioning, batching, caching and controlled update frequencies.
+
+13. Data Consistency and Persistence
+
+Ensure:
+
+- Stable NPC identities
+- Consistent household relationships
+- Accurate population totals
+- Valid employment records
+- No duplicate transactions
+- No duplicate life events
+- Save and reload compatibility
+- Recovery from interrupted updates
+
+14. Testing and Validation
+
+Test:
+
+- Population distribution
+- Household consistency
+- Employment simulation
+- Business activity
+- Community interactions
+- Regional population movement
+- Global event processing
+- Long-term simulation
+- Save integrity
+- Mobile and desktop performance
+
+Measure actual CPU, GPU, memory and frame-time usage.
+
+15. Project Protection
+
+Inspect the existing architecture before implementation.
+
+Preserve all systems from Phases 1–99.
+
+Do not:
+
+- Delete existing locations or NPCs.
+- Reset established character identities.
+- Replace existing economic systems unnecessarily.
+- Reduce the playable world.
+- Add multiplayer interfaces.
+- Expose API credentials.
+- Modify Firebase administration permissions.
+- Deploy without approval.
+- Begin Phase 101.
+
+16. Completion Report
+
+Provide:
+
+1. Population systems implemented
+2. Number of NPC identities registered
+3. Number of actively simulated NPCs
+4. Household and community systems
+5. Economic integration
+6. Files created or modified
+7. Actual test results
+8. Performance measurements
+9. Remaining limitations
+
+Clearly distinguish registered identities, simulated population records and actively rendered NPCs.
+
+COMPLETION CRITERION: UrbanVerse should operate as a connected simulated civilization in which population, households, communities, employment, businesses and city activities interact consistently across the entire world. Please do it

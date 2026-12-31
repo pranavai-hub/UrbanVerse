@@ -1,0 +1,1237 @@
+URBANVERSE — PHASE 71
+
+COMPLETE VEHICLE DAMAGE, MAINTENANCE AND CUSTOMISATION
+
+Continue development of the existing UrbanVerse project.
+
+Implement PHASE 71: COMPLETE VEHICLE DAMAGE, MAINTENANCE AND CUSTOMISATION.
+
+IMPORTANT:
+Inspect the existing vehicle registry, physics, collision, ownership, economy, garage, audio, animation and save systems before implementation.
+
+Preserve all previous phases (1–70). Extend existing systems without deleting or duplicating functionality.
+
+1. UNIFIED VEHICLE CONDITION SYSTEM
+
+Create a shared vehicle condition architecture for all supported categories.
+
+Track:
+
+- Overall condition.
+- Engine or motor condition.
+- Tyre condition.
+- Suspension condition.
+- Brake condition.
+- Battery condition where applicable.
+- Body condition.
+- Lighting condition.
+- Mechanical component condition.
+- Maintenance history.
+
+Support cars, motorcycles, bicycles, commercial vehicles, industrial machinery, boats, ships, aircraft and helicopters.
+
+Use category-specific components rather than assigning identical components to every vehicle.
+
+2. VISUAL DAMAGE SYSTEM
+
+Implement non-graphic vehicle damage effects:
+
+- Body scratches.
+- Paint damage.
+- Dents.
+- Cracked windows.
+- Damaged bumpers.
+- Broken lights.
+- Damaged mirrors.
+- Tyre damage representation.
+- Vehicle deformation where technically practical.
+- Dirt and mud accumulation.
+- Weather-related surface effects.
+
+Damage must be visually connected to the actual vehicle condition.
+
+Avoid excessive destruction effects.
+
+3. COMPONENT DAMAGE AND PERFORMANCE
+
+Connect vehicle condition to gameplay.
+
+Examples:
+
+- Reduced engine performance when engine condition is poor.
+- Reduced braking performance when brake condition is degraded.
+- Changed handling when tyres or suspension are damaged.
+- Reduced battery capacity when battery condition is degraded.
+- Reduced lighting functionality when lights are damaged.
+
+Use balanced gameplay effects rather than making vehicles randomly unusable.
+
+4. MAINTENANCE SYSTEM
+
+Implement:
+
+- Routine vehicle servicing.
+- Engine or motor maintenance.
+- Tyre replacement.
+- Brake servicing.
+- Suspension repair.
+- Battery replacement.
+- Lighting repair.
+- Body repair.
+- Cleaning.
+- Maintenance history.
+
+Use appropriate maintenance categories for each vehicle type.
+
+5. GARAGE AND REPAIR WORKSHOPS
+
+Integrate with existing garages and businesses.
+
+Support:
+
+- Vehicle inspection.
+- Repair service.
+- Component replacement.
+- Maintenance cost calculation.
+- Service completion.
+- Vehicle condition updates.
+- Ownership verification.
+- Repair history.
+
+Create suitable repair locations for cars, motorcycles, trucks, boats and aircraft where appropriate.
+
+6. COMPLETE CUSTOMISATION SYSTEM
+
+Support visual and functional customisation:
+
+EXTERIOR
+
+- Paint colours.
+- Paint finishes.
+- Body accessories.
+- Wheels.
+- Tyres.
+- Mirrors.
+- Lights.
+- Cosmetic body parts.
+
+INTERIOR
+
+- Seat materials.
+- Dashboard appearance.
+- Interior colour.
+- Steering wheel variations.
+- Interior accessories.
+
+PERFORMANCE
+
+- Compatible engine or motor upgrades.
+- Suspension configurations.
+- Brake upgrades.
+- Tyre options.
+- Battery upgrades where appropriate.
+
+Only allow upgrades compatible with the vehicle category.
+
+7. VEHICLE-SPECIFIC CUSTOMISATION
+
+Add suitable options for:
+
+- Motorcycles: seats, fairings, mirrors and cosmetic accessories.
+- Bicycles: frames, wheels, seats and handlebar components.
+- Trucks: cargo configurations, trailers and exterior accessories.
+- Buses: fictional transport liveries and interior options.
+- Boats: hull colours, deck accessories and equipment.
+- Aircraft: fictional liveries and compatible cosmetic options.
+- Industrial vehicles: equipment and paint variations.
+- Emergency vehicles: appropriate fictional department liveries.
+
+8. ECONOMY INTEGRATION
+
+Connect repairs and upgrades to the existing economy system.
+
+Support:
+
+- Repair costs.
+- Upgrade prices.
+- Service charges.
+- Component prices.
+- Business revenue.
+- Ownership records.
+- Purchase history.
+
+Prevent duplicate payments and ensure transactions are saved correctly.
+
+9. VEHICLE OWNERSHIP AND PERSISTENCE
+
+Save:
+
+- Vehicle condition.
+- Damage state.
+- Installed upgrades.
+- Customisation.
+- Maintenance history.
+- Ownership.
+- Garage location.
+- Repair status.
+
+Use the existing Firebase cloud-save architecture and local persistence system.
+
+Do not modify Firebase permissions or deployment settings.
+
+10. USER INTERFACE
+
+Create appropriate interaction interfaces inside garages and repair locations.
+
+Keep the main gameplay HUD minimal.
+
+Do not add a permanent vehicle catalogue or large dashboard to the main screen.
+
+Use clear visual previews and show the actual cost before confirming a purchase or repair.
+
+11. ANIMATION AND AUDIO
+
+Implement:
+
+- Repair animations.
+- Cleaning animations.
+- Component replacement animations where practical.
+- Garage equipment movement.
+- Repair tool sounds.
+- Workshop ambience.
+- Vehicle condition-related audio changes where appropriate.
+
+Use original audio assets and existing animation systems.
+
+12. PERFORMANCE AND OPTIMISATION
+
+Use:
+
+- Efficient damage-state updates.
+- Reusable component assets.
+- Texture optimisation.
+- LOD.
+- Resource caching.
+- Efficient persistence.
+- Reduced updates for distant vehicles.
+
+Avoid expensive real-time deformation calculations for every vehicle.
+
+13. TESTING AND VALIDATION
+
+Test:
+
+- Vehicle condition tracking.
+- Visual damage.
+- Component performance effects.
+- Repair operations.
+- Maintenance costs.
+- Customisation.
+- Upgrade compatibility.
+- Ownership validation.
+- Save and load.
+- Economy transactions.
+- Garage interactions.
+- Android and desktop performance.
+
+14. STRICT DEVELOPMENT RULES
+
+- Preserve Phases 1–70.
+- Reuse existing economy, garage and vehicle systems.
+- Do not duplicate ownership or save logic.
+- Do not remove existing vehicle features.
+- Do not begin Phase 72.
+- Do not deploy the project.
+- Do not modify Firebase permissions.
+- Fix errors introduced by this phase.
+- Report actual implementation and test results.
+
+FINAL ACCEPTANCE CRITERIA
+
+Phase 71 is complete when supported vehicles have persistent condition and damage states, compatible maintenance and repair services, customisation, economy integration and reliable save/load behaviour.
+
+Provide:
+
+1. Vehicle categories integrated.
+2. Damage features implemented.
+3. Component condition system results.
+4. Repair and maintenance results.
+5. Customisation options.
+6. Economy integration results.
+7. Save/load test results.
+8. Performance measurements.
+9. Files modified.
+10. Known limitations.
+
+Do not claim functionality that has not been implemented and tested.URBANVERSE — PHASE 72
+
+COMPLETE ALL-VEHICLE INTEGRATION AND TESTING
+
+Continue development of the existing UrbanVerse project.
+
+Implement PHASE 72: COMPLETE ALL-VEHICLE INTEGRATION AND TESTING.
+
+IMPORTANT:
+This is the final integration phase of the vehicle development stage.
+
+Inspect and validate all vehicle systems from Phases 61–71 before making changes.
+
+Preserve all previous phases (1–71). Do not rebuild working systems or remove existing features.
+
+1. COMPLETE VEHICLE REGISTRY AUDIT
+
+Audit the unified vehicle registry.
+
+Verify that it contains all implemented categories:
+
+- Cars, SUVs, sports cars and supercars.
+- Motorcycles, scooters and bicycles.
+- Buses, taxis, vans and trucks.
+- Emergency vehicles.
+- Industrial and construction vehicles.
+- Off-road vehicles.
+- Boats, yachts and ships.
+- Aircraft and helicopters.
+
+Check:
+
+- Unique vehicle identifiers.
+- Vehicle category.
+- Model references.
+- Physics configuration.
+- Animation configuration.
+- Audio configuration.
+- Interior configuration.
+- Customisation compatibility.
+- Ownership and save data.
+
+Fix duplicate or missing registrations.
+
+2. MODEL AND VISUAL CONSISTENCY
+
+Verify:
+
+- Correct vehicle dimensions.
+- Distinct category designs.
+- Realistic proportions.
+- Exterior geometry.
+- Interior geometry.
+- Materials and textures.
+- Wheel and tyre alignment.
+- Mechanical components.
+- Lighting.
+- LOD models.
+
+Remove obvious placeholder geometry where practical without deleting existing content.
+
+3. UNIFIED PHYSICS INTEGRATION
+
+Validate the Phase 69 physics framework.
+
+Check:
+
+- Vehicle mass.
+- Centre of gravity.
+- Steering.
+- Acceleration.
+- Braking.
+- Suspension.
+- Collision.
+- Wheel-ground contact.
+- Terrain interaction.
+- Trailer stability.
+- Motorcycle balance.
+- Marine buoyancy.
+- Aircraft flight physics.
+
+Ensure category-specific physics remain distinct.
+
+Fix conflicts between vehicle physics and the world physics system.
+
+4. INTERIOR AND CHARACTER INTEGRATION
+
+Validate Phase 68.
+
+Check:
+
+- Driver seating.
+- Passenger seating.
+- Character alignment.
+- Entry and exit animations.
+- Steering and control positioning.
+- Dashboard functionality.
+- Interior camera modes.
+- Cockpit visibility.
+- Character clipping.
+
+Verify that every supported vehicle category uses suitable interaction behaviour.
+
+5. ANIMATION AND AUDIO INTEGRATION
+
+Validate Phase 70.
+
+Check:
+
+- Wheel rotation.
+- Steering animation.
+- Suspension movement.
+- Doors.
+- Windows.
+- Wipers.
+- Mechanical components.
+- Aircraft rotors.
+- Ship propellers.
+- Industrial equipment.
+- Character animations.
+- Engine sounds.
+- Environmental sounds.
+- Spatial audio.
+- Audio cleanup.
+
+Ensure events do not trigger duplicate sounds or animations.
+
+6. DAMAGE, REPAIR AND CUSTOMISATION INTEGRATION
+
+Validate Phase 71.
+
+Check:
+
+- Vehicle condition.
+- Visual damage.
+- Component condition.
+- Repair services.
+- Maintenance history.
+- Customisation.
+- Upgrade compatibility.
+- Economy transactions.
+- Ownership.
+- Save and load.
+
+Ensure customisation does not break model geometry, physics or animation.
+
+7. WORLD AND TRANSPORT INTEGRATION
+
+Validate all vehicle connections with:
+
+- City roads.
+- Highways.
+- Bridges.
+- Tunnels.
+- Railway crossings.
+- Airports.
+- Ports.
+- Harbours.
+- Marinas.
+- Bus stops.
+- Parking locations.
+- Garages.
+- Industrial zones.
+- Construction sites.
+
+Check vehicle spawning, navigation, traffic, parking and world streaming.
+
+8. NPC AND PASSENGER INTEGRATION
+
+Verify:
+
+- Passenger boarding.
+- Passenger seating.
+- Passenger exiting.
+- Taxi interactions.
+- Bus routes.
+- Commercial vehicle tasks.
+- Emergency vehicle interactions.
+- Cargo loading and unloading.
+- NPC navigation around vehicles.
+
+Prevent overlapping passengers, floating characters and incorrect seat assignments.
+
+9. VEHICLE VARIETY AND WORLD POPULATION
+
+Ensure the existing traffic and world population systems use varied vehicle categories.
+
+Support:
+
+- Appropriate city traffic.
+- Commercial traffic.
+- Emergency traffic.
+- Industrial traffic.
+- Off-road traffic.
+- Marine traffic.
+- Airport traffic.
+
+Use distance-based simulation and LOD.
+
+Do not spawn every vehicle simultaneously.
+
+10. PERFORMANCE OPTIMISATION
+
+Measure and improve:
+
+- Frame time.
+- FPS.
+- Draw calls.
+- Triangle count.
+- GPU memory.
+- JavaScript heap.
+- Physics update time.
+- Animation update time.
+- Audio source count.
+- Asset loading time.
+
+Test:
+
+- Low-end Android.
+- Mid-range Android.
+- Desktop browsers.
+
+Use streaming, culling, LOD, caching and efficient simulation.
+
+Do not reduce the world size or delete features to hide performance problems.
+
+11. COMPLETE VEHICLE TEST SUITE
+
+Create a repeatable vehicle validation suite.
+
+Test:
+
+- Registry integrity.
+- Model loading.
+- Vehicle spawning.
+- Driving and movement.
+- Physics stability.
+- Collision.
+- Interiors.
+- Character alignment.
+- Animations.
+- Audio.
+- Lighting.
+- Customisation.
+- Damage and repair.
+- Ownership.
+- Save and load.
+- Traffic integration.
+- Passenger systems.
+- Cargo systems.
+- Marine and aviation integration.
+
+Record actual results.
+
+12. BUG FIXING AND COMPATIBILITY
+
+Fix:
+
+- Broken vehicle references.
+- Duplicate vehicle instances.
+- Missing models.
+- Incorrect collision geometry.
+- Physics conflicts.
+- Animation glitches.
+- Audio leaks.
+- Camera clipping.
+- Passenger positioning errors.
+- Save compatibility problems.
+- Mobile control problems.
+
+Do not introduce unrelated changes.
+
+13. FINAL VEHICLE DEVELOPMENT REPORT
+
+Generate a clear report containing:
+
+1. Total registered vehicle categories.
+2. Total implemented vehicle models.
+3. Models fully functional.
+4. Models with known limitations.
+5. Physics validation results.
+6. Interior validation results.
+7. Animation and audio results.
+8. Customisation and repair results.
+9. Save/load results.
+10. Automated tests passed and failed.
+11. Android performance.
+12. Desktop performance.
+13. Remaining bugs.
+14. Files modified.
+
+Clearly distinguish implemented features from placeholders.
+
+14. STRICT DEVELOPMENT RULES
+
+- Preserve Phases 1–71.
+- Do not rebuild the entire vehicle system.
+- Do not remove existing vehicles.
+- Do not begin Phase 73.
+- Do not deploy the project.
+- Do not modify Firebase permissions.
+- Do not claim tests passed without running them.
+- Fix regressions introduced during integration.
+
+FINAL ACCEPTANCE CRITERIA
+
+Phase 72 is complete when all existing vehicle categories are integrated into one consistent architecture and pass the relevant model, physics, interior, animation, audio, persistence and performance tests.
+
+This completes the vehicle development stage of UrbanVerse.
+
+Do not claim full completion while critical vehicle systems remain broken or untested.URBANVERSE — PHASE 73
+
+COMPLETE OCEAN AND SEA SIMULATION
+
+Continue development of the existing UrbanVerse project.
+
+Implement PHASE 73: COMPLETE OCEAN AND SEA SIMULATION.
+
+IMPORTANT:
+Inspect the existing terrain, water rendering, Phase 66 marine vehicles, Phase 69 physics, weather, lighting, shaders and world-streaming systems before implementation.
+
+Preserve all previous phases (1–72). Upgrade existing systems. Do not create a conflicting second water engine.
+
+1. COMPLETE OCEAN ENVIRONMENT
+
+Create a continuous ocean environment around the UrbanVerse island.
+
+Implement:
+
+- Large-scale ocean surfaces.
+- Deep ocean regions.
+- Shallow coastal waters.
+- Open sea.
+- Tropical waters.
+- Dark deep-water appearance.
+- Coastal water transitions.
+- Realistic shorelines.
+- Underwater depth transitions.
+
+Ensure the ocean follows the existing island geography.
+
+2. ADVANCED OCEAN WAVE SIMULATION
+
+Implement a mathematical wave system using multiple combined sine waves or Gerstner-style waves.
+
+Support:
+
+- Different wave heights.
+- Different wavelengths.
+- Different wave directions.
+- Different wave frequencies.
+- Wave speed variation.
+- Wind-dependent wave intensity.
+- Calm water.
+- Moderate waves.
+- Large storm waves.
+
+Use a combined wave model rather than relying on one simple sine wave.
+
+Ensure waves move continuously without visible repetition or sudden jumps.
+
+3. REALISTIC WATER SHADERS
+
+Upgrade:
+
+- Water colour.
+- Transparency.
+- Fresnel reflections.
+- Surface normals.
+- Specular highlights.
+- Sun reflections.
+- Sky reflections.
+- Depth-based colour.
+- Shoreline transparency.
+- Underwater visibility.
+
+Create natural variation between shallow and deep water.
+
+4. OCEAN DEPTH AND SEAFLOOR
+
+Implement:
+
+- Variable ocean depth.
+- Deep-sea regions.
+- Continental shelf transitions.
+- Underwater terrain.
+- Rocky underwater surfaces.
+- Sandy seabeds.
+- Underwater vegetation zones.
+- Marine habitat regions.
+
+Integrate with the existing world terrain and underwater systems.
+
+5. COASTLINES AND BEACH INTERACTION
+
+Improve:
+
+- Shoreline transitions.
+- Waves reaching beaches.
+- Water movement near rocks.
+- Coastal splashes.
+- Wet sand appearance.
+- Waterline movement.
+- Shallow-water colour.
+- Coastline foam.
+
+Make ocean boundaries follow the actual island coastline.
+
+6. OCEAN WEATHER INTERACTION
+
+Connect ocean behaviour to the existing weather system.
+
+Support:
+
+- Wind-driven waves.
+- Calm weather.
+- Cloudy conditions.
+- Rain.
+- Storms.
+- Fog.
+- Changing sunlight.
+- Day and night water appearance.
+
+Avoid creating a separate weather system.
+
+7. MARINE VEHICLE INTEGRATION
+
+Integrate with Phase 66 and Phase 69.
+
+Support:
+
+- Boat buoyancy.
+- Ship movement.
+- Water displacement.
+- Vessel wakes.
+- Hull movement.
+- Wave-dependent pitch and roll.
+- Propeller interaction.
+- Shoreline docking.
+
+Ensure water movement and vessel movement remain synchronised.
+
+8. WATER EFFECTS
+
+Implement:
+
+- White foam.
+- Small splashes.
+- Large splashes.
+- Water ripples.
+- Boat wakes.
+- Shoreline foam.
+- Rain impacts.
+- Surface disturbance.
+- Underwater bubbles where appropriate.
+
+Use efficient particle systems and avoid excessive effects.
+
+9. UNDERWATER VISUAL ENVIRONMENT
+
+Support:
+
+- Underwater colour absorption.
+- Light attenuation.
+- Surface light patterns.
+- Underwater fog.
+- Visibility changes with depth.
+- Seabed visibility.
+- Underwater camera transitions.
+
+Keep underwater rendering compatible with existing marine life and submersible systems.
+
+10. PERFORMANCE AND WORLD STREAMING
+
+Implement:
+
+- Ocean LOD.
+- Chunk-based water rendering.
+- Efficient shader calculations.
+- Frustum culling.
+- Distance-based wave detail.
+- Reusable water materials.
+- Efficient reflection updates.
+- Mobile-friendly rendering.
+
+Do not render the entire ocean at maximum detail.
+
+Maintain stable performance on Android and desktop browsers.
+
+11. TESTING AND VALIDATION
+
+Test:
+
+- Ocean coverage.
+- Island coastline alignment.
+- Wave continuity.
+- Water shaders.
+- Depth transitions.
+- Shoreline effects.
+- Weather interaction.
+- Marine vehicle buoyancy.
+- Boat wakes.
+- Underwater rendering.
+- Day and night transitions.
+- Mobile and desktop performance.
+
+Measure actual frame time, draw calls and memory use.
+
+12. STRICT DEVELOPMENT RULES
+
+- Preserve Phases 1–72.
+- Reuse the existing water system.
+- Do not duplicate ocean or weather systems.
+- Do not remove existing terrain or marine functionality.
+- Do not begin Phase 74.
+- Do not deploy the project.
+- Do not modify Firebase permissions.
+- Fix regressions introduced by this phase.
+- Report actual implementation and test results.
+
+FINAL ACCEPTANCE CRITERIA
+
+Phase 73 is complete when UrbanVerse has a continuous, visually realistic ocean with dynamic mathematical waves, depth variation, shoreline interaction, weather integration and working marine vehicle physics.
+
+Provide:
+
+1. Ocean coverage results.
+2. Wave simulation implementation.
+3. Water shader improvements.
+4. Seafloor and depth results.
+5. Coastline effects.
+6. Marine vehicle integration.
+7. Tests passed and failed.
+8. Performance measurements.
+9. Files modified.
+10. Known limitations.
+
+Do not claim unimplemented or untested functionality.URBANVERSE — PHASE 74
+
+COMPLETE RIVERS, LAKES AND WATERFALLS
+
+Continue development of the existing UrbanVerse project.
+
+Implement PHASE 74: COMPLETE RIVERS, LAKES AND WATERFALLS.
+
+IMPORTANT:
+Inspect the existing terrain, ocean system from Phase 73, water shaders, world coordinates, weather, physics and streaming architecture before implementation.
+
+Preserve all previous phases (1–73). Extend the existing water engine. Do not create conflicting water systems.
+
+1. COMPLETE RIVER NETWORK
+
+Create realistic rivers throughout the island.
+
+Implement:
+
+- Large rivers.
+- Small rivers.
+- Mountain streams.
+- Forest rivers.
+- City rivers.
+- Coastal rivers.
+- Narrow natural streams.
+- Wide flowing waterways.
+- River bends and curves.
+- Different river depths and widths.
+
+Rivers must follow the actual terrain and elevation.
+
+2. REALISTIC RIVER FLOW
+
+Implement continuous water movement using:
+
+- Flow direction.
+- Flow speed.
+- Current strength.
+- Surface movement.
+- Flowing water shaders.
+- River turbulence.
+- Small ripples.
+- Natural water colour variation.
+
+Use terrain elevation to determine natural river direction.
+
+Ensure rivers do not appear to flow uphill.
+
+3. COMPLETE LAKE SYSTEM
+
+Create different types of lakes:
+
+- Mountain lakes.
+- Forest lakes.
+- Natural freshwater lakes.
+- Large inland lakes.
+- Small ponds.
+- Deep lakes.
+- Shallow lakes.
+- Urban lakes.
+- Remote wilderness lakes.
+
+Each lake should have its own size, depth, shoreline and visual characteristics.
+
+4. REALISTIC LAKE WATER
+
+Implement:
+
+- Calm water surfaces.
+- Wind-driven ripples.
+- Reflections.
+- Depth-based colour.
+- Shoreline transitions.
+- Water transparency.
+- Surface movement.
+- Natural lighting.
+- Small wave interactions.
+
+Connect lake water to the existing mathematical wave and shader architecture.
+
+5. WATERFALL SYSTEM
+
+Create realistic waterfalls in suitable mountain, cliff and river locations.
+
+Implement:
+
+- Small waterfalls.
+- Medium waterfalls.
+- Large waterfalls.
+- Multi-level waterfalls.
+- Cascading waterfalls.
+- Water flowing over rocks.
+- Water splashes.
+- Mist near waterfall bases.
+- Natural water pools below waterfalls.
+
+Waterfalls must follow terrain height differences and gravity.
+
+6. RIVER AND OCEAN CONNECTIONS
+
+Connect suitable rivers to lakes and oceans.
+
+Implement:
+
+- River mouths.
+- River deltas.
+- Estuaries.
+- Coastal water transitions.
+- Freshwater-to-seawater visual transitions.
+- Natural shoreline connections.
+
+Avoid visible gaps, floating water surfaces or sudden changes in elevation.
+
+7. WATER PHYSICS AND INTERACTION
+
+Integrate with the existing physics system.
+
+Support:
+
+- Floating objects.
+- Water entry and exit.
+- Character swimming compatibility.
+- River current effects.
+- Floating debris.
+- Boat movement in suitable waterways.
+- Water displacement.
+- Shoreline interaction.
+
+Do not break existing marine vehicle physics from Phase 66.
+
+8. UNDERWATER ENVIRONMENTS
+
+Implement suitable underwater environments for rivers and lakes.
+
+Include:
+
+- Variable underwater visibility.
+- Riverbeds.
+- Lake floors.
+- Rocks and sand.
+- Aquatic vegetation.
+- Underwater lighting.
+- Depth-based colour absorption.
+
+Keep this compatible with Phase 73 underwater rendering.
+
+9. ENVIRONMENTAL INTEGRATION
+
+Connect inland water systems with:
+
+- Rainfall.
+- Wind.
+- Weather.
+- Fog.
+- Lighting.
+- Day and night.
+- Terrain.
+- Vegetation.
+- Existing animal habitats.
+
+Water appearance and movement should respond naturally to weather.
+
+10. PERFORMANCE AND WORLD STREAMING
+
+Implement:
+
+- Water LOD.
+- Chunk-based rendering.
+- Efficient shaders.
+- Distance-based detail.
+- Frustum culling.
+- Shared materials.
+- Efficient particle effects.
+- Mobile GPU fallbacks.
+
+Avoid expensive per-frame CPU calculations for every water vertex.
+
+11. TESTING AND VALIDATION
+
+Test:
+
+- River terrain alignment.
+- Water flow direction.
+- River connections.
+- Lake boundaries.
+- Waterfall gravity and animation.
+- Water shader quality.
+- Underwater transitions.
+- Character interaction.
+- Floating object physics.
+- Weather integration.
+- Android performance.
+- Desktop performance.
+- Chunk boundaries and streaming.
+
+Measure actual frame time, draw calls and memory usage.
+
+12. STRICT DEVELOPMENT RULES
+
+- Preserve Phases 1–73.
+- Reuse the existing water engine.
+- Do not duplicate water shaders or physics systems.
+- Do not remove existing world features.
+- Do not begin Phase 75.
+- Do not deploy the project.
+- Do not modify Firebase permissions.
+- Fix regressions introduced by this phase.
+- Report actual implementation and test results.
+
+FINAL ACCEPTANCE CRITERIA
+
+UrbanVerse must contain realistic rivers, lakes, ponds, streams and waterfalls with continuous water movement, correct terrain alignment, natural connections and functional water interaction.
+
+Provide:
+
+1. Rivers implemented.
+2. Lakes and ponds implemented.
+3. Waterfalls implemented.
+4. Water physics results.
+5. Terrain and water integration.
+6. Tests passed and failed.
+7. Performance measurements.
+8. Files modified.
+9. Known limitations.
+
+Do not claim unimplemented or untested functionality.# URBANVERSE — PHASE 75
+ 
+## COMPLETE WAVES, FOAM, REFLECTIONS AND UNDERWATER SYSTEMS
+ 
+Continue development of the existing UrbanVerse project.
+ 
+Implement PHASE 75: COMPLETE WAVES, FOAM, REFLECTIONS AND UNDERWATER SYSTEMS.
+ 
+IMPORTANT: Inspect the existing water systems from Phases 73 and 74, including ocean waves, rivers, lakes, waterfalls, shaders, physics, underwater rendering and world streaming.
+ 
+Preserve all previous phases (1–74). Upgrade existing systems instead of creating duplicate water engines.
+ 
+## 1. ADVANCED WAVE SIMULATION
+ 
+Improve the existing mathematical wave system.
+ 
+Implement:
+ 
+- Multiple combined sine-wave components.
+- Gerstner-style wave displacement where appropriate.
+- Different wave directions.
+- Different wavelengths.
+- Different amplitudes.
+- Different frequencies.
+- Wind-dependent wave strength.
+- Wave interaction near coastlines.
+- Natural wave variation.
+- Smooth transitions between calm and rough water.
+
+ 
+Ensure waves remain continuous across chunk boundaries.
+ 
+## 2. REALISTIC OCEAN FOAM
+ 
+Create a complete foam system.
+ 
+Implement:
+ 
+- Whitecaps.
+- Breaking-wave foam.
+- Shoreline foam.
+- Foam around rocks.
+- Boat wake foam.
+- Foam around floating objects.
+- Foam generated by waterfalls.
+- Foam variation based on wave intensity.
+
+ 
+Foam should move naturally and gradually disappear instead of remaining as static white textures.
+ 
+## 3. ADVANCED WATER REFLECTIONS
+ 
+Upgrade reflections across oceans, rivers and lakes.
+ 
+Implement:
+ 
+- Sky reflections.
+- Cloud reflections.
+- Sun reflections.
+- Moon reflections.
+- Landscape reflections.
+- Building reflections.
+- Mountain reflections.
+- Shoreline reflections.
+
+ 
+Use appropriate screen-space or environment-based reflection methods depending on device capability.
+ 
+Avoid expensive full-scene reflections on low-end mobile devices.
+ 
+## 4. WATER LIGHTING AND CAUSTICS
+ 
+Implement:
+ 
+- Sunlight interaction with water.
+- Underwater light rays.
+- Animated caustic patterns.
+- Surface highlights.
+- Depth-dependent lighting.
+- Natural light attenuation.
+- Night-time water lighting.
+- Cloud-shadow interaction.
+
+ 
+Keep lighting consistent with the existing day/night system.
+ 
+## 5. COMPLETE UNDERWATER RENDERING
+ 
+Upgrade underwater environments for oceans, rivers and lakes.
+ 
+Implement:
+ 
+- Underwater camera transitions.
+- Water surface visibility.
+- Depth-based colour absorption.
+- Underwater fog.
+- Variable visibility.
+- Underwater lighting.
+- Animated particles.
+- Suspended particles.
+- Bubbles.
+- Seabed and lakebed visibility.
+- Underwater terrain integration.
+
+ 
+Make underwater movement visually smooth when the camera crosses the water surface.
+ 
+## 6. UNDERWATER ENVIRONMENT DETAILS
+ 
+Improve:
+ 
+- Rocks.
+- Sand.
+- Aquatic plants.
+- Coral-like natural formations.
+- Underwater terrain.
+- Submerged objects.
+- Natural underwater vegetation.
+- Light and shadow variation.
+
+ 
+Preserve existing animal and ecosystem systems.
+ 
+## 7. WATER DISTURBANCE AND INTERACTION
+ 
+Create a unified disturbance system for:
+ 
+- Character movement through water.
+- Objects entering water.
+- Boats and ships.
+- Vehicle wakes.
+- Rain impacts.
+- Waterfalls.
+- River currents.
+- Floating objects.
+
+ 
+Ensure multiple effects do not apply the same physical force twice.
+ 
+## 8. PERFORMANCE AND QUALITY SCALING
+ 
+Implement:
+ 
+- Water shader LOD.
+- Distance-based foam detail.
+- Reflection quality settings.
+- Underwater effect quality settings.
+- Efficient particle pooling.
+- GPU-friendly calculations.
+- Mobile fallback shaders.
+- Reusable water materials.
+
+ 
+Do not reduce world size or remove existing features to improve performance.
+ 
+## 9. TESTING AND VALIDATION
+ 
+Test:
+ 
+- Wave continuity.
+- Foam animation.
+- Breaking-wave effects.
+- Reflection quality.
+- Sunlight and moonlight.
+- Underwater visibility.
+- Camera surface transitions.
+- Caustics.
+- Boat wakes.
+- Character water interaction.
+- Rain impacts.
+- Ocean, river and lake compatibility.
+- Android and desktop performance.
+
+ 
+Measure actual frame time, draw calls, memory and GPU performance where available.
+ 
+## 10. STRICT DEVELOPMENT RULES
+ 
+- Preserve Phases 1–74.
+- Upgrade existing water systems.
+- Do not create duplicate wave or reflection engines.
+- Do not remove existing features.
+- Do not begin Phase 76.
+- Do not deploy the project.
+- Do not modify Firebase permissions.
+- Fix regressions introduced by this phase.
+- Report actual implementation and test results.
+- Clearly identify any feature that remains simulated or incomplete.
+
+ 
+## FINAL ACCEPTANCE CRITERIA
+ 
+All major water bodies must support realistic waves, animated foam, reflections, lighting, underwater rendering and consistent interaction effects.
+ 
+Provide:
+ 
+1. Wave simulation improvements.
+2. Foam system results.
+3. Reflection improvements.
+4. Underwater rendering results.
+5. Lighting and caustics results.
+6. Interaction tests.
+7. Performance measurements.
+8. Files modified.
+9. Tests passed and failed.
+10. Known limitations.
+
+ 
+Do not claim unimplemented or untested functionality. Please do it

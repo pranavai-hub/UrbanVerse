@@ -1,0 +1,1302 @@
+URBANVERSE — PHASE 37
+
+COMPLETE 600,000 NPC POPULATION SYSTEM
+
+PRIMARY OBJECTIVE
+
+Implement a scalable population system supporting 600,000 unique NPC identities across the complete UrbanVerse world.
+
+The population must be geographically distributed, persistent, and connected to the existing NPC identity and character-generation systems.
+
+The target is 600,000 NPC identities, NOT 600,000 simultaneously rendered high-detail 3D characters.
+
+1. INSPECT THE EXISTING SYSTEM
+
+Before implementation:
+
+- Inspect the Phase 36 NPC identity and character library.
+- Inspect the existing world coordinates and location boundaries.
+- Inspect NPC spawning, storage, simulation and streaming systems.
+- Inspect existing named NPCs and story characters.
+- Review the current save architecture and performance measurements.
+- Identify existing population simulation features that can be reused.
+
+Preserve all working features from Phases 1–36.
+
+2. POPULATION TARGET
+
+Establish a world population capacity of:
+
+- 600,000 NPC identities.
+- Unique persistent NPC IDs.
+- Profession-based identities.
+- Location-based distribution.
+- Residential and workplace assignments.
+- Appearance configurations generated using Phase 36.
+- Persistent NPC records.
+
+Do not create 600,000 separate high-poly models or load every NPC into memory.
+
+3. DISTRIBUTE POPULATION ACROSS 17 LOCATIONS
+
+Create a population distribution system covering:
+
+1. Vice Bay City.
+2. Metrovale City.
+3. Sunridge Hills.
+4. Ironridge Industrial Zone.
+5. Paradise Beach.
+6. Evergreen Forest.
+7. Frostpeak Mountains.
+8. Zenith Lake.
+9. Riverview Town.
+10. UrbanVerse International Airport.
+11. Westridge Cliffs.
+12. Oceanview Bay.
+13. Silver Sands Beach.
+14. Dreamland Entertainment.
+15. Greenfield Farms.
+16. Port Royale Harbor.
+17. Eastern Frontier.
+
+Population density must reflect the nature of each location.
+
+For example:
+
+- Major cities: high residential and commercial population.
+- Industrial areas: workers and nearby residents.
+- Beaches: residents, visitors and tourists.
+- Forests and mountains: lower permanent population.
+- Airport and harbour: employees, passengers and visitors.
+- Farms: rural residents and agricultural workers.
+
+Do not distribute NPCs uniformly across the island.
+
+4. UNIQUE NPC IDENTITY GENERATION
+
+Generate identities using the Phase 36 character library.
+
+Each identity must support:
+
+- Unique NPC ID.
+- Name or generated display identity.
+- Character model reference.
+- Face configuration.
+- Hairstyle configuration.
+- Clothing configuration.
+- Profession.
+- Home location.
+- Workplace or assigned activity location.
+- Regional assignment.
+- Basic personality attributes.
+- Persistent simulation data.
+
+Use deterministic generation so an NPC retains the same appearance and identity after leaving and returning to an area.
+
+5. RESIDENTIAL POPULATION SYSTEM
+
+Create a population distribution system for residential areas.
+
+Include:
+
+- Apartment residents.
+- Independent house residents.
+- Families and households.
+- Residential building assignments.
+- Home-to-workplace relationships.
+- Residential population density.
+- Occupancy records.
+
+Assign NPCs to suitable existing buildings.
+
+Do not generate buildings randomly outside the established world layout.
+
+6. PROFESSIONAL POPULATION SYSTEM
+
+Distribute NPCs according to available workplaces.
+
+Include:
+
+- Office employees.
+- Shopkeepers.
+- Restaurant workers.
+- Police and security staff.
+- Medical staff.
+- Teachers.
+- Construction workers.
+- Industrial workers.
+- Drivers.
+- Engineers.
+- Farmers.
+- Airport employees.
+- Port employees.
+- Entertainment and hospitality workers.
+
+Workforce numbers must correspond to actual businesses and facilities.
+
+Avoid creating large numbers of employees for nonexistent workplaces.
+
+7. VISITOR AND TOURIST POPULATION
+
+Create temporary visitor identities for:
+
+- Beaches.
+- Hotels.
+- Restaurants.
+- Entertainment locations.
+- Shopping areas.
+- Airports.
+- Harbours.
+- Tourist attractions.
+
+Visitors must have suitable origin and destination records.
+
+Do not count temporary visitors as permanent residents unless the population rules explicitly classify them that way.
+
+8. POPULATION STREAMING
+
+Build an efficient spatial population streaming system.
+
+Nearby NPCs
+
+- Load detailed 3D characters.
+- Enable appropriate animations.
+- Enable local interactions.
+- Update navigation and movement.
+
+Medium-distance NPCs
+
+- Use simplified character models.
+- Reduce animation update frequency.
+- Simplify behaviour calculations.
+
+Far-distance NPCs
+
+- Use low-detail representations where useful.
+- Update population states less frequently.
+- Simulate broad movement and activity through compact records.
+
+Outside the active world area
+
+- Keep persistent NPC records.
+- Update important simulation states efficiently.
+- Do not create unnecessary 3D objects.
+
+9. POPULATION DATA ARCHITECTURE
+
+Use an efficient data structure.
+
+Separate:
+
+- NPC identity data.
+- Character appearance data.
+- Population location data.
+- Simulation state.
+- Activity and schedule references.
+- Persistence data.
+
+Use spatial indexing, region-based storage and efficient queries.
+
+Avoid repeatedly scanning all 600,000 records for nearby NPC searches.
+
+10. NPC POPULATION MOVEMENT FOUNDATION
+
+Prepare population movement data between:
+
+- Homes.
+- Workplaces.
+- Shops.
+- Restaurants.
+- Public spaces.
+- Transport facilities.
+- Recreational areas.
+
+Use existing roads and transport connections where available.
+
+This phase should establish population assignment and movement readiness. Full daily routines and advanced behaviour belong to Phase 38.
+
+11. PERSISTENCE AND SAVE COMPATIBILITY
+
+Ensure that:
+
+- Important named NPCs retain their identities.
+- Generated NPC identities remain stable.
+- Population records survive game reloads.
+- Existing save files remain compatible.
+- Population data is stored efficiently.
+- Only necessary state changes are persisted.
+
+Use the existing supported save architecture.
+
+Do not introduce Firebase administration, new backend infrastructure or deployment operations.
+
+12. PERFORMANCE ENGINEERING
+
+The population target must not destroy gameplay performance.
+
+Implement:
+
+- Spatial partitioning.
+- Chunk-based NPC loading.
+- NPC LOD.
+- Shared geometry and materials.
+- Reusable animation resources.
+- Background simulation.
+- Batched state updates.
+- Efficient object pooling.
+- Memory management.
+- Controlled spawning and despawning.
+
+Do not reduce the world size or remove existing features to hide performance problems.
+
+Measure actual performance before and after implementation.
+
+13. POPULATION VALIDATION
+
+Create automated tests to verify:
+
+1. Population capacity equals 600,000 identities.
+2. NPC IDs are unique.
+3. Population records have valid location assignments.
+4. Residential assignments reference valid buildings.
+5. Workplace assignments reference valid facilities.
+6. Character references use valid Phase 36 assets.
+7. Population distribution is geographically appropriate.
+8. Nearby NPC queries use spatial indexing.
+9. NPC identities remain consistent after reload.
+10. Streaming loads and unloads correctly.
+11. Existing named NPCs remain unchanged.
+12. Desktop and mobile performance remain acceptable.
+
+Do not claim that 600,000 NPCs are implemented merely because the system can store a capacity number of 600,000.
+
+Actually generate and validate the population records.
+
+STRICT DEVELOPMENT RULES
+
+- Preserve Phases 1–36.
+- Do not delete unrelated files.
+- Do not generate 600,000 individual high-poly meshes.
+- Do not continuously render all NPCs.
+- Do not create fake population statistics.
+- Do not replace existing story characters.
+- Do not begin advanced daily-life simulation yet.
+- Do not begin advanced social behaviour yet.
+- Do not perform Firebase administration or deployment.
+- Use the existing Three.js architecture.
+- Report measured performance and genuine test results.
+
+FINAL ACCEPTANCE CONDITION
+
+The world must support 600,000 persistent NPC identities across all 17 locations, with efficient spatial distribution, streaming, storage and LOD.
+
+Provide a report showing:
+
+- Actual NPC records generated.
+- Unique identity count.
+- Population distribution by location.
+- Profession distribution.
+- Residential and workplace assignment coverage.
+- Memory usage.
+- Active 3D NPC count.
+- Streaming performance.
+- Desktop and mobile test results.
+- Remaining limitations.
+
+Complete and test Phase 37 before starting Phase 38.URBANVERSE — PHASE 38
+
+COMPLETE NPC DAILY LIFE AND OCCUPATION SIMULATION
+
+PRIMARY OBJECTIVE
+
+Develop a complete daily-life and occupation simulation system for the 600,000 NPC identities established in Phase 37.
+
+NPCs should behave like residents of a functioning world rather than characters who simply stand or walk randomly.
+
+Every simulated NPC should have an appropriate occupation, daily activity pattern, location assignments and persistent activity state.
+
+1. INSPECT EXISTING SYSTEMS
+
+Before implementation:
+
+- Inspect the Phase 36 character identity system.
+- Inspect the Phase 37 population database and distribution.
+- Inspect existing NPC movement, navigation and animation systems.
+- Inspect all 17 locations, their buildings and workplaces.
+- Identify existing NPC schedules and occupation logic.
+- Preserve existing named characters and story-related behaviour.
+
+Do not rebuild systems that already work.
+
+2. DAILY ROUTINE SYSTEM
+
+Create a configurable 24-hour daily routine system.
+
+NPC activities should include:
+
+- Waking up.
+- Getting ready.
+- Eating meals.
+- Leaving home.
+- Travelling to work.
+- Working.
+- Taking breaks.
+- Shopping.
+- Visiting restaurants.
+- Meeting other people.
+- Exercising or recreational activities.
+- Returning home.
+- Relaxing.
+- Sleeping.
+
+Different NPCs must have different schedules.
+
+Avoid making every NPC follow exactly the same routine.
+
+3. OCCUPATION SIMULATION
+
+Implement profession-specific activities.
+
+Office workers
+
+- Arrive at office buildings.
+- Work at assigned desks.
+- Attend meetings.
+- Take breaks.
+- Leave after working hours.
+
+Shopkeepers and retail workers
+
+- Open assigned shops.
+- Prepare their workplaces.
+- Serve customers.
+- Restock or organise products.
+- Close shops.
+
+Restaurant and café workers
+
+- Prepare restaurants.
+- Serve customers.
+- Clean and organise tables.
+- Manage working shifts.
+
+Police and security
+
+- Work at assigned facilities.
+- Patrol designated public areas.
+- Respond to appropriate fictional incidents.
+- Return to their assigned stations.
+
+Medical workers
+
+- Work in hospitals and clinics.
+- Attend to patients through non-graphic interactions.
+- Change shifts.
+- Take breaks.
+
+Teachers and students
+
+- Travel to educational facilities.
+- Attend classes.
+- Participate in school activities.
+- Return home after their schedules.
+
+Construction and industrial workers
+
+- Travel to construction sites and factories.
+- Perform assigned work animations.
+- Take breaks.
+- Finish their shifts.
+
+Drivers and transport workers
+
+- Operate assigned transport services.
+- Follow existing road and traffic systems.
+- Pick up and drop off passengers.
+- Return to appropriate depots.
+
+Farmers and rural workers
+
+- Visit agricultural areas.
+- Perform farming activities.
+- Operate appropriate farm equipment.
+- Follow weather- and time-appropriate routines.
+
+Airport and port workers
+
+- Work at assigned terminals and facilities.
+- Perform appropriate ground and operational activities.
+- Follow shift schedules.
+
+Tourists and visitors
+
+- Visit attractions.
+- Explore public spaces.
+- Visit restaurants and shops.
+- Take breaks.
+- Return to accommodation or transport facilities.
+
+4. HOME AND WORKPLACE CONNECTION
+
+Connect NPC identities with existing buildings.
+
+Each relevant NPC should have:
+
+- A home or accommodation reference.
+- A workplace reference where applicable.
+- A work schedule.
+- A travel destination.
+- A current activity.
+- A current location.
+- A next planned activity.
+
+Use existing building entrances and navigation paths.
+
+Do not assign NPCs to nonexistent buildings or workplaces.
+
+5. REALISTIC DAILY MOVEMENT
+
+Connect daily routines with existing transportation systems.
+
+NPCs should use appropriate methods to travel:
+
+- Walking.
+- Roads and footpaths.
+- Buses.
+- Taxis.
+- Trains and metro.
+- Personal vehicles where supported.
+
+Use existing road connections, transport stops and navigation systems from Phases 28–35.
+
+NPCs should not teleport between ordinary daily activities.
+
+If a destination becomes unavailable, use a suitable alternative or record the failed activity.
+
+6. WORLD TIME AND SCHEDULES
+
+Connect NPC routines to the existing world clock.
+
+Include:
+
+- Morning routines.
+- Daytime work.
+- Afternoon activities.
+- Evening recreation.
+- Night-time routines.
+- Overnight rest.
+
+Schedules should respond to changes in the world clock.
+
+Provide configurable shifts and different working days.
+
+Do not introduce conflicting time systems.
+
+7. BUILDING INTERACTION
+
+Use suitable existing building interiors.
+
+NPCs should be able to:
+
+- Enter workplaces.
+- Leave buildings.
+- Sit at appropriate locations.
+- Stand at counters.
+- Use desks.
+- Visit restaurants.
+- Interact with shops.
+- Use suitable public facilities.
+- Return to residential buildings.
+
+Use existing entrances, collision and interaction systems.
+
+Do not make NPCs walk through walls or appear inside inaccessible rooms.
+
+8. ECONOMY AND DAILY ACTIVITIES
+
+Connect NPC activities with existing businesses and economy systems where supported.
+
+Examples:
+
+- Buying food.
+- Shopping.
+- Visiting restaurants.
+- Using transport.
+- Paying for suitable services.
+- Working at businesses.
+
+Avoid generating fake financial transactions.
+
+Only update persistent economy records when a genuine supported transaction occurs.
+
+9. NPC SIMULATION AT SCALE
+
+The 600,000 NPC population must not require 600,000 active 3D characters.
+
+Use multiple simulation levels.
+
+Nearby NPCs
+
+- Full character models.
+- Detailed animations.
+- Navigation.
+- Building interactions.
+- Local activity simulation.
+
+Medium-distance NPCs
+
+- Simplified movement.
+- Reduced animation updates.
+- Basic activity transitions.
+
+Distant NPCs
+
+- Schedule-based state updates.
+- Compact activity records.
+- Statistical travel simulation.
+
+Outside the active area
+
+- Persistent routine states.
+- Efficient time-based updates.
+- No unnecessary rendering.
+
+Keep important named NPCs on their appropriate detailed simulation path.
+
+10. SCHEDULE AND ACTIVITY CONSISTENCY
+
+Prevent unrealistic behaviour.
+
+NPCs must not:
+
+- Work at two locations simultaneously.
+- Occupy multiple unrelated activities at once.
+- Enter buildings without valid access.
+- Travel to invalid coordinates.
+- Remain stuck indefinitely.
+- Repeatedly teleport between destinations.
+- Ignore their assigned work shifts without a valid reason.
+
+Create recovery behaviour for failed navigation and unavailable activities.
+
+11. PERSISTENCE
+
+Save important NPC simulation information:
+
+- Current activity.
+- Current location.
+- Assigned home.
+- Assigned workplace.
+- Schedule reference.
+- Relevant activity progress.
+- Last simulation update.
+
+Use compact records and the existing save architecture.
+
+Avoid saving every animation frame or unnecessary temporary state.
+
+Preserve existing player saves and named NPC identities.
+
+12. TESTING
+
+Test:
+
+1. Different daily schedules.
+2. Morning and evening routines.
+3. Work arrival and departure.
+4. Profession-specific activities.
+5. Home and workplace assignments.
+6. Building entry and exit.
+7. Road and public transport integration.
+8. Shop and restaurant activities.
+9. NPC schedule conflicts.
+10. Navigation failure recovery.
+11. World clock integration.
+12. NPC state persistence.
+13. Background simulation.
+14. Population performance at scale.
+15. Desktop and mobile compatibility.
+
+Test representative NPCs from every profession category and verify that background simulation works without rendering the entire population.
+
+STRICT DEVELOPMENT RULES
+
+- Preserve all working features from Phases 1–37.
+- Do not delete unrelated files.
+- Do not replace existing story characters.
+- Do not generate unnecessary high-poly models.
+- Do not continuously simulate every NPC at full detail.
+- Do not invent workplaces or building interiors.
+- Do not begin advanced social intelligence yet; that belongs to Phase 39.
+- Do not perform Firebase administration or deployment operations.
+- Maintain the existing Three.js architecture.
+- Report actual implementation results and limitations.
+
+FINAL ACCEPTANCE CONDITION
+
+UrbanVerse must contain a functioning daily-life simulation in which NPCs have believable occupations, homes, workplaces, schedules and activities.
+
+Provide a completion report showing:
+
+- Number of NPC schedules created.
+- Profession categories implemented.
+- Home and workplace assignment coverage.
+- Activities successfully simulated.
+- Building interaction results.
+- Transport integration results.
+- Background simulation performance.
+- Memory and frame-time measurements.
+- Automated test results.
+- Remaining limitations.
+
+Complete and test Phase 38 before starting Phase 39.URBANVERSE — PHASE 39
+
+COMPLETE NPC SOCIAL INTERACTION AND BEHAVIOUR
+
+PRIMARY OBJECTIVE
+
+Develop a realistic NPC social interaction and behaviour system for UrbanVerse.
+
+NPCs should have individual personalities, social relationships, communication patterns, emotional states and context-aware reactions.
+
+Integrate this system with the character identities from Phase 36, population from Phase 37 and daily routines from Phase 38.
+
+1. INSPECT EXISTING SYSTEMS
+
+Before implementation:
+
+- Inspect NPC identity and personality records.
+- Inspect the 600,000 NPC population architecture.
+- Inspect daily schedules and occupation simulation.
+- Inspect existing dialogue and interaction systems.
+- Inspect Phoenix Carter, Celeste Morgan and established story characters.
+- Review existing NPC navigation and animation systems.
+
+Preserve all working features from Phases 1–38.
+
+2. INDIVIDUAL NPC PERSONALITIES
+
+Give NPCs distinguishable personality attributes.
+
+Include:
+
+- Friendly.
+- Quiet.
+- Social.
+- Reserved.
+- Curious.
+- Confident.
+- Helpful.
+- Serious.
+- Patient.
+- Impatient.
+- Professional.
+- Humorous.
+
+Use combinations of traits instead of assigning one personality label to every NPC.
+
+Personality should influence dialogue, reactions and social preferences.
+
+Avoid stereotyped or repetitive behaviour.
+
+3. SOCIAL RELATIONSHIP SYSTEM
+
+Create persistent relationships between relevant NPCs.
+
+Include:
+
+- Family members.
+- Friends.
+- Colleagues.
+- Neighbours.
+- Business partners.
+- Acquaintances.
+- Professional contacts.
+
+Each relationship should have:
+
+- Unique relationship references.
+- Relationship category.
+- Familiarity level.
+- Trust level where appropriate.
+- Interaction history.
+- Relationship changes.
+
+Avoid creating a separate detailed relationship record between every possible pair of 600,000 NPCs.
+
+Use sparse relationship storage and create detailed records only when meaningful.
+
+4. NPC-TO-NPC INTERACTIONS
+
+Implement natural interactions such as:
+
+- Greeting.
+- Talking.
+- Casual conversations.
+- Asking questions.
+- Giving directions.
+- Helping someone.
+- Discussing work.
+- Meeting friends.
+- Eating together.
+- Waiting together.
+- Group conversations.
+- Saying goodbye.
+
+Use context-sensitive animations and dialogue.
+
+NPCs should not repeatedly perform identical conversations.
+
+5. NPC-PLAYER INTERACTIONS
+
+NPCs should respond appropriately when the player approaches or interacts with them.
+
+Include:
+
+- Greetings.
+- Conversation.
+- Asking for information.
+- Giving directions.
+- Profession-specific conversations.
+- Service interactions.
+- Contextual responses.
+- Ending conversations naturally.
+
+NPC names should appear only during relevant dialogue or interaction.
+
+Do not add a permanent NPC directory or unnecessary interaction dashboard to the main HUD.
+
+6. CONTEXT-AWARE REACTIONS
+
+NPCs should respond to their surroundings.
+
+Examples:
+
+- Greeting familiar people.
+- Reacting when someone blocks a walkway.
+- Moving around obstacles.
+- Responding to ordinary environmental disturbances.
+- Waiting for crowded areas to clear.
+- Reacting to changes in weather.
+- Responding to nearby public events.
+- Seeking appropriate assistance when needed.
+
+Keep reactions believable and proportionate.
+
+7. CONVERSATION SYSTEM
+
+Build a reusable dialogue system.
+
+Include:
+
+- Conversation topics.
+- Dialogue variations.
+- Profession-specific dialogue.
+- Personality-based responses.
+- Context-aware dialogue.
+- Conversation memory.
+- Dialogue cooldowns.
+- Conversation termination.
+
+Prevent repetitive dialogue loops.
+
+Use existing dialogue infrastructure where possible.
+
+Do not pretend that an external AI service is connected if the project only uses predefined dialogue or local logic.
+
+8. EMOTIONAL AND SOCIAL STATES
+
+Create a lightweight emotional state system.
+
+Possible states:
+
+- Happy.
+- Calm.
+- Worried.
+- Tired.
+- Surprised.
+- Frustrated.
+- Curious.
+- Excited.
+
+States should affect facial expressions, posture, gestures and appropriate dialogue.
+
+Use restrained, believable transitions.
+
+Do not make every NPC constantly change emotional states.
+
+9. GROUP AND COMMUNITY BEHAVIOUR
+
+Support small social groups.
+
+Examples:
+
+- Friends meeting in parks.
+- Families spending time together.
+- Colleagues talking during breaks.
+- Customers waiting in shops.
+- People having conversations in cafés.
+- Tourists exploring attractions.
+- Students interacting in educational areas.
+- Residents gathering in public spaces.
+
+Groups should form and dissolve according to schedules and context.
+
+10. CROWD AND PUBLIC-SPACE BEHAVIOUR
+
+Improve social behaviour in busy locations.
+
+Include:
+
+- Pedestrian awareness.
+- Personal space.
+- Queue formation.
+- Waiting behaviour.
+- Group separation.
+- Crowd movement.
+- Avoiding collisions.
+- Movement around stationary people.
+
+Prevent NPCs from standing inside one another or creating permanently blocked walkways.
+
+11. SOCIAL MEMORY
+
+Maintain useful interaction history.
+
+Remember relevant events such as:
+
+- Previous conversations.
+- Established friendships.
+- Important assistance.
+- Completed service interactions.
+- Significant story events.
+
+Use compact, persistent records.
+
+Do not store every minor interaction indefinitely.
+
+12. STORY CHARACTER INTEGRATION
+
+Preserve existing characters and story continuity.
+
+Ensure:
+
+- Phoenix Carter has appropriate conversations with relevant characters.
+- Celeste Morgan retains her established identity and personality.
+- Existing friends, colleagues and other named characters retain their relationships.
+- Story-related dialogue does not contradict completed missions.
+- Important character relationships remain consistent after loading a save.
+
+Do not rewrite the established campaign.
+
+13. PERFORMANCE AT POPULATION SCALE
+
+Social simulation must support the 600,000 NPC population efficiently.
+
+Use:
+
+- Nearby detailed social interactions.
+- Reduced medium-distance updates.
+- Background relationship and activity states.
+- Event-driven updates.
+- Sparse relationship records.
+- Conversation cooldowns.
+- Simulation LOD.
+- Efficient proximity queries.
+
+Do not calculate every possible social interaction between every NPC.
+
+Do not run continuous AI requests for background characters.
+
+14. TESTING AND VALIDATION
+
+Test:
+
+1. Personality variation.
+2. NPC-to-NPC conversations.
+3. NPC-to-player conversations.
+4. Relationship persistence.
+5. Context-aware reactions.
+6. Facial expressions and gestures.
+7. Group formation and separation.
+8. Crowd movement.
+9. Personal-space handling.
+10. Dialogue variation.
+11. Social memory.
+12. Named character continuity.
+13. Save and reload consistency.
+14. Background simulation performance.
+15. Desktop and mobile compatibility.
+
+Test representative scenarios across cities, towns, workplaces, beaches, parks and transport facilities.
+
+STRICT DEVELOPMENT RULES
+
+- Preserve all working features from Phases 1–38.
+- Do not delete unrelated files.
+- Do not replace established story characters.
+- Do not generate unnecessary high-poly models.
+- Do not create an enormous all-to-all relationship database.
+- Do not run expensive AI processing for every NPC.
+- Do not add unnecessary dashboards to the main gameplay screen.
+- Do not begin the advanced NPC intelligence and navigation stage yet.
+- Do not perform Firebase administration or deployment operations.
+- Maintain the existing Three.js architecture.
+- Report actual implementation and test results.
+
+FINAL ACCEPTANCE CONDITION
+
+NPCs must demonstrate believable personalities, conversations, relationships, contextual reactions and community behaviour.
+
+Provide a completion report showing:
+
+- Personality system coverage.
+- Social interaction types implemented.
+- Relationship records created.
+- Dialogue variations.
+- Group and crowd behaviour results.
+- Social memory persistence.
+- Performance measurements.
+- Test results.
+- Remaining limitations.
+
+Complete and test Phase 39 before starting Phase 40.URBANVERSE — PHASE 40
+
+COMPLETE NPC INTELLIGENCE, NAVIGATION AND LOD
+
+PRIMARY OBJECTIVE
+
+Develop a unified NPC intelligence and navigation system capable of managing the 600,000 NPC population across UrbanVerse.
+
+NPCs must navigate intelligently, make context-aware decisions, avoid obstacles, respond to changing conditions and maintain believable behaviour.
+
+Integrate Phases 36–39 without breaking their existing systems.
+
+1. INSPECT EXISTING SYSTEMS
+
+Before implementation:
+
+- Inspect the NPC character and identity system.
+- Inspect the 600,000 NPC population records.
+- Inspect daily routines and occupation simulation.
+- Inspect social relationships and interactions.
+- Inspect the road, street and pedestrian networks from Phases 28–35.
+- Inspect existing navigation, collision and animation systems.
+- Identify performance bottlenecks.
+
+Preserve all working features from Phases 1–39.
+
+2. NPC DECISION-MAKING SYSTEM
+
+Create a context-aware decision system.
+
+NPC decisions should consider:
+
+- Current activity.
+- Daily schedule.
+- Profession.
+- Current location.
+- Destination.
+- Nearby people.
+- Available routes.
+- Environmental conditions.
+- Social relationships.
+- Current simulation state.
+
+Support decisions such as:
+
+- Continue current activity.
+- Travel to work.
+- Visit a shop.
+- Meet a friend.
+- Take a break.
+- Return home.
+- Find an alternative route.
+- Wait when a path is temporarily blocked.
+
+Use a lightweight state machine, behaviour tree or compatible architecture.
+
+Avoid unnecessary complex AI processing.
+
+3. INTELLIGENT PEDESTRIAN NAVIGATION
+
+Improve pedestrian navigation throughout the world.
+
+Include:
+
+- Sidewalk navigation.
+- Pedestrian crossings.
+- Footpaths.
+- Public squares.
+- Parks.
+- Building entrances.
+- Indoor navigation where supported.
+- Stairs and accessible routes.
+- Bridges and pedestrian connections.
+- Safe route transitions.
+
+NPCs must use valid navigation paths rather than moving directly through buildings or obstacles.
+
+4. DYNAMIC PATHFINDING
+
+Create efficient pathfinding.
+
+Support:
+
+- Destination selection.
+- Route calculation.
+- Route following.
+- Obstacle detection.
+- Route recalculation.
+- Temporary waiting.
+- Alternative routes.
+- Navigation recovery.
+
+Use existing roads and transport connections.
+
+Use spatial indexing and hierarchical pathfinding where appropriate.
+
+Do not recalculate every NPC's complete route every frame.
+
+5. VEHICLE AND PUBLIC TRANSPORT AWARENESS
+
+Connect NPC navigation with existing transportation systems.
+
+NPCs should:
+
+- Recognise suitable bus stops.
+- Reach transport stations.
+- Wait for available transport.
+- Board and exit supported vehicles.
+- Use pedestrian crossings.
+- Avoid moving traffic.
+- Reach appropriate destinations.
+
+Do not create fake transport vehicles or unsupported services.
+
+6. OBSTACLE AVOIDANCE AND COLLISION AWARENESS
+
+NPCs must respond to:
+
+- Other pedestrians.
+- Stationary people.
+- Buildings.
+- Walls.
+- Vehicles.
+- Road barriers.
+- Furniture.
+- Terrain obstacles.
+- Temporary path blockages.
+
+Include:
+
+- Local obstacle avoidance.
+- Collision prevention.
+- Personal-space awareness.
+- Crowd navigation.
+- Recovery from stuck states.
+
+Avoid excessive movement jitter and unnatural sudden turns.
+
+7. ADAPTIVE NPC INTELLIGENCE
+
+NPCs should adapt to ordinary changes in the world.
+
+Examples:
+
+- A blocked sidewalk causes a route adjustment.
+- A closed workplace causes a suitable alternative activity.
+- A missed transport connection causes waiting or another route.
+- Crowded public areas cause slower movement or an alternative path.
+- Weather changes influence suitable outdoor activities.
+- A nearby familiar person can trigger an appropriate social interaction.
+
+Ensure decisions remain consistent with the NPC's schedule and personality.
+
+8. WORLD-WIDE NAVIGATION
+
+Support navigation across all 17 locations:
+
+1. Vice Bay City.
+2. Metrovale City.
+3. Sunridge Hills.
+4. Ironridge Industrial Zone.
+5. Paradise Beach.
+6. Evergreen Forest.
+7. Frostpeak Mountains.
+8. Zenith Lake.
+9. Riverview Town.
+10. UrbanVerse International Airport.
+11. Westridge Cliffs.
+12. Oceanview Bay.
+13. Silver Sands Beach.
+14. Dreamland Entertainment.
+15. Greenfield Farms.
+16. Port Royale Harbor.
+17. Eastern Frontier.
+
+NPCs should only travel between locations when a valid transport or pedestrian connection exists.
+
+Use actual world geography and established transport routes.
+
+9. NAVIGATION LOD
+
+Create multiple navigation detail levels.
+
+Nearby NPCs
+
+- Full navigation.
+- Detailed obstacle avoidance.
+- Local collision awareness.
+- Real-time route following.
+
+Medium-distance NPCs
+
+- Simplified navigation.
+- Reduced path updates.
+- Basic obstacle handling.
+
+Far-distance NPCs
+
+- Destination and schedule-based simulation.
+- Simplified travel-state updates.
+- No unnecessary detailed pathfinding.
+
+Outside the active area
+
+- Persistent destination and activity records.
+- Background progression.
+- No continuous 3D movement calculations.
+
+10. INTELLIGENCE AND SOCIAL INTEGRATION
+
+Connect the decision system to Phase 39.
+
+NPCs should be able to:
+
+- Recognise relevant familiar NPCs.
+- Decide when to begin or end conversations.
+- Avoid interrupting inappropriate activities.
+- Move toward suitable social locations.
+- Respond to nearby community events.
+- Maintain existing relationship information.
+
+Keep social decisions event-driven and efficient.
+
+11. STUCK NPC RECOVERY
+
+Create a reliable recovery system.
+
+Detect:
+
+- NPCs unable to reach destinations.
+- Invalid navigation nodes.
+- Blocked building entrances.
+- Repeated collision.
+- Excessive waiting.
+- Invalid coordinates.
+- Failed transport transitions.
+
+Recovery should attempt:
+
+1. Recalculate the route.
+2. Select an alternative valid path.
+3. Wait for a temporary obstacle to clear.
+4. Select a suitable alternative activity if necessary.
+5. Record persistent failures for debugging.
+
+Do not silently teleport NPCs through obstacles.
+
+12. LARGE-SCALE PERFORMANCE ARCHITECTURE
+
+Optimise the complete population system.
+
+Use:
+
+- Spatial partitioning.
+- Hierarchical pathfinding.
+- Navigation graph caching.
+- Event-driven decisions.
+- Simulation time slicing.
+- NPC update budgets.
+- Navigation LOD.
+- Animation LOD.
+- Object pooling.
+- Shared resources.
+- Efficient background simulation.
+
+Use worker-based processing only where compatible with the existing architecture.
+
+Avoid creating unnecessary workers or duplicating large world datasets.
+
+13. DEBUGGING AND MONITORING
+
+Create developer-only diagnostic tools for:
+
+- Active NPC count.
+- Total population records.
+- Navigation requests.
+- Failed routes.
+- Stuck NPC count.
+- Average pathfinding time.
+- NPC update time.
+- LOD distribution.
+- Memory usage.
+- Simulation errors.
+
+These diagnostics must not appear in the normal player-facing HUD.
+
+14. COMPREHENSIVE TESTING
+
+Test:
+
+1. Pedestrian navigation.
+2. Road and sidewalk connectivity.
+3. Indoor and outdoor transitions.
+4. Obstacle avoidance.
+5. Collision prevention.
+6. Dynamic path recalculation.
+7. Public transport integration.
+8. Cross-location travel.
+9. NPC decision consistency.
+10. Social interaction integration.
+11. Stuck NPC recovery.
+12. Navigation LOD transitions.
+13. Background simulation.
+14. Large-population stress tests.
+15. Desktop and mobile performance.
+
+Use reproducible test scenarios and record actual measurements.
+
+STRICT DEVELOPMENT RULES
+
+- Preserve all working features from Phases 1–39.
+- Do not delete unrelated files.
+- Do not replace established named characters.
+- Do not simulate all 600,000 NPCs at full detail.
+- Do not run expensive pathfinding every frame.
+- Do not teleport NPCs as a substitute for navigation.
+- Do not create fake transport connections.
+- Do not add unnecessary player-facing dashboards.
+- Do not perform Firebase administration or deployment operations.
+- Maintain the existing Three.js architecture.
+- Report actual implementation results and limitations.
+
+FINAL ACCEPTANCE CONDITION
+
+UrbanVerse must have a unified, scalable NPC intelligence system with reliable navigation, obstacle avoidance, adaptive decisions and multiple simulation detail levels.
+
+Provide a completion report showing:
+
+- Navigation systems implemented.
+- Decision-making capabilities.
+- Transport integration.
+- Cross-location navigation results.
+- Stuck NPC recovery results.
+- Active and background NPC counts.
+- Pathfinding performance.
+- Memory usage.
+- Desktop and mobile test results.
+- Remaining limitations.
+
+Complete and test Phase 40 before starting Phase 41.
