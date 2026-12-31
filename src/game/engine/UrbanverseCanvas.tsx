@@ -102,6 +102,18 @@ import {
   getStage5ShopContainingPoint,
 } from '../world/stage5BuildingsAndShops';
 import {
+  BAYVIEW_FOUNTAIN_POS,
+  STAGE6_LAMP_COORDS,
+  buildStage6NatureAndStreetDetail,
+} from '../world/stage6NatureAndStreetDetail';
+import {
+  STAGE7_RAIN_ROAD_METALNESS,
+  STAGE7_RAIN_ROAD_ROUGHNESS,
+  createStreetLampGroundPools,
+  shouldPlayDaytimeBirds,
+  skipAheadTimeOfDay,
+} from '../world/stage7DayNightWeatherSound';
+import {
   computeBrakeLightState,
   computeShopEmissiveIntensity,
   computeTrafficSignalGlowState,
@@ -572,6 +584,10 @@ export const UrbanverseCanvas: React.FC = () => {
     const stage3Crowd = buildStage3LivingCrowd(scene);
     const stage5World = buildStage5BuildingsAndShops(maxAniso);
     scene.add(stage5World.group);
+    const stage6Nature = buildStage6NatureAndStreetDetail(maxAniso, isSoftwareGl);
+    scene.add(stage6Nature.group);
+    const stage7LampPools = createStreetLampGroundPools(STAGE6_LAMP_COORDS);
+    scene.add(stage7LampPools.group);
     if (npcSystem.megaPopulation) {
       npcSystem.megaPopulation.simulation.importPersistentDeltas(useGameStore.getState().megaNpcDeltas);
     }
@@ -912,6 +928,30 @@ export const UrbanverseCanvas: React.FC = () => {
       if (e.code === 'F3') {
         e.preventDefault();
         store.togglePhysicsDebug();
+        return;
+      }
+
+      if (
+        e.code === 'KeyM' &&
+        !(e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement)
+      ) {
+        e.preventDefault();
+        store.toggleAudioMute();
+        soundEngine.setMuted(useGameStore.getState().audioMuted);
+        return;
+      }
+
+      if (
+        e.code === 'KeyT' &&
+        store.screen === 'playing' &&
+        !(e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement)
+      ) {
+        e.preventDefault();
+        const nextHour = skipAheadTimeOfDay(liveTimeOfDay);
+        liveTimeOfDay = nextHour;
+        lastSyncedStoreHour = nextHour;
+        timeSyncTimer = 0;
+        useGameStore.getState().setTimeOfDay(nextHour);
         return;
       }
 
@@ -1458,8 +1498,17 @@ export const UrbanverseCanvas: React.FC = () => {
 
       const nightFactor = lightingFrame.nightFactor;
 
-      viceBay.roadMaterial.roughness = blendedWeather.roadRoughness;
-      viceBay.roadMaterial.metalness = blendedWeather.roadMetalness;
+      const isRainingNow =
+        store.weather === 'rain' ||
+        store.weather === 'heavy_rain' ||
+        store.weather === 'storm' ||
+        weatherFrame.rainIntensity > 0.15;
+      viceBay.roadMaterial.roughness = isRainingNow
+        ? STAGE7_RAIN_ROAD_ROUGHNESS
+        : blendedWeather.roadRoughness;
+      viceBay.roadMaterial.metalness = isRainingNow
+        ? STAGE7_RAIN_ROAD_METALNESS
+        : blendedWeather.roadMetalness;
       const surfaceWetness = weatherFrame.surfaceWetness;
       terrainChunkManager.setWeatherWetness(surfaceWetness);
       environmentDetails.applyWeatherWetness(surfaceWetness);
@@ -1521,8 +1570,10 @@ export const UrbanverseCanvas: React.FC = () => {
       );
       viceBay.streetLightBulbs.emissiveIntensity = Math.max(
         lightingFrame.nightTargets.streetlightsEmissive,
-        lampOnFactor * 1.15
+        lampOnFactor * 1.45
       );
+      stage6Nature.setLampGlowFactor(lampOnFactor);
+      stage7LampPools.setIntensity(lampOnFactor);
 
       const winGlow = lightingFrame.nightTargets.buildingWindowsEmissive;
       for (const wMat of viceBay.windowMaterials) {
@@ -1676,12 +1727,23 @@ export const UrbanverseCanvas: React.FC = () => {
             weatherAudioTargets.rainSurfaceMode
           );
         }
-        if (weatherAudioTargets.windVolume >= 0.12) {
+        if (weatherAudioTargets.windVolume >= 0.08) {
           soundEngine.playWindAmbiencePulse(
-            weatherAudioTargets.windVolume,
+            Math.max(0.16, weatherAudioTargets.windVolume),
             weatherAudioTargets.windBiomeMode
           );
+        } else {
+          // Gentle coastal breeze ambient bed
+          soundEngine.playWindAmbiencePulse(0.16, 'coastal');
         }
+        if (shouldPlayDaytimeBirds(nightFactor, latestWeatherFrame.rainIntensity)) {
+          soundEngine.playDaytimeBirdChirp();
+        }
+        const fountainDistM = Math.hypot(
+          atmoWorldX - BAYVIEW_FOUNTAIN_POS.x,
+          atmoWorldZ - BAYVIEW_FOUNTAIN_POS.z
+        );
+        soundEngine.playFountainAmbiencePulse(fountainDistM);
         if (weatherAudioTargets.thunderVolume >= 0.15) {
           const stormDiag = evaluateActiveStormCell(
             atmoWorldX,
@@ -2091,6 +2153,7 @@ export const UrbanverseCanvas: React.FC = () => {
           elapsed
         );
         stage3Crowd.update(dt, elapsed, playerWorldX, playerWorldZ);
+        stage6Nature.update(elapsed, dt, 1.0);
         npcEcosystem.stepFrame({
           dtSec: dt,
           gameHour: activeHour,
@@ -2299,9 +2362,10 @@ export const UrbanverseCanvas: React.FC = () => {
           sim.walkToggleActive = !sim.walkToggleActive;
         }
         if (inputHub.consumeJustPressed('KeyT')) {
-          const nextW = globalWeatherManager.getNextWeather(store.weather, true);
-          globalWeatherManager.resetCycleTimer();
-          store.setWeather(nextW);
+          liveTimeOfDay = skipAheadTimeOfDay(liveTimeOfDay);
+          lastSyncedStoreHour = liveTimeOfDay;
+          timeSyncTimer = 0;
+          store.setTimeOfDay(liveTimeOfDay);
         }
         sim.interactAnimTimer = Math.max(0, sim.interactAnimTimer - dt);
         sim.reachingTimer = Math.max(0, sim.reachingTimer - dt);
@@ -2310,9 +2374,11 @@ export const UrbanverseCanvas: React.FC = () => {
         sim.vehicleEntryAnimTimer = Math.max(0, sim.vehicleEntryAnimTimer - dt);
         sim.vehicleExitAnimTimer = Math.max(0, sim.vehicleExitAnimTimer - dt);
 
+        const autoHeadlightsOn = nightFactor > 0.22 || weatherParams.rainStreakCount > 0;
+        const headlightsActive = store.headlightsOn || autoHeadlightsOn;
         const showHeadlightCones =
-          store.headlightsOn && (nightFactor > 0.25 || weatherParams.rainStreakCount > 0);
-        sportsCar.headlightMat.emissiveIntensity = store.headlightsOn ? 1.45 : 0.08;
+          headlightsActive && (nightFactor > 0.2 || weatherParams.rainStreakCount > 0);
+        sportsCar.headlightMat.emissiveIntensity = headlightsActive ? 1.85 : 0.08;
         sportsCar.headlightBeamLeft.visible = showHeadlightCones;
         sportsCar.headlightBeamRight.visible = showHeadlightCones;
 
@@ -4350,7 +4416,7 @@ export const UrbanverseCanvas: React.FC = () => {
               ? buildingAccess.message.replace(/\s*\(Accessible Interior\)/i, '')
               : null,
             safetyAlertLevel: currentSafetyAlert,
-            timeOfDay: activeHour,
+            timeOfDay: store.screen === 'startup' ? activeHour : liveTimeOfDay,
             physicsTelemetry,
             worldDiagnostics: {
               targetLandAreaKm2: ISLAND_GEOGRAPHY_AUDIT.targetLandAreaKm2,
@@ -4464,6 +4530,29 @@ export const UrbanverseCanvas: React.FC = () => {
           houseCount: stage5World.houseCount,
           hasSchool: stage5World.hasSchool,
           hasSportsCentre: stage5World.hasSportsCentre,
+        },
+        stage6Nature: {
+          treeCount: stage6Nature.treeCount,
+          treeShapes: stage6Nature.treeShapes,
+          grassBladeCount: stage6Nature.grassBladeCount,
+          flowerCount: stage6Nature.flowerCount,
+          streetPropCount: stage6Nature.streetPropCount,
+          fountainPosition: stage6Nature.fountainPosition,
+        },
+        stage7: {
+          hour: Number(liveTimeOfDay.toFixed(2)),
+          weather: useGameStore.getState().weather,
+          nightFactor: Number(latestLightingFrame.nightFactor.toFixed(3)),
+          sunsetFactor: Number(latestLightingFrame.sunsetFactor.toFixed(3)),
+          sunColorHex: `#${sunLight.color.getHexString()}`,
+          targetSunColorHex: `#${latestLightingFrame.sunColorHex.toString(16).padStart(6, '0')}`,
+          roadRoughness: Number(viceBay.roadMaterial.roughness.toFixed(3)),
+          roadMetalness: Number(viceBay.roadMaterial.metalness.toFixed(3)),
+          lampPoolCount: stage7LampPools.poolCount,
+          lampPoolIntensity: Number(stage7LampPools.getIntensity().toFixed(3)),
+          rainVisible: rainInst.visible,
+          rainCount: rainInst.count,
+          audioMuted: useGameStore.getState().audioMuted,
         },
         phase41Environment: environmentDetails.getStats(),
         phase42Showcase: {
@@ -4799,6 +4888,8 @@ export const UrbanverseCanvas: React.FC = () => {
       npcSystem.dispose(scene);
       stage3Crowd.dispose();
       stage5World.dispose();
+      stage6Nature.dispose();
+      stage7LampPools.dispose();
       livingCity.dispose(scene);
       animalManager.dispose(scene);
       policeManager.dispose(scene);

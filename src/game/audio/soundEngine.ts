@@ -62,6 +62,10 @@ class SoundEngine {
     this.isMuted = muted;
   }
 
+  public isAudioMuted(): boolean {
+    return this.isMuted;
+  }
+
   public playFootstep(sprinting = false) {
     const ctx = this.ensureContext();
     if (!ctx) return;
@@ -625,6 +629,63 @@ class SoundEngine {
     filter.connect(gain);
     gain.connect(ctx.destination);
     noise.start(now);
+  }
+
+  public playFountainAmbiencePulse(distanceM: number): number {
+    const maxDist = 36;
+    const atten = Math.max(0, 1 - Math.max(0, distanceM) / maxDist);
+    const vol = Math.min(0.055, 0.052 * atten * atten);
+    if (vol < 0.0025 || !this.canTriggerVehicleAudio('ambient_fountain', 480)) return vol;
+    const ctx = this.ensureContext();
+    if (!ctx) return vol;
+    const now = ctx.currentTime;
+    const bufferSize = Math.floor(ctx.sampleRate * 0.52);
+    const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+    const data = buffer.getChannelData(0);
+    for (let i = 0; i < bufferSize; i++) {
+      data[i] = Math.random() * 2 - 1;
+    }
+    const noise = ctx.createBufferSource();
+    noise.buffer = buffer;
+    const filter = ctx.createBiquadFilter();
+    filter.type = 'bandpass';
+    filter.frequency.setValueAtTime(1680 + Math.random() * 340, now);
+    filter.Q.value = 0.72;
+    const gain = ctx.createGain();
+    gain.gain.setValueAtTime(0.0005, now);
+    gain.gain.linearRampToValueAtTime(vol, now + 0.14);
+    gain.gain.linearRampToValueAtTime(0.0005, now + 0.5);
+    noise.connect(filter);
+    filter.connect(gain);
+    gain.connect(ctx.destination);
+    noise.start(now);
+    return vol;
+  }
+
+  public playDaytimeBirdChirp(): boolean {
+    if (!this.canTriggerVehicleAudio('ambient_bird', 3200 + Math.random() * 2600)) return false;
+    const ctx = this.ensureContext();
+    if (!ctx) return false;
+    const now = ctx.currentTime;
+    const notes = 2 + (Math.random() > 0.55 ? 1 : 0);
+    for (let i = 0; i < notes; i++) {
+      const start = now + i * 0.11;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      const base = 1850 + Math.random() * 900;
+      osc.frequency.setValueAtTime(base, start);
+      osc.frequency.exponentialRampToValueAtTime(base * 1.28, start + 0.06);
+      osc.frequency.exponentialRampToValueAtTime(base * 0.92, start + 0.1);
+      gain.gain.setValueAtTime(0.0004, start);
+      gain.gain.linearRampToValueAtTime(0.022, start + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0004, start + 0.105);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(start);
+      osc.stop(start + 0.11);
+    }
+    return true;
   }
 }
 

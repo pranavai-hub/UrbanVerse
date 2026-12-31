@@ -718,47 +718,47 @@ export function computeGlobalLightingFrame(params: {
     z: azimuthZ / len,
   };
 
-  // Stage 1 grounded sunlight calibration: warm sun #ffdcae (~2.4) shifting toward orange #ff8a4a at sunset
+  // Stage 1 grounded sunlight calibration: warm sun #ffdcae (~2.4) shifting to orange #ff8a4a at sunset
   const afternoonWarmth = period === 'afternoon' ? 0.25 : 0;
   let sunColorHex = lerpHexColor(0xffdcae, 0xffd2a0, afternoonWarmth);
   sunColorHex = lerpHexColor(sunColorHex, 0xffdcae, morningWarmth * 0.85);
-  sunColorHex = lerpHexColor(sunColorHex, 0xff8a4a, sunsetFactor * 0.92);
+  sunColorHex = lerpHexColor(sunColorHex, 0xff8a4a, Math.min(1, sunsetFactor * 1.15));
   sunColorHex = lerpHexColor(sunColorHex, 0xcbd5e1, cloud * 0.45 + rain * 0.2);
-  sunColorHex = lerpHexColor(sunColorHex, 0x7c93b8, nightFactor);
+  sunColorHex = lerpHexColor(sunColorHex, 0x7c93b8, nightFactor * Math.max(0, 1 - sunsetFactor * 0.92));
 
   // Weather attenuation reduces direct sun smoothly without jarring snaps
   const weatherSunAtten = Math.max(0.24, 1 - cloud * 0.48 - rain * 0.22 - fog * 0.12);
-  const baseSun = lerpNumber(0.18, 2.48, dayFactor);
+  const baseSun = lerpNumber(0.28, 2.48, dayFactor);
   const sunIntensity = Math.min(2.6, baseSun * weatherSunAtten + lightning * 1.25);
 
   // Stage 1 weak hemisphere sky/ground bounce: sky #a9c8f5, ground #5d5136, intensity ~0.34
   let hemiSkyColorHex = lerpHexColor(0xa9c8f5, 0x8ea1b8, cloud * 0.65 + fog * 0.2);
-  hemiSkyColorHex = lerpHexColor(hemiSkyColorHex, 0xffcfa3, sunsetFactor * 0.55);
-  hemiSkyColorHex = lerpHexColor(hemiSkyColorHex, 0x1a2740, nightFactor);
+  hemiSkyColorHex = lerpHexColor(hemiSkyColorHex, 0xffa86e, sunsetFactor * 0.68);
+  hemiSkyColorHex = lerpHexColor(hemiSkyColorHex, 0x2c426b, nightFactor);
 
   let hemiGroundColorHex = lerpHexColor(0x5d5136, 0x3b382f, cloud * 0.45);
-  hemiGroundColorHex = lerpHexColor(hemiGroundColorHex, 0x452c1e, sunsetFactor * 0.45);
-  hemiGroundColorHex = lerpHexColor(hemiGroundColorHex, 0x0a101d, nightFactor);
+  hemiGroundColorHex = lerpHexColor(hemiGroundColorHex, 0x5c341d, sunsetFactor * 0.5);
+  hemiGroundColorHex = lerpHexColor(hemiGroundColorHex, 0x1b1e28, nightFactor);
 
   const weatherHemiMult = Math.max(0.68, 1 - rain * 0.18 - cloud * 0.12);
   let hemiIntensity =
-    lerpNumber(0.18, 0.34 * weatherHemiMult, 1 - nightFactor) + lightning * 0.28;
+    lerpNumber(0.32, 0.34 * weatherHemiMult, 1 - nightFactor) + lightning * 0.28;
 
   // Shared HDRI IBL environment intensity (grounded reflections, strictly <= 0.79 for PBR audit)
   let environmentIntensity = lerpNumber(
-    0.16,
+    0.22,
     Math.min(
       0.79,
-      lerpNumber(0.72, 0.52, sunsetFactor) *
+      lerpNumber(0.72, 0.56, sunsetFactor) *
         Math.max(0.58, 1 - cloud * 0.3 - rain * 0.14)
     ),
     1 - nightFactor
   );
 
-  // Stage 1 ACES filmic exposure (~0.8 outdoor daylight)
+  // Stage 1 ACES filmic exposure (~0.8 outdoor daylight, dark-but-readable 0.80 at night)
   let exposure =
     lerpNumber(
-      0.74,
+      0.8,
       lerpNumber(0.8, 0.76, cloud * 0.4 + rain * 0.35),
       1 - nightFactor
     ) +
@@ -783,15 +783,15 @@ export function computeGlobalLightingFrame(params: {
             ? 'morning_golden'
             : 'day_clear';
 
-  const lampOnFactor = Math.max(nightFactor, rain > 0.1 ? 0.52 : cloud > 0.72 ? 0.25 : 0);
+  const lampOnFactor = Math.max(nightFactor, rain > 0.1 ? 0.55 : cloud > 0.72 ? 0.25 : 0);
   const nightTargets: NightIlluminationTargets = {
-    streetlightsEmissive: Number((0.04 + lampOnFactor * 1.32).toFixed(3)),
-    buildingWindowsEmissive: Number((nightFactor * 0.42).toFixed(3)),
-    shopsBusinessesEmissive: Number((0.14 + nightFactor * 0.68).toFixed(3)),
-    vehicleLightsFactor: Number(Math.max(nightFactor, rain > 0.15 ? 0.65 : 0).toFixed(3)),
-    airportHarbourEmissive: Number((0.22 + lampOnFactor * 0.88).toFixed(3)),
-    parksPublicEmissive: Number((0.05 + nightFactor * 0.78).toFixed(3)),
-    visibleInteriorsFactor: Number((0.15 + nightFactor * 0.65).toFixed(3)),
+    streetlightsEmissive: Number((0.06 + lampOnFactor * 1.65).toFixed(3)),
+    buildingWindowsEmissive: Number((nightFactor * 0.72).toFixed(3)),
+    shopsBusinessesEmissive: Number((0.18 + nightFactor * 0.88).toFixed(3)),
+    vehicleLightsFactor: Number(Math.max(nightFactor, rain > 0.15 ? 0.72 : 0).toFixed(3)),
+    airportHarbourEmissive: Number((0.24 + lampOnFactor * 0.96).toFixed(3)),
+    parksPublicEmissive: Number((0.08 + nightFactor * 0.92).toFixed(3)),
+    visibleInteriorsFactor: Number((0.18 + nightFactor * 0.72).toFixed(3)),
   };
 
   return {

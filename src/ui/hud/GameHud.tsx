@@ -26,6 +26,8 @@ import {
   Sunrise,
   Sunset,
   Users,
+  Volume2,
+  VolumeX,
   Wrench,
   X,
 } from 'lucide-react';
@@ -85,6 +87,8 @@ export const GameHud: React.FC = () => {
   const setAutoTimeCycle = useGameStore((s) => s.setAutoTimeCycle);
   const setWeather = useGameStore((s) => s.setWeather);
   const setAutoWeatherCycle = useGameStore((s) => s.setAutoWeatherCycle);
+  const audioMuted = useGameStore((s) => s.audioMuted);
+  const toggleAudioMute = useGameStore((s) => s.toggleAudioMute);
   const [envMenuOpen, setEnvMenuOpen] = useState(false);
   const [medicalOpen, setMedicalOpen] = useState(false);
   const [phoneOpen, setPhoneOpen] = useState(false);
@@ -580,6 +584,47 @@ export const GameHud: React.FC = () => {
                         ? 'STRM'
                         : weather.slice(0, 4)}
             </span>
+          </button>
+
+          <button
+            type="button"
+            tabIndex={-1}
+            data-testid="hud-rain-toggle-btn"
+            aria-label={weather === 'rain' || weather === 'heavy_rain' || weather === 'storm' ? 'Turn off rain' : 'Turn on rain'}
+            title="Toggle Rain (wet shiny roads)"
+            onClick={(e) => {
+              e.currentTarget.blur();
+              const isRaining = weather === 'rain' || weather === 'heavy_rain' || weather === 'storm';
+              setAutoWeatherCycle(false);
+              setWeather(isRaining ? 'clear' : 'rain');
+            }}
+            className={`flex items-center gap-1 px-2 py-1 rounded-lg border text-[10px] sm:text-[11px] font-semibold cursor-pointer shrink-0 transition-colors ${
+              weather === 'rain' || weather === 'heavy_rain' || weather === 'storm'
+                ? 'bg-sky-500/30 border-sky-400/70 text-sky-100'
+                : 'bg-white/6 hover:bg-white/14 border-white/15 text-slate-200'
+            }`}
+          >
+            <CloudRain className="w-3.5 h-3.5 shrink-0" />
+            <span className="hidden sm:inline">Rain</span>
+          </button>
+
+          <button
+            type="button"
+            tabIndex={-1}
+            data-testid="hud-mute-toggle-btn"
+            aria-label={audioMuted ? 'Unmute audio' : 'Mute audio'}
+            title="Mute / Unmute Sound (M)"
+            onClick={(e) => {
+              e.currentTarget.blur();
+              toggleAudioMute();
+            }}
+            className={`flex items-center justify-center w-7 h-7 rounded-lg border cursor-pointer shrink-0 transition-colors ${
+              audioMuted
+                ? 'bg-rose-500/25 border-rose-400/60 text-rose-200'
+                : 'bg-white/6 hover:bg-white/14 border-white/15 text-slate-200'
+            }`}
+          >
+            {audioMuted ? <VolumeX className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5" />}
           </button>
 
           {showFpsCounter && (

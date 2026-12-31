@@ -64,8 +64,8 @@ export const VICE_BAY_DYNAMIC_CYCLE: WeatherState[] = [
   'cloudy',
 ];
 
-/** Default day-night clock advance rate (~170s per full 24h cycle) */
-export const DEFAULT_DAY_NIGHT_HOURS_PER_SEC = 0.14;
+/** Default day-night clock advance rate (exactly 300 s = 5 minutes per full 24h cycle) */
+export const DEFAULT_DAY_NIGHT_HOURS_PER_SEC = 24 / 300;
 
 /** Safely advances a 24-hour world clock with wrap-around */
 export function advanceTimeOfDay(
@@ -276,7 +276,7 @@ const WEATHER_PRESETS: Record<WeatherState, WeatherAtmosphereParams> = {
     cloudOpacity: 0.9,
     cloudColorHex: 0x475569,
     roadRoughness: 0.22,
-    roadMetalness: 0.1,
+    roadMetalness: 0.25,
     rainStreakCount: 190,
     isSnowPrecipitation: false,
     windStrength: 0.85,
