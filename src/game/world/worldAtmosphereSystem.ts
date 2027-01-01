@@ -891,8 +891,8 @@ export class WorldAtmosphereController {
 
     this.lastStats = {
       locationsConfigured: Object.keys(LOCATION_ATMOSPHERE_PROFILES).length,
-      skyDomeActive: true,
-      skyDomeDrawCalls: starVis > 0.02 ? 2 : 1,
+      skyDomeActive: this.skyMesh.visible,
+      skyDomeDrawCalls: this.skyMesh.visible ? (starVis > 0.02 ? 2 : 1) : 0,
       primaryLocationId: frame.primaryLocationId,
       effectiveVisibilityM: frame.effectiveVisibilityM,
       fogDensity: frame.fogDensity,
@@ -909,6 +909,13 @@ export class WorldAtmosphereController {
     if (len < 1e-5) return;
     this.sunDirVec.set(dir.x / len, dir.y / len, dir.z / len);
     this.skyMat.uniforms.uSunDir.value.copy(this.sunDirVec);
+  }
+
+  public setSkyDomeVisible(visible: boolean): void {
+    if (this.disposed) return;
+    this.skyMesh.visible = visible;
+    this.lastStats.skyDomeActive = visible;
+    this.lastStats.skyDomeDrawCalls = visible ? (this.starPoints.visible ? 2 : 1) : 0;
   }
 
   public getCelestialStats(): CelestialRuntimeStats {

@@ -263,6 +263,18 @@ import {
   WorldAtmosphereController,
   auditWorldAtmospherePhase50,
 } from '../world/worldAtmosphereSystem';
+import { HDRLoader } from 'three/addons/loaders/HDRLoader.js';
+import {
+  POLY_HAVEN_GOLDEN_HOUR_ENV_INTENSITY,
+  POLY_HAVEN_GOLDEN_HOUR_EXPOSURE,
+  POLY_HAVEN_GOLDEN_HOUR_HDRI_ID,
+  POLY_HAVEN_GOLDEN_HOUR_HDRI_URL,
+  POLY_HAVEN_GOLDEN_HOUR_SUN_COLOR_HEX,
+  POLY_HAVEN_GOLDEN_HOUR_SUN_INTENSITY,
+  PolyHavenHdriStats,
+  findSunDirectionInEquirectangularHdr,
+  sampleHorizonColorHexFromHdr,
+} from '../world/polyHavenHdri';
 import { runPhase79WorldIntegrationAudit } from '../world/worldIntegrationAuditPhase79';
 import { runPhase80PhysicsValidation } from '../physics/physicsValidationPhase80';
 import { runPhase81AiAndGameplayValidation } from '../npcs/aiAndGameplayValidationPhase81';
@@ -391,6 +403,131 @@ export const UrbanverseCanvas: React.FC = () => {
     scene.environmentIntensity = 0.78;
 
     const worldAtmosphere = new WorldAtmosphereController(scene);
+    let polyHavenDisposed = false;
+    let goldenHdriActive = false;
+    let goldenHdrTex: THREE.DataTexture | null = null;
+    let goldenEnvRT: THREE.WebGLRenderTarget | null = null;
+    let goldenHorizonColor = 0xd4b292;
+    const goldenSunDir = { x: 0.78, y: 0.28, z: 0.56 };
+    const goldenHdriStats: PolyHavenHdriStats = {
+      assetId: POLY_HAVEN_GOLDEN_HOUR_HDRI_ID,
+      url: POLY_HAVEN_GOLDEN_HOUR_HDRI_URL,
+      loaded: false,
+      width: 0,
+      height: 0,
+      mapping: 'EquirectangularReflectionMapping',
+      exposure: POLY_HAVEN_GOLDEN_HOUR_EXPOSURE,
+      environmentIntensity: POLY_HAVEN_GOLDEN_HOUR_ENV_INTENSITY,
+      sunColorHex: `#${POLY_HAVEN_GOLDEN_HOUR_SUN_COLOR_HEX.toString(16).padStart(6, '0')}`,
+      sunIntensity: POLY_HAVEN_GOLDEN_HOUR_SUN_INTENSITY,
+      sunDirection: null,
+      sunElevationDeg: null,
+      sunAzimuthDeg: null,
+      peakLuminance: null,
+      horizonColorHex: null,
+      error: null,
+    };
+
+    const hdrLoader = new HDRLoader();
+    hdrLoader.setDataType(THREE.FloatType);
+    hdrLoader.setCrossOrigin('anonymous');
+    hdrLoader.load(
+      POLY_HAVEN_GOLDEN_HOUR_HDRI_URL,
+      (loadedTex) => {
+        if (polyHavenDisposed) {
+          loadedTex.dispose();
+          return;
+        }
+        try {
+          loadedTex.mapping = THREE.EquirectangularReflectionMapping;
+          loadedTex.needsUpdate = true;
+
+          const imgData = loadedTex.image as {
+            data: Float32Array;
+            width: number;
+            height: number;
+          };
+          const width = imgData?.width || 0;
+          const height = imgData?.height || 0;
+
+          if (imgData?.data && width > 0 && height > 0) {
+            const detected = findSunDirectionInEquirectangularHdr(
+              imgData.data,
+              width,
+              height,
+              loadedTex.flipY
+            );
+            const safeY = Math.max(0.11, detected.direction.y);
+            const normLen = Math.hypot(detected.direction.x, safeY, detected.direction.z) || 1;
+            goldenSunDir.x = detected.direction.x / normLen;
+            goldenSunDir.y = safeY / normLen;
+            goldenSunDir.z = detected.direction.z / normLen;
+
+            goldenHorizonColor = sampleHorizonColorHexFromHdr(
+              imgData.data,
+              width,
+              height,
+              loadedTex.flipY
+            );
+
+            goldenHdriStats.width = width;
+            goldenHdriStats.height = height;
+            goldenHdriStats.sunDirection = {
+              x: Number(detected.direction.x.toFixed(4)),
+              y: Number(detected.direction.y.toFixed(4)),
+              z: Number(detected.direction.z.toFixed(4)),
+            };
+            goldenHdriStats.sunElevationDeg = Number(detected.elevationDeg.toFixed(2));
+            goldenHdriStats.sunAzimuthDeg = Number(detected.azimuthDeg.toFixed(2));
+            goldenHdriStats.peakLuminance = Number(detected.peakLuminance.toFixed(2));
+            goldenHdriStats.horizonColorHex = `#${goldenHorizonColor.toString(16).padStart(6, '0')}`;
+          }
+
+          const pmrem = new THREE.PMREMGenerator(renderer);
+          pmrem.compileEquirectangularShader();
+          const nextEnvRT = pmrem.fromEquirectangular(loadedTex);
+          pmrem.dispose();
+
+          if (polyHavenDisposed) {
+            nextEnvRT.dispose();
+            loadedTex.dispose();
+            return;
+          }
+
+          goldenHdrTex = loadedTex;
+          goldenEnvRT = nextEnvRT;
+          scene.background = loadedTex;
+          scene.environment = nextEnvRT.texture;
+          scene.environmentIntensity = POLY_HAVEN_GOLDEN_HOUR_ENV_INTENSITY;
+          renderer.toneMapping = THREE.ACESFilmicToneMapping;
+          renderer.toneMappingExposure = POLY_HAVEN_GOLDEN_HOUR_EXPOSURE;
+          sunLight.color.setHex(POLY_HAVEN_GOLDEN_HOUR_SUN_COLOR_HEX);
+          sunLight.intensity = POLY_HAVEN_GOLDEN_HOUR_SUN_INTENSITY;
+          const sunArm = Math.hypot(PHASE1_SUN_OFFSET.x, PHASE1_SUN_OFFSET.y, PHASE1_SUN_OFFSET.z) || 38;
+          sunLight.position.set(
+            sunLight.target.position.x + goldenSunDir.x * sunArm,
+            sunLight.target.position.y + goldenSunDir.y * sunArm,
+            sunLight.target.position.z + goldenSunDir.z * sunArm
+          );
+          hemiLight.color.setHex(0xffe1c2);
+          hemiLight.groundColor.setHex(0x4f4338);
+          hemiLight.intensity = 0.24;
+          if (scene.fog instanceof THREE.Fog || scene.fog instanceof THREE.FogExp2) {
+            scene.fog.color.setHex(goldenHorizonColor);
+          }
+          worldAtmosphere.setSkyDomeVisible(false);
+          goldenHdriActive = true;
+          goldenHdriStats.loaded = true;
+        } catch (err) {
+          loadedTex.dispose();
+          goldenHdriStats.error = err instanceof Error ? err.message : String(err);
+        }
+      },
+      undefined,
+      (err) => {
+        goldenHdriStats.error = err instanceof Error ? err.message : String(err);
+      }
+    );
     const dynamicWeatherEngine = new DynamicWeatherSimulationEngine();
     let currentDualShadowConfig = resolveDualSunShadowConfig(
       'High',
@@ -1703,34 +1840,50 @@ export const UrbanverseCanvas: React.FC = () => {
       });
 
       const colorBlendAlpha = 1 - Math.exp(-3.5 * dt);
-      sunLight.intensity = lightingFrame.sunIntensity;
-      _targetSunColor.setHex(lightingFrame.sunColorHex);
-      sunLight.color.lerp(_targetSunColor, colorBlendAlpha);
-
-      _targetHemiSky.setHex(lightingFrame.hemiSkyColorHex);
-      _targetHemiGround.setHex(lightingFrame.hemiGroundColorHex);
-      hemiLight.color.lerp(_targetHemiSky, colorBlendAlpha);
-      hemiLight.groundColor.lerp(_targetHemiGround, colorBlendAlpha);
-      hemiLight.intensity = Math.max(
-        lightingFrame.hemiIntensity,
-        nightFactor > 0.4 ? 0.34 + weatherFrame.rainIntensity * 0.08 : 0
-      );
-
-      // Lazy cached PMREM reflection bucket switch (day_clear / day_overcast / sunset_golden / night_urban)
-      if (lightingFrame.reflectionBucket !== lastReflectionBucket) {
-        lastReflectionBucket = lightingFrame.reflectionBucket;
-        const nextEnv = reflectionEnvManager.getEnvironmentTexture(lastReflectionBucket);
-        if (nextEnv) {
-          scene.environment = nextEnv;
+      if (goldenHdriActive) {
+        sunLight.intensity = POLY_HAVEN_GOLDEN_HOUR_SUN_INTENSITY;
+        sunLight.color.setHex(POLY_HAVEN_GOLDEN_HOUR_SUN_COLOR_HEX);
+        _targetHemiSky.setHex(0xffe1c2);
+        _targetHemiGround.setHex(0x4f4338);
+        hemiLight.color.lerp(_targetHemiSky, colorBlendAlpha);
+        hemiLight.groundColor.lerp(_targetHemiGround, colorBlendAlpha);
+        hemiLight.intensity = 0.24;
+        scene.environmentIntensity = POLY_HAVEN_GOLDEN_HOUR_ENV_INTENSITY;
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure = POLY_HAVEN_GOLDEN_HOUR_EXPOSURE;
+        if (scene.fog instanceof THREE.Fog || scene.fog instanceof THREE.FogExp2) {
+          scene.fog.color.setHex(goldenHorizonColor);
         }
-      }
-      scene.environmentIntensity = THREE.MathUtils.lerp(
-        scene.environmentIntensity,
-        lightingFrame.environmentIntensity,
-        colorBlendAlpha
-      );
+      } else {
+        sunLight.intensity = lightingFrame.sunIntensity;
+        _targetSunColor.setHex(lightingFrame.sunColorHex);
+        sunLight.color.lerp(_targetSunColor, colorBlendAlpha);
 
-      renderer.toneMappingExposure = lightingFrame.exposure;
+        _targetHemiSky.setHex(lightingFrame.hemiSkyColorHex);
+        _targetHemiGround.setHex(lightingFrame.hemiGroundColorHex);
+        hemiLight.color.lerp(_targetHemiSky, colorBlendAlpha);
+        hemiLight.groundColor.lerp(_targetHemiGround, colorBlendAlpha);
+        hemiLight.intensity = Math.max(
+          lightingFrame.hemiIntensity,
+          nightFactor > 0.4 ? 0.34 + weatherFrame.rainIntensity * 0.08 : 0
+        );
+
+        // Lazy cached PMREM reflection bucket switch (day_clear / day_overcast / sunset_golden / night_urban)
+        if (lightingFrame.reflectionBucket !== lastReflectionBucket) {
+          lastReflectionBucket = lightingFrame.reflectionBucket;
+          const nextEnv = reflectionEnvManager.getEnvironmentTexture(lastReflectionBucket);
+          if (nextEnv) {
+            scene.environment = nextEnv;
+          }
+        }
+        scene.environmentIntensity = THREE.MathUtils.lerp(
+          scene.environmentIntensity,
+          lightingFrame.environmentIntensity,
+          colorBlendAlpha
+        );
+
+        renderer.toneMappingExposure = lightingFrame.exposure;
+      }
 
       weatherCloudCanopy.update(
         blendedWeather,
@@ -2159,9 +2312,9 @@ export const UrbanverseCanvas: React.FC = () => {
       );
       const dirZ = THREE.MathUtils.lerp(PHASE1_SUN_OFFSET.z / p1Len, lightingFrame.sunDirection.z, arcBlend);
       const dirLen = Math.hypot(dirX, dirY, dirZ) || 1;
-      const sx = dirX / dirLen;
-      const sy = dirY / dirLen;
-      const sz = dirZ / dirLen;
+      const sx = goldenHdriActive ? goldenSunDir.x : dirX / dirLen;
+      const sy = goldenHdriActive ? goldenSunDir.y : dirY / dirLen;
+      const sz = goldenHdriActive ? goldenSunDir.z : dirZ / dirLen;
       latestSunDir.x = sx;
       latestSunDir.y = sy;
       latestSunDir.z = sz;
@@ -2699,11 +2852,13 @@ export const UrbanverseCanvas: React.FC = () => {
         camera.updateMatrixWorld();
         weatherPostFX.applySunLight({
           sunDirection: latestSunDir,
-          sunColorHex: latestLightingFrame.sunColorHex,
-          cloudCoverage: latestWeatherFrame.cloudCoverage,
+          sunColorHex: goldenHdriActive
+            ? POLY_HAVEN_GOLDEN_HOUR_SUN_COLOR_HEX
+            : latestLightingFrame.sunColorHex,
+          cloudCoverage: goldenHdriActive ? 0.1 : latestWeatherFrame.cloudCoverage,
           rainIntensity: latestWeatherFrame.rainIntensity,
-          nightFactor,
-          sunsetFactor: latestLightingFrame.sunsetFactor,
+          nightFactor: goldenHdriActive ? 0 : nightFactor,
+          sunsetFactor: goldenHdriActive ? 0.72 : latestLightingFrame.sunsetFactor,
           isIndoors: Boolean(latestWeatherFrame.isIndoorsSheltered),
         });
         weatherPostFX.applyMotionBlur({
@@ -5011,11 +5166,13 @@ export const UrbanverseCanvas: React.FC = () => {
       camera.updateMatrixWorld();
       weatherPostFX.applySunLight({
         sunDirection: latestSunDir,
-        sunColorHex: latestLightingFrame.sunColorHex,
-        cloudCoverage: latestWeatherFrame.cloudCoverage,
+        sunColorHex: goldenHdriActive
+          ? POLY_HAVEN_GOLDEN_HOUR_SUN_COLOR_HEX
+          : latestLightingFrame.sunColorHex,
+        cloudCoverage: goldenHdriActive ? 0.1 : latestWeatherFrame.cloudCoverage,
         rainIntensity: latestWeatherFrame.rainIntensity,
-        nightFactor,
-        sunsetFactor: latestLightingFrame.sunsetFactor,
+        nightFactor: goldenHdriActive ? 0 : nightFactor,
+        sunsetFactor: goldenHdriActive ? 0.72 : latestLightingFrame.sunsetFactor,
         isIndoors: Boolean(latestWeatherFrame.isIndoorsSheltered),
       });
       weatherPostFX.applyMotionBlur({
@@ -5058,6 +5215,7 @@ export const UrbanverseCanvas: React.FC = () => {
         sunRaymarch: weatherPostFX.getSunRaymarchStats(),
         bloom: weatherPostFX.getBloomStats(),
         motionBlur: weatherPostFX.getMotionBlurStats(),
+        polyHavenHdri: { ...goldenHdriStats },
         stage1LightAndCamera: {
           toneMapping: renderer.toneMapping === THREE.ACESFilmicToneMapping ? 'ACESFilmic' : 'other',
           outputColorSpace: renderer.outputColorSpace,
@@ -5490,6 +5648,15 @@ export const UrbanverseCanvas: React.FC = () => {
       aviationVisuals.dispose();
       marineVisuals.dispose();
       publicTransportVisuals.dispose();
+      polyHavenDisposed = true;
+      if (goldenEnvRT) {
+        goldenEnvRT.dispose();
+        goldenEnvRT = null;
+      }
+      if (goldenHdrTex) {
+        goldenHdrTex.dispose();
+        goldenHdrTex = null;
+      }
       reflectionEnvManager.dispose();
       unifiedOceanShader.dispose();
       planarRoadReflections.dispose();
