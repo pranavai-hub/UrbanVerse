@@ -1,14 +1,28 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
+  CAMERA_FOLLOW_LAMBDA,
   DEFAULT_CHARACTER_ZOOM_M,
+  DEFAULT_VEHICLE_ZOOM_M,
+  MAX_CAMERA_PITCH_RAD,
   MAX_CAMERA_ZOOM_M,
+  MIN_CAMERA_PITCH_RAD,
   MIN_CAMERA_ZOOM_M,
   STAGE1_CAMERA_FOV,
+  clampCameraPitchRad,
   clampCameraZoomDist,
   globalCameraManager,
 } from '../camera/CameraManager';
-import { computeGlobalLightingFrame } from './globalLightingSystem';
+import {
+  PHASE1_SHADOW_BIAS,
+  PHASE1_SHADOW_FAR_M,
+  PHASE1_SHADOW_FRUSTUM_RADIUS_M,
+  PHASE1_SHADOW_NORMAL_BIAS,
+  PHASE1_SHADOW_RADIUS,
+  PHASE1_SUN_OFFSET,
+  computeGlobalLightingFrame,
+  resolveDualSunShadowConfig,
+} from './globalLightingSystem';
 import { computeAtmosphericFrame } from './worldAtmosphereSystem';
 
 test('Stage 1 light calibration: warm sun #ffdcae (~2.4), weak sky light (#a9c8f5 / #5d5136 ~0.34), exposure ~0.8', () => {
@@ -124,6 +138,48 @@ test('Stage 1 camera: FOV 50 third-person, zoom clamped strictly 2 m to 30 m', (
 
   assert.equal(closePose.fov, 50);
   assert.equal(farPose.fov, 50);
+  assert.equal(DEFAULT_CHARACTER_ZOOM_M, 6.0);
+  assert.equal(DEFAULT_VEHICLE_ZOOM_M, 9.0);
+  assert.equal(MIN_CAMERA_PITCH_RAD, 0.0);
+  assert.equal(MAX_CAMERA_PITCH_RAD, 1.3);
+  assert.equal(CAMERA_FOLLOW_LAMBDA, 7.0);
+  assert.equal(clampCameraPitchRad(-0.5), 0.0);
+  assert.equal(clampCameraPitchRad(2.2), 1.3);
+  assert.equal(closePose.lookAt.y, 1.35);
   assert.ok(closeDist >= 1.5 && closeDist <= 3.0, `closeDist=${closeDist}`);
   assert.ok(farDist >= 24 && farDist <= 30.5, `farDist=${farDist}`);
+
+  const drivePose = globalCameraManager.computeDesiredPose({
+    inVehicle: true,
+    insideBuildingName: null,
+    actorPos: { x: 0, y: 0, z: 14 },
+    carPos: { x: 0, y: 0, z: 10 },
+    carHeading: Math.PI,
+    carSpeed: 0,
+    vehicleCategory: 'Sports Car',
+    perspective: 'chase',
+    camYaw: 0,
+    camPitch: 0.2,
+    moveSpeed: 0,
+    isSprinting: false,
+    grounded: true,
+    isSwimming: false,
+    buildings: [],
+  });
+  assert.equal(drivePose.lookAt.y, 1.2);
+  const driveDist = Math.hypot(
+    drivePose.position.x - drivePose.lookAt.x,
+    drivePose.position.z - drivePose.lookAt.z,
+    drivePose.position.y - drivePose.lookAt.y
+  );
+  assert.ok(Math.abs(driveDist - 9.0) < 0.35, `driveDist=${driveDist}`);
+
+  assert.deepEqual(PHASE1_SUN_OFFSET, { x: 28, y: 24, z: 12 });
+  const cfg = resolveDualSunShadowConfig('High', false, false);
+  assert.equal(cfg.near.mapSize, 2048);
+  assert.equal(cfg.near.frustumRadiusM, PHASE1_SHADOW_FRUSTUM_RADIUS_M);
+  assert.equal(cfg.near.farM, PHASE1_SHADOW_FAR_M);
+  assert.equal(cfg.near.bias, PHASE1_SHADOW_BIAS);
+  assert.equal(cfg.near.normalBias, PHASE1_SHADOW_NORMAL_BIAS);
+  assert.equal(cfg.near.pcfRadius, PHASE1_SHADOW_RADIUS);
 });

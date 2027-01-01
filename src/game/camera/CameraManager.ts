@@ -10,10 +10,18 @@ import { groundHeightAt } from '../physics/collision';
 export const STAGE1_CAMERA_FOV = 50;
 export const MIN_CAMERA_ZOOM_M = 2.0;
 export const MAX_CAMERA_ZOOM_M = 30.0;
-export const DEFAULT_CHARACTER_ZOOM_M = 6.2;
+export const DEFAULT_CHARACTER_ZOOM_M = 6.0;
+export const DEFAULT_VEHICLE_ZOOM_M = 9.0;
+export const MIN_CAMERA_PITCH_RAD = 0.0;
+export const MAX_CAMERA_PITCH_RAD = 1.3;
+export const CAMERA_FOLLOW_LAMBDA = 7.0;
 
 export function clampCameraZoomDist(distM: number): number {
   return Math.max(MIN_CAMERA_ZOOM_M, Math.min(MAX_CAMERA_ZOOM_M, distM));
+}
+
+export function clampCameraPitchRad(pitchRad: number): number {
+  return Math.max(MIN_CAMERA_PITCH_RAD, Math.min(MAX_CAMERA_PITCH_RAD, pitchRad));
 }
 
 export interface CameraRigPose {
@@ -415,23 +423,28 @@ export class CharacterCameraController {
         ? clampCameraZoomDist(camZoomDist)
         : DEFAULT_CHARACTER_ZOOM_M;
     const camDist = clampCameraZoomDist(baseDist + sprintDistBoost);
-    const pitchElev = Math.sin(camPitch) * camDist * 0.65;
-    const camHeight = Math.max(1.35, 1.45 + pitchElev + jumpHeightOffset + swimHeightOffset);
+    const safePitch = clampCameraPitchRad(camPitch);
+    const pitchElev = Math.sin(safePitch) * camDist;
+    const lookY = actorPos.y + (isSwimming ? 0.95 : 1.35);
 
     const lookAt: Vector3Tuple = {
       x: actorPos.x,
-      y: actorPos.y + (isSwimming ? 0.95 : 1.42),
+      y: lookY,
       z: actorPos.z,
     };
 
-    const horizDist = Math.max(1.5, Math.cos(Math.min(1.05, Math.max(0.05, camPitch))) * camDist);
+    const horizDist = Math.max(0.65, Math.cos(safePitch) * camDist);
     const rawX = actorPos.x + Math.sin(camYaw) * horizDist;
     const rawZ = actorPos.z + Math.cos(camYaw) * horizDist;
     const terrainGroundY = groundHeightAt(rawX, rawZ);
 
     const position: Vector3Tuple = {
       x: rawX,
-      y: Math.max(actorPos.y + 0.72, actorPos.y + camHeight, terrainGroundY + 0.55),
+      y: Math.max(
+        lookY + pitchElev + jumpHeightOffset + swimHeightOffset,
+        actorPos.y + 0.55,
+        terrainGroundY + 0.45
+      ),
       z: rawZ,
     };
 
@@ -539,25 +552,31 @@ export class VehicleCameraController {
       };
     }
 
-    const baseDist = perspective === 'far' ? cfg.farDist : cfg.chaseDist;
+    const baseDist = perspective === 'far' ? cfg.farDist : DEFAULT_VEHICLE_ZOOM_M;
     const dist =
       typeof camZoomDist === 'number' && Number.isFinite(camZoomDist)
         ? clampCameraZoomDist(camZoomDist)
         : clampCameraZoomDist(baseDist);
-    const height = Math.max(1.65, (perspective === 'far' ? cfg.farHeight : cfg.chaseHeight) * (dist / Math.max(4, baseDist)));
-    const rawX = carPos.x + Math.sin(camYaw) * dist;
-    const rawZ = carPos.z + Math.cos(camYaw) * dist;
+    const safePitch = clampCameraPitchRad(camPitch);
+    const lookY = carPos.y + 1.2;
+    const horizDist = Math.max(0.85, Math.cos(safePitch) * dist);
+    const rawX = carPos.x + Math.sin(camYaw) * horizDist;
+    const rawZ = carPos.z + Math.cos(camYaw) * horizDist;
     const terrainGroundY = groundHeightAt(rawX, rawZ);
 
     return {
       position: {
         x: rawX,
-        y: Math.max(carPos.y + height + Math.sin(camPitch) * dist * 0.25, terrainGroundY + 0.65),
+        y: Math.max(
+          lookY + Math.max(0.45, Math.sin(safePitch) * dist),
+          carPos.y + 0.7,
+          terrainGroundY + 0.5
+        ),
         z: rawZ,
       },
       lookAt: {
         x: carPos.x,
-        y: carPos.y + 1.2,
+        y: lookY,
         z: carPos.z,
       },
       fov,
@@ -758,7 +777,7 @@ export class CameraManager {
     camera: THREE.PerspectiveCamera,
     pose: CameraRigPose,
     dt: number,
-    dampingLambda = 10
+    dampingLambda = CAMERA_FOLLOW_LAMBDA
   ) {
     const dx = pose.position.x - camera.position.x;
     const dy = pose.position.y - camera.position.y;
@@ -773,6 +792,12 @@ export class CameraManager {
     camera.position.x += dx * alpha;
     camera.position.y += dy * alpha;
     camera.position.z += dz * alpha;
+
+    // Guarantee camera can never dip below the ground during smoothing or low pitch orbits
+    const floorY = groundHeightAt(camera.position.x, camera.position.z) + 0.45;
+    if (camera.position.y < floorY) {
+      camera.position.y = floorY;
+    }
 
     this.currentLookAt.x += (pose.lookAt.x - this.currentLookAt.x) * alpha;
     this.currentLookAt.y += (pose.lookAt.y - this.currentLookAt.y) * alpha;

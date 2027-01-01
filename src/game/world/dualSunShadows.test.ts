@@ -22,7 +22,11 @@ test('dualSunShadows: configures two 2048px near and wide sun shadow maps with 3
   assert.equal(desktop.pcfKernelSize, 3);
   assert.ok(desktop.near.frustumRadiusM < desktop.wide.frustumRadiusM);
   assert.ok(desktop.near.worldUnitsPerTexel < desktop.wide.worldUnitsPerTexel);
-  assert.equal(desktop.near.pcfRadius, 1.0);
+  assert.equal(desktop.near.pcfRadius, 3);
+  assert.equal(desktop.near.frustumRadiusM, 30);
+  assert.equal(desktop.near.farM, 120);
+  assert.equal(desktop.near.bias, -0.0005);
+  assert.equal(desktop.near.normalBias, 0.02);
   assert.equal(desktop.wide.pcfRadius, 1.0);
 
   // Sub-texel snapping keeps both cascades shimmer-free

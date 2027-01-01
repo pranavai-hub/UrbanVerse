@@ -441,15 +441,17 @@ export function computeAtmosphericFrame(params: {
     params.lighting.worldHour >= 5.0 && params.lighting.worldHour < 9.75
       ? Math.max(0, 1 - Math.abs(params.lighting.worldHour - 7.15) / 2.65)
       : 0;
-  const morningZenith: [number, number, number] = [0.24, 0.5, 0.84];
+  const morningZenith: [number, number, number] = [0.46, 0.57, 0.71];
+  const dayBlueGreyZenith: [number, number, number] = [0.5, 0.61, 0.75];
 
-  let zenith = lerpRgb(loc.zenithRgb, overcastZenith, cloud * 0.72);
+  let zenith = lerpRgb(loc.zenithRgb, dayBlueGreyZenith, 0.55 * (1 - cloud * 0.5) * (1 - night));
+  zenith = lerpRgb(zenith, overcastZenith, cloud * 0.72);
   zenith = lerpRgb(zenith, stormZenith, rain * 0.65);
   zenith = lerpRgb(zenith, morningZenith, morning * 0.35 * (1 - cloud * 0.6));
   zenith = lerpRgb(zenith, sunsetZenith, sunset * 0.65 * loc.sunsetWarmthBias);
   zenith = lerpRgb(zenith, loc.nightRgb, night);
 
-  let horizon = lerpRgb(loc.horizonRgb, stage1HazeHorizon, 0.88 * (1 - cloud * 0.55) * (1 - night));
+  let horizon = lerpRgb(loc.horizonRgb, stage1HazeHorizon, 0.94 * (1 - cloud * 0.55) * (1 - night));
   horizon = lerpRgb(horizon, overcastHorizon, cloud * 0.75);
   horizon = lerpRgb(horizon, stormHorizon, rain * 0.68);
   horizon = lerpRgb(horizon, sunsetHorizon, sunset * 0.78 * loc.sunsetWarmthBias);
@@ -625,13 +627,16 @@ export class WorldAtmosphereController {
             col += vec3(0.08, 0.11, 0.19) * band * nightClear * 0.6;
           }
 
-          // Restrained Mie solar glow + soft solar disc
+          // Super-white HDR solar disc (~18x linear) + HDR corona + Mie forward scatter halo
           vec3 sDir = normalize(uSunDir);
           float sunDot = max(0.0, dot(dir, sDir));
-          float halo = pow(sunDot, 14.0) * 0.16 * uSunGlow;
-          float disc = smoothstep(0.9965, 0.9992, sunDot) * 0.45 * uSunGlow;
+          float halo = pow(sunDot, 16.0) * 0.34 * uSunGlow;
+          float corona = pow(sunDot, 220.0) * 3.2 * uSunGlow;
+          float disc = smoothstep(0.9980, 0.99945, sunDot) * 18.0 * uSunGlow;
           vec3 sunTint = mix(vec3(1.0, 0.94, 0.84), vec3(1.0, 0.64, 0.36), clamp(1.0 - sDir.y * 3.0, 0.0, 1.0));
-          col += sunTint * (halo + disc) * (1.0 - uCloudCover * 0.6);
+          float sunCloudAtten = 1.0 - uCloudCover * 0.72;
+          float sunNightAtten = 1.0 - clamp(uNightFactor * 1.15, 0.0, 1.0);
+          col += sunTint * (halo + corona + disc) * sunCloudAtten * sunNightAtten;
 
           // Complete lunar disc with phase illumination shading (new -> crescent -> half -> full)
           vec3 mDir = normalize(uMoonDir);
@@ -812,7 +817,7 @@ export class WorldAtmosphereController {
 
     // Anchor dome strictly to camera position inside camera.far so horizon never clips or drifts
     this.skyMesh.position.copy(params.camera.position);
-    const domeRadius = Math.max(900, params.camera.far * 0.85);
+    const domeRadius = Math.max(120, Math.min(900, params.camera.far * 0.85));
     this.skyMesh.scale.setScalar(domeRadius);
 
     // Authoritative scene.background + scene.fog synchronization (identical to horizon color)
@@ -842,6 +847,13 @@ export class WorldAtmosphereController {
     };
 
     return frame;
+  }
+
+  public setVisualSunDirection(dir: { x: number; y: number; z: number }): void {
+    const len = Math.hypot(dir.x, dir.y, dir.z);
+    if (len < 1e-5) return;
+    this.sunDirVec.set(dir.x / len, dir.y / len, dir.z / len);
+    this.skyMat.uniforms.uSunDir.value.copy(this.sunDirVec);
   }
 
   public getCelestialStats(): CelestialRuntimeStats {

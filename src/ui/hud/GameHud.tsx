@@ -65,6 +65,11 @@ import {
   calculateMissionProgressPercent,
   getPlayableCampaignMission,
 } from '../../game/missions/StoryCampaignEngine';
+import {
+  Stage8PlayOverlay,
+  Stage8WalletBadge,
+  useStage8Wallet,
+} from './Stage8PlayHud';
 
 export const GameHud: React.FC = () => {
   const screen = useGameStore((s) => s.screen);
@@ -89,6 +94,7 @@ export const GameHud: React.FC = () => {
   const setAutoWeatherCycle = useGameStore((s) => s.setAutoWeatherCycle);
   const audioMuted = useGameStore((s) => s.audioMuted);
   const toggleAudioMute = useGameStore((s) => s.toggleAudioMute);
+  const [stage8Wallet, setStage8Wallet] = useStage8Wallet();
   const [envMenuOpen, setEnvMenuOpen] = useState(false);
   const [medicalOpen, setMedicalOpen] = useState(false);
   const [phoneOpen, setPhoneOpen] = useState(false);
@@ -521,6 +527,8 @@ export const GameHud: React.FC = () => {
               {totalWealth.toLocaleString()}
             </span>
           </div>
+
+          <Stage8WalletBadge wallet={stage8Wallet} />
 
           <span className="h-4 sm:h-5 w-px bg-white/20 shrink-0" aria-hidden="true" />
 
@@ -1420,6 +1428,7 @@ export const GameHud: React.FC = () => {
         open={garageOpen}
         onClose={() => setGarageOpen(false)}
       />
+      <Stage8PlayOverlay wallet={stage8Wallet} onWalletChange={setStage8Wallet} />
     </>
   );
 };

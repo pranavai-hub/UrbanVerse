@@ -663,6 +663,8 @@ export interface Stage3LivingCrowdHandle {
     crossFadeSec: number;
     rocketboxAssetsPresent: boolean;
   };
+  getActorPositions: () => { id: string; name: string; x: number; z: number; radius: number }[];
+  triggerGreetWave: (id: string, playerX: number, playerZ: number, durationSec?: number) => boolean;
   dispose: () => void;
 }
 
@@ -697,12 +699,17 @@ export function buildStage3LivingCrowd(scene: THREE.Scene): Stage3LivingCrowdHan
       distAlong: len * spec.initialPathT,
       dir: 1 as 1 | -1,
       pathLen: len,
+      greetUntilSec: 0,
+      greetTargetX: 0,
+      greetTargetZ: 0,
     };
   });
+  let lastElapsedSec = 0;
 
   scene.add(group);
 
   const update = (dt: number, elapsed: number, playerX: number, playerZ: number) => {
+    lastElapsedSec = elapsed;
     const safeDt = Math.min(Math.max(dt, 0.001), 0.1);
     for (const actor of actors) {
       const { spec, rig } = actor;
@@ -712,7 +719,16 @@ export function buildStage3LivingCrowd(scene: THREE.Scene): Stage3LivingCrowdHan
       let greetTimer = 0;
       let forceGait: 'stroll' | 'walk' | 'run' | 'wave' | undefined;
 
-      if (spec.pathPoints.length >= 2 && actor.pathLen > 0.1 && spec.speedMps > 0) {
+      if (elapsed < actor.greetUntilSec) {
+        heading = Math.atan2(
+          actor.greetTargetX - rig.root.position.x,
+          actor.greetTargetZ - rig.root.position.z
+        );
+        rig.root.rotation.y = heading;
+        moveSpeed = 0;
+        greetTimer = actor.greetUntilSec - elapsed;
+        forceGait = 'wave';
+      } else if (spec.pathPoints.length >= 2 && actor.pathLen > 0.1 && spec.speedMps > 0) {
         const [ax, az] = spec.pathPoints[0];
         const [bx, bz] = spec.pathPoints[1];
         actor.distAlong += spec.speedMps * safeDt * actor.dir;
@@ -795,11 +811,41 @@ export function buildStage3LivingCrowd(scene: THREE.Scene): Stage3LivingCrowdHan
     group.clear();
   };
 
+  const getActorPositions = () =>
+    actors.map((a, idx) => ({
+      id: a.spec.id,
+      name:
+        [
+          'Aarav Mehta',
+          'Priya Nair',
+          'Rohan Kulkarni',
+          'Meera Iyer',
+          'Vikram Rao',
+          'Ananya Desai',
+          'Kabir Sharma',
+          'Sneha Joshi',
+        ][idx % 8],
+      x: a.rig.root.position.x,
+      z: a.rig.root.position.z,
+      radius: 0.36,
+    }));
+
+  const triggerGreetWave = (id: string, playerX: number, playerZ: number, durationSec = 3.2) => {
+    const found = actors.find((a) => a.spec.id === id);
+    if (!found) return false;
+    found.greetUntilSec = lastElapsedSec + durationSec;
+    found.greetTargetX = playerX;
+    found.greetTargetZ = playerZ;
+    return true;
+  };
+
   return {
     group,
     actors: actors.map((a) => ({ spec: a.spec, rig: a.rig })),
     update,
     getStats,
+    getActorPositions,
+    triggerGreetWave,
     dispose,
   };
 }

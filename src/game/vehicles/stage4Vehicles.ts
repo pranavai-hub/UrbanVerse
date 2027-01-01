@@ -6,6 +6,10 @@ import {
   computeBrakeLightState,
   createBrakeLightGlowAssembly,
 } from '../world/emissiveGlowSystem';
+import {
+  MIRROR_CLEARCOAT_ROUGHNESS,
+  applyMirrorClearcoatFresnel,
+} from './clearcoatFresnelPaint';
 
 /**
  * STAGE 4 — VEHICLES, CAR CONCEPT LOADER & TRAFFIC SIGNALS
@@ -371,13 +375,16 @@ export function createRoundedStage4CarMesh(
   variant: 'sedan' | 'suv' | 'taxi' | 'emergency' | 'van' = 'sedan'
 ): THREE.Group {
   const group = new THREE.Group();
-  const bodyMat = new THREE.MeshPhysicalMaterial({
-    color: colorHex,
-    roughness: VEHICLE_PBR_ROUGHNESS.carPaint,
-    metalness: 0.72,
-    clearcoat: 0.92,
-    clearcoatRoughness: 0.1,
-  });
+  const bodyMat = applyMirrorClearcoatFresnel(
+    new THREE.MeshPhysicalMaterial({
+      color: colorHex,
+      roughness: VEHICLE_PBR_ROUGHNESS.carPaint,
+      metalness: 0.76,
+      clearcoat: 1.0,
+      clearcoatRoughness: MIRROR_CLEARCOAT_ROUGHNESS,
+    }),
+    { clearcoat: 1.0, clearcoatRoughness: MIRROR_CLEARCOAT_ROUGHNESS, fresnelSheenStrength: 1.1 }
+  );
   const trimMat = new THREE.MeshStandardMaterial({
     color: 0x1e293b,
     roughness: 0.56,
@@ -581,8 +588,8 @@ export function createRoundedStage4CarMesh(
  */
 export function createStage4BusMesh(): THREE.Group {
   const bus = new THREE.Group();
-  const bodyMat = new THREE.MeshPhysicalMaterial({ color: 0xf1f5f9, roughness: VEHICLE_PBR_ROUGHNESS.carPaint, metalness: 0.28, clearcoat: 0.65 });
-  const liveryMat = new THREE.MeshPhysicalMaterial({ color: 0x0284c7, roughness: VEHICLE_PBR_ROUGHNESS.carPaint, metalness: 0.42, clearcoat: 0.72 });
+  const bodyMat = applyMirrorClearcoatFresnel(new THREE.MeshPhysicalMaterial({ color: 0xf1f5f9, roughness: VEHICLE_PBR_ROUGHNESS.carPaint, metalness: 0.28, clearcoat: 0.85, clearcoatRoughness: 0.04 }), { clearcoat: 0.85, clearcoatRoughness: 0.04, fresnelSheenStrength: 0.9 });
+  const liveryMat = applyMirrorClearcoatFresnel(new THREE.MeshPhysicalMaterial({ color: 0x0284c7, roughness: VEHICLE_PBR_ROUGHNESS.carPaint, metalness: 0.45, clearcoat: 0.9, clearcoatRoughness: 0.035 }), { clearcoat: 0.9, clearcoatRoughness: 0.035, fresnelSheenStrength: 0.95 });
   const trimMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.62, metalness: 0.25 });
   const glassMat = new THREE.MeshPhysicalMaterial({ color: 0x0b1220, roughness: 0.08, metalness: 0.88, clearcoat: 1.0 });
   const tireMat = new THREE.MeshStandardMaterial({ color: 0x16181d, roughness: VEHICLE_PBR_ROUGHNESS.tires });
@@ -669,7 +676,7 @@ export function createStage4BusMesh(): THREE.Group {
  */
 export function createStage4DeliveryVanMesh(): THREE.Group {
   const van = new THREE.Group();
-  const bodyMat = new THREE.MeshPhysicalMaterial({ color: 0xe2e8f0, roughness: VEHICLE_PBR_ROUGHNESS.carPaint, metalness: 0.34, clearcoat: 0.72 });
+  const bodyMat = applyMirrorClearcoatFresnel(new THREE.MeshPhysicalMaterial({ color: 0xe2e8f0, roughness: VEHICLE_PBR_ROUGHNESS.carPaint, metalness: 0.36, clearcoat: 0.9, clearcoatRoughness: 0.035 }), { clearcoat: 0.9, clearcoatRoughness: 0.035, fresnelSheenStrength: 0.95 });
   const stripeMat = new THREE.MeshPhysicalMaterial({ color: 0x0ea5e9, roughness: VEHICLE_PBR_ROUGHNESS.carPaint, metalness: 0.45 });
   const trimMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.65, metalness: 0.25 });
   const glassMat = new THREE.MeshPhysicalMaterial({ color: 0x0b1220, roughness: 0.08, metalness: 0.88, clearcoat: 1.0 });
@@ -746,7 +753,7 @@ export function createStage4DeliveryVanMesh(): THREE.Group {
  */
 export function createStage4TruckMesh(): THREE.Group {
   const truck = new THREE.Group();
-  const cabMat = new THREE.MeshPhysicalMaterial({ color: 0x15803d, roughness: VEHICLE_PBR_ROUGHNESS.carPaint, metalness: 0.48, clearcoat: 0.7 });
+  const cabMat = applyMirrorClearcoatFresnel(new THREE.MeshPhysicalMaterial({ color: 0x15803d, roughness: VEHICLE_PBR_ROUGHNESS.carPaint, metalness: 0.5, clearcoat: 0.9, clearcoatRoughness: 0.035 }), { clearcoat: 0.9, clearcoatRoughness: 0.035, fresnelSheenStrength: 0.95 });
   const boxMat = new THREE.MeshPhysicalMaterial({ color: 0xe2e8f0, roughness: 0.54, metalness: 0.18 });
   const trimMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.72, metalness: 0.3 });
   const steelMat = new THREE.MeshStandardMaterial({ color: 0x64748b, roughness: 0.45, metalness: 0.65 });
@@ -872,8 +879,8 @@ export function createStage4TruckMesh(): THREE.Group {
  */
 export function createStage4AutoRickshawMesh(plateText = 'VB 03 AU 219'): THREE.Group {
   const auto = new THREE.Group();
-  const greenMat = new THREE.MeshPhysicalMaterial({ color: 0x15803d, roughness: VEHICLE_PBR_ROUGHNESS.carPaint, metalness: 0.42, clearcoat: 0.65 });
-  const yellowMat = new THREE.MeshPhysicalMaterial({ color: 0xeab308, roughness: VEHICLE_PBR_ROUGHNESS.carPaint, metalness: 0.32, clearcoat: 0.55 });
+  const greenMat = applyMirrorClearcoatFresnel(new THREE.MeshPhysicalMaterial({ color: 0x15803d, roughness: VEHICLE_PBR_ROUGHNESS.carPaint, metalness: 0.44, clearcoat: 0.85, clearcoatRoughness: 0.04 }), { clearcoat: 0.85, clearcoatRoughness: 0.04, fresnelSheenStrength: 0.9 });
+  const yellowMat = applyMirrorClearcoatFresnel(new THREE.MeshPhysicalMaterial({ color: 0xeab308, roughness: VEHICLE_PBR_ROUGHNESS.carPaint, metalness: 0.36, clearcoat: 0.8, clearcoatRoughness: 0.04 }), { clearcoat: 0.8, clearcoatRoughness: 0.04, fresnelSheenStrength: 0.85 });
   const canvasMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.88 });
   const glassMat = new THREE.MeshPhysicalMaterial({ color: 0x94a3b8, roughness: 0.08, metalness: 0.25, transparent: true, opacity: 0.52 });
   const tireMat = new THREE.MeshStandardMaterial({ color: 0x16181d, roughness: VEHICLE_PBR_ROUGHNESS.tires });
@@ -1003,7 +1010,7 @@ export function createStage4BicycleWithRider(frameHex = 0x0ea5e9, shirtHex = 0xf
  */
 export function createStage4ScooterWithRider(bodyHex = 0x2563eb, shirtHex = 0xe11d48): THREE.Group {
   const sc = new THREE.Group();
-  const bodyMat = new THREE.MeshPhysicalMaterial({ color: bodyHex, roughness: VEHICLE_PBR_ROUGHNESS.carPaint, metalness: 0.65, clearcoat: 0.9 });
+  const bodyMat = applyMirrorClearcoatFresnel(new THREE.MeshPhysicalMaterial({ color: bodyHex, roughness: VEHICLE_PBR_ROUGHNESS.carPaint, metalness: 0.68, clearcoat: 1.0, clearcoatRoughness: MIRROR_CLEARCOAT_ROUGHNESS }), { clearcoat: 1.0, clearcoatRoughness: MIRROR_CLEARCOAT_ROUGHNESS, fresnelSheenStrength: 1.05 });
   const tireMat = new THREE.MeshStandardMaterial({ color: 0x16181d, roughness: VEHICLE_PBR_ROUGHNESS.tires });
   const rimMat = new THREE.MeshStandardMaterial({ color: 0xd1d5db, roughness: VEHICLE_PBR_ROUGHNESS.chrome, metalness: 0.88 });
   const seatMat = new THREE.MeshStandardMaterial({ color: 0x27272a, roughness: VEHICLE_PBR_ROUGHNESS.leather });
@@ -1057,8 +1064,8 @@ export function createStage4ScooterWithRider(bodyHex = 0x2563eb, shirtHex = 0xe1
  */
 export function createStage4AmbulanceMesh(): THREE.Group {
   const amb = new THREE.Group();
-  const whiteMat = new THREE.MeshPhysicalMaterial({ color: 0xf8fafc, roughness: VEHICLE_PBR_ROUGHNESS.carPaint, metalness: 0.3, clearcoat: 0.72 });
-  const redStripeMat = new THREE.MeshPhysicalMaterial({ color: 0xdc2626, roughness: VEHICLE_PBR_ROUGHNESS.carPaint, metalness: 0.42, clearcoat: 0.65 });
+  const whiteMat = applyMirrorClearcoatFresnel(new THREE.MeshPhysicalMaterial({ color: 0xf8fafc, roughness: VEHICLE_PBR_ROUGHNESS.carPaint, metalness: 0.32, clearcoat: 0.92, clearcoatRoughness: 0.03 }), { clearcoat: 0.92, clearcoatRoughness: 0.03, fresnelSheenStrength: 0.95 });
+  const redStripeMat = applyMirrorClearcoatFresnel(new THREE.MeshPhysicalMaterial({ color: 0xdc2626, roughness: VEHICLE_PBR_ROUGHNESS.carPaint, metalness: 0.45, clearcoat: 0.92, clearcoatRoughness: 0.03 }), { clearcoat: 0.92, clearcoatRoughness: 0.03, fresnelSheenStrength: 0.95 });
   const trimMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.65, metalness: 0.25 });
   const glassMat = new THREE.MeshPhysicalMaterial({ color: 0x0b1220, roughness: 0.08, metalness: 0.88, clearcoat: 1.0 });
   const tireMat = new THREE.MeshStandardMaterial({ color: 0x16181d, roughness: VEHICLE_PBR_ROUGHNESS.tires });
@@ -1164,7 +1171,7 @@ export function createStage4AmbulanceMesh(): THREE.Group {
  */
 export function createStage4FireEngineMesh(): THREE.Group {
   const engine = new THREE.Group();
-  const crimsonMat = new THREE.MeshPhysicalMaterial({ color: 0xb91c1c, roughness: VEHICLE_PBR_ROUGHNESS.carPaint, metalness: 0.48, clearcoat: 0.78 });
+  const crimsonMat = applyMirrorClearcoatFresnel(new THREE.MeshPhysicalMaterial({ color: 0xb91c1c, roughness: VEHICLE_PBR_ROUGHNESS.carPaint, metalness: 0.52, clearcoat: 0.95, clearcoatRoughness: 0.028 }), { clearcoat: 0.95, clearcoatRoughness: 0.028, fresnelSheenStrength: 1.0 });
   const silverMat = new THREE.MeshStandardMaterial({ color: 0xcbd5e1, roughness: VEHICLE_PBR_ROUGHNESS.chrome, metalness: 0.78 });
   const trimMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.65, metalness: 0.25 });
   const glassMat = new THREE.MeshPhysicalMaterial({ color: 0x0b1220, roughness: 0.08, metalness: 0.88, clearcoat: 1.0 });

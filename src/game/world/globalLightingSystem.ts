@@ -133,6 +133,12 @@ export interface GlobalLightingRuntimeStats {
 
 export const SUN_SHADOW_CASCADE_MAP_SIZE = 2048;
 export const SUN_SHADOW_PCF_KERNEL = 3;
+export const PHASE1_SUN_OFFSET = { x: 28, y: 24, z: 12 } as const;
+export const PHASE1_SHADOW_FRUSTUM_RADIUS_M = 30;
+export const PHASE1_SHADOW_FAR_M = 120;
+export const PHASE1_SHADOW_BIAS = -0.0005;
+export const PHASE1_SHADOW_NORMAL_BIAS = 0.02;
+export const PHASE1_SHADOW_RADIUS = 3;
 
 export interface DualSunShadowConfig {
   enabled: boolean;
@@ -463,7 +469,7 @@ export function resolveDualSunShadowConfig(
   forceEnable = false
 ): DualSunShadowConfig {
   const mapSize = SUN_SHADOW_CASCADE_MAP_SIZE;
-  const nearRadiusM = 44;
+  const nearRadiusM = PHASE1_SHADOW_FRUSTUM_RADIUS_M;
   const wideRadiusM = 190;
   const enabled = forceEnable || (!isSoftwareGl && preset !== 'Low');
   const tier: ShadowQualityTier = !enabled
@@ -486,10 +492,10 @@ export function resolveDualSunShadowConfig(
       mapSize,
       frustumRadiusM: nearRadiusM,
       nearM: 1,
-      farM: 280,
-      bias: -0.00028,
-      normalBias: 0.022,
-      pcfRadius: 1.0,
+      farM: PHASE1_SHADOW_FAR_M,
+      bias: PHASE1_SHADOW_BIAS,
+      normalBias: PHASE1_SHADOW_NORMAL_BIAS,
+      pcfRadius: PHASE1_SHADOW_RADIUS,
       worldUnitsPerTexel: (2 * nearRadiusM) / mapSize,
       receiverCategories: SHADOW_RECEIVER_CATEGORIES,
       casterCategories: SHADOW_CASTER_CATEGORIES,
@@ -543,7 +549,7 @@ export function buildThree3x3PcfGetShadowGlsl(): string {
 \t\t\tbool frustumTest = inFrustum && shadowCoord.z <= 1.0;
 \t\t\tif ( frustumTest ) {
 \t\t\t\tvec2 texelSize = vec2( 1.0 ) / shadowMapSize;
-\t\t\t\tvec2 stepSize = shadowRadius * texelSize;
+\t\t\t\tvec2 stepSize = min( shadowRadius, 1.35 ) * texelSize;
 \t\t\t\tfloat sum = 0.0;
 \t\t\t\tsum += texture( shadowMap, vec3( shadowCoord.xy + vec2( -1.0, -1.0 ) * stepSize, shadowCoord.z ) );
 \t\t\t\tsum += texture( shadowMap, vec3( shadowCoord.xy + vec2(  0.0, -1.0 ) * stepSize, shadowCoord.z ) );
@@ -728,7 +734,7 @@ export function computeGlobalLightingFrame(params: {
 
   // Weather attenuation reduces direct sun smoothly without jarring snaps
   const weatherSunAtten = Math.max(0.24, 1 - cloud * 0.48 - rain * 0.22 - fog * 0.12);
-  const baseSun = lerpNumber(0.28, 2.48, dayFactor);
+  const baseSun = lerpNumber(0.28, 2.4, dayFactor);
   const sunIntensity = Math.min(2.6, baseSun * weatherSunAtten + lightning * 1.25);
 
   // Stage 1 weak hemisphere sky/ground bounce: sky #a9c8f5, ground #5d5136, intensity ~0.34

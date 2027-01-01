@@ -35,8 +35,11 @@ import {
 } from '../physics/collision';
 import { globalPhysicsManager } from '../physics/PhysicsEngine';
 import {
+  CAMERA_FOLLOW_LAMBDA,
   DEFAULT_CHARACTER_ZOOM_M,
+  DEFAULT_VEHICLE_ZOOM_M,
   STAGE1_CAMERA_FOV,
+  clampCameraPitchRad,
   clampCameraZoomDist,
   globalCameraManager,
 } from '../camera/CameraManager';
@@ -100,6 +103,7 @@ import {
 import {
   buildStage5BuildingsAndShops,
   getStage5ShopContainingPoint,
+  getStage5WallColliders,
 } from '../world/stage5BuildingsAndShops';
 import {
   BAYVIEW_FOUNTAIN_POS,
@@ -113,6 +117,16 @@ import {
   shouldPlayDaytimeBirds,
   skipAheadTimeOfDay,
 } from '../world/stage7DayNightWeatherSound';
+import { createWetSplashAndSpraySystem } from '../world/wetSplashAndSpraySystem';
+import {
+  STAGE8_RESIDENT_NAMES,
+  STAGE8_RUN_SPEED_MPS,
+  STAGE8_WALK_SPEED_MPS,
+  buildStage8ShopDirection,
+  findNearestStage8Bench,
+  resolveSolidAabbWalls,
+  resolveSolidCircleObstacles,
+} from '../gameplay/stage8PlaySystem';
 import {
   computeBrakeLightState,
   computeShopEmissiveIntensity,
@@ -227,6 +241,7 @@ import {
   GlobalLightingFrame,
   GlobalLightingRuntimeStats,
   INDOOR_LIGHTING_PROFILES,
+  PHASE1_SUN_OFFSET,
   ReflectionBucketId,
   applyDualShadowConfigToSunLights,
   auditGlobalLightingPhase48,
@@ -333,9 +348,9 @@ export const UrbanverseCanvas: React.FC = () => {
       return /SwiftShader|llvmpipe|softpipe|Software|Basic Render/i.test(gpu);
     })();
 
-    // 2. Initialize WebGLRenderer once
+    // 2. Initialize WebGLRenderer once (Phase 1: AA on, DPR <= 2, sRGB, ACES filmic exposure 0.8, soft PCF shadows)
     const renderer = new THREE.WebGLRenderer({
-      antialias: !isSoftwareGl,
+      antialias: true,
       preserveDrawingBuffer: isSoftwareGl,
       powerPreference: 'high-performance',
     });
@@ -349,12 +364,16 @@ export const UrbanverseCanvas: React.FC = () => {
     const forceShadows =
       typeof window !== 'undefined' &&
       new URLSearchParams(window.location.search).get('shadows') === '1';
+    const forceSunRays =
+      typeof window !== 'undefined' &&
+      new URLSearchParams(window.location.search).get('sunrays') === '1';
     installDualCascade3x3PcfShadowShader();
 
-    renderer.setPixelRatio(isSoftwareGl ? 0.75 : Math.min(window.devicePixelRatio, 2));
+    renderer.setPixelRatio(isSoftwareGl ? 0.75 : Math.min(window.devicePixelRatio || 1, 2));
     renderer.shadowMap.enabled = forceShadows || !isSoftwareGl;
-    renderer.shadowMap.type = THREE.PCFShadowMap;
+    renderer.shadowMap.type = THREE.PCFShadowMap; // Three.js r187 removed PCFSoftShadowMap; PCFShadowMap is the soft PCF implementation
 
+    renderer.domElement.style.touchAction = 'none';
     container.innerHTML = '';
     container.appendChild(renderer.domElement);
 
@@ -388,6 +407,12 @@ export const UrbanverseCanvas: React.FC = () => {
       rainIntensity: 0,
       fogDensityNorm: 0.05,
     });
+    const initSunLen = Math.hypot(PHASE1_SUN_OFFSET.x, PHASE1_SUN_OFFSET.y, PHASE1_SUN_OFFSET.z) || 1;
+    const latestSunDir = {
+      x: PHASE1_SUN_OFFSET.x / initSunLen,
+      y: PHASE1_SUN_OFFSET.y / initSunLen,
+      z: PHASE1_SUN_OFFSET.z / initSunLen,
+    };
     let latestWeatherFrame: DynamicWeatherFrame = dynamicWeatherEngine.step({
       dt: 0.016,
       elapsedSec: 0,
@@ -408,7 +433,7 @@ export const UrbanverseCanvas: React.FC = () => {
       (container.clientWidth || window.innerWidth) /
         (container.clientHeight || window.innerHeight),
       0.2,
-      2800
+      600
     );
     camera.position.set(0, 4.5, 22);
 
@@ -416,9 +441,9 @@ export const UrbanverseCanvas: React.FC = () => {
     hemiLight.position.set(0, 60, 0);
     scene.add(hemiLight);
 
-    // Dual 2048px cascaded directional sun shadow rig (warm sun #ffdcae @ ~2.4, near + wide 3x3 PCF)
+    // Phase 1 dual-cascade sun shadow rig: warm sun #ffdcae @ 2.4, near frustum -30..30 far 120, bias -0.0005, normalBias 0.02, radius 3
     const sunLight = new THREE.DirectionalLight(0xffdcae, 2.4);
-    sunLight.position.set(92, 32, 46);
+    sunLight.position.set(PHASE1_SUN_OFFSET.x, PHASE1_SUN_OFFSET.y, PHASE1_SUN_OFFSET.z + 14);
     const sunLightWide = new THREE.DirectionalLight(0xffffff, 1.0);
     sunLightWide.position.set(240, 84, 120);
     applyDualShadowConfigToSunLights(sunLight, sunLightWide, renderer, currentDualShadowConfig);
@@ -443,8 +468,8 @@ export const UrbanverseCanvas: React.FC = () => {
     scene.add(vehicleHeadlightSpot);
     scene.add(vehicleHeadlightSpot.target);
 
-    // 1 pooled crimson brake-light road-bounce point light (non-shadow-casting, reddens asphalt PBR normals behind rear bumper)
-    const brakeRoadPointLight = new THREE.PointLight(0xff1a24, 16, 12, 2);
+    // 1 pooled crimson brake-light road-bounce point light (non-shadow-casting, 0 when unlit during clear day)
+    const brakeRoadPointLight = new THREE.PointLight(0xff1a24, 0, 12, 2);
     brakeRoadPointLight.position.set(0, 0.52, -2.6);
     scene.add(brakeRoadPointLight);
 
@@ -584,10 +609,12 @@ export const UrbanverseCanvas: React.FC = () => {
     const stage3Crowd = buildStage3LivingCrowd(scene);
     const stage5World = buildStage5BuildingsAndShops(maxAniso);
     scene.add(stage5World.group);
+    const stage5WallBoxes = getStage5WallColliders();
     const stage6Nature = buildStage6NatureAndStreetDetail(maxAniso, isSoftwareGl);
     scene.add(stage6Nature.group);
     const stage7LampPools = createStreetLampGroundPools(STAGE6_LAMP_COORDS);
     scene.add(stage7LampPools.group);
+    const wetSplashSpray = createWetSplashAndSpraySystem(scene, isSoftwareGl);
     if (npcSystem.megaPopulation) {
       npcSystem.megaPopulation.simulation.importPersistentDeltas(useGameStore.getState().megaNpcDeltas);
     }
@@ -839,9 +866,66 @@ export const UrbanverseCanvas: React.FC = () => {
       camera,
       container.clientWidth || window.innerWidth,
       container.clientHeight || window.innerHeight,
-      isSoftwareGl
+      isSoftwareGl && !forceSunRays
     );
     const weatherCloudCanopy = createWeatherCloudCanopy(scene);
+
+    // Phase 1 shadow audit: ensure people, cars, trees, poles, buildings cast shadows; ground, roads, pavements, walls receive shadows
+    const ensureShadows = (root: THREE.Object3D, cast: boolean, receive: boolean) => {
+      root.traverse((obj) => {
+        if (obj instanceof THREE.Mesh) {
+          const mat = obj.material;
+          if (mat instanceof THREE.MeshBasicMaterial || mat instanceof THREE.ShaderMaterial) return;
+          if (cast) obj.castShadow = true;
+          if (receive) obj.receiveShadow = true;
+        }
+      });
+    };
+    ensureShadows(phoenixRig.root, true, true);
+    ensureShadows(celesteRig.root, true, true);
+    ensureShadows(sportsCar.root, true, true);
+    ensureShadows(parkedFleetGroup, true, true);
+    ensureShadows(stage5World.group, true, true);
+    ensureShadows(stage6Nature.group, true, true);
+    scene.traverse((obj: THREE.Object3D) => {
+      if (!(obj instanceof THREE.Mesh)) return;
+      const mat = Array.isArray(obj.material) ? obj.material[0] : obj.material;
+      if (!mat || mat instanceof THREE.MeshBasicMaterial || mat instanceof THREE.ShaderMaterial) return;
+      if (mat.transparent && mat.opacity < 0.75) return;
+      const nameLower = `${obj.name} ${obj.parent?.name ?? ''}`.toLowerCase();
+      if (
+        nameLower.includes('sky') ||
+        nameLower.includes('star') ||
+        nameLower.includes('rain') ||
+        nameLower.includes('cloud') ||
+        nameLower.includes('pool_glow') ||
+        nameLower.includes('lamp_pool') ||
+        nameLower.includes('halo') ||
+        nameLower.includes('reflection') ||
+        nameLower.includes('ocean') ||
+        nameLower.includes('water')
+      ) {
+        return;
+      }
+      const isGroundSurface =
+        nameLower.includes('road') ||
+        nameLower.includes('asphalt') ||
+        nameLower.includes('sidewalk') ||
+        nameLower.includes('pavement') ||
+        nameLower.includes('ground') ||
+        nameLower.includes('beach') ||
+        nameLower.includes('sand') ||
+        nameLower.includes('grass') ||
+        nameLower.includes('marking') ||
+        nameLower.includes('crosswalk') ||
+        nameLower.includes('zebra') ||
+        nameLower.includes('lane') ||
+        nameLower.includes('terrain');
+      obj.receiveShadow = true;
+      if (!isGroundSurface && !obj.castShadow) {
+        obj.castShadow = true;
+      }
+    });
 
     if (!isSoftwareGl) {
       renderer.compile(scene, camera);
@@ -866,6 +950,8 @@ export const UrbanverseCanvas: React.FC = () => {
       camZoomDist: DEFAULT_CHARACTER_ZOOM_M,
       targetCamZoomDist: DEFAULT_CHARACTER_ZOOM_M,
       footstepTimer: 0,
+      footstepSideSign: 1,
+      crowdLastPos: new Map<string, { x: number; z: number; dist: number; side: number }>(),
       engineSoundTimer: 0,
       telemetryTimer: 0.1,
       lastVehicleId: initialVehicleSpec.id,
@@ -1013,8 +1099,8 @@ export const UrbanverseCanvas: React.FC = () => {
       inputHub.cameraYawDelta -= dx * sens;
       inputHub.cameraPitchDelta = THREE.MathUtils.clamp(
         inputHub.cameraPitchDelta + dy * sens * ySign,
-        -0.4,
-        0.4
+        -0.55,
+        0.55
       );
     };
 
@@ -1401,7 +1487,12 @@ export const UrbanverseCanvas: React.FC = () => {
         const quality = resolveQualityProfile(store.graphicsPreset, isSoftwareGl, isMobileQuality);
         const targetPR = isSoftwareGl
           ? 0.75
-          : Math.min(window.devicePixelRatio || 1, quality.pixelRatioCap);
+          : Math.min(
+              window.devicePixelRatio || 1,
+              store.graphicsPreset === 'High' || store.graphicsPreset === 'Ultra'
+                ? 2.0
+                : quality.pixelRatioCap
+            );
         if (Math.abs(renderer.getPixelRatio() - targetPR) > 0.05) {
           renderer.setPixelRatio(targetPR);
         }
@@ -1413,8 +1504,8 @@ export const UrbanverseCanvas: React.FC = () => {
         );
         currentShadowConfig = currentDualShadowConfig.near;
         applyDualShadowConfigToSunLights(sunLight, sunLightWide, renderer, currentDualShadowConfig);
-        if (camera.far !== quality.cameraFar) {
-          camera.far = quality.cameraFar;
+        if (camera.far !== 600) {
+          camera.far = 600;
           camera.updateProjectionMatrix();
         }
         activePostFXEnabled = quality.postProcessingEnabled;
@@ -1966,17 +2057,27 @@ export const UrbanverseCanvas: React.FC = () => {
       const playerWorldY = sim.inVehicle ? sim.car.y : activeActor.y;
       const playerWorldZ = sim.inVehicle ? sim.car.z : activeActor.z;
 
-      // Keep both near and wide 2048px sun shadow cascades exact-texel snapped on the identical sun vector
+      // Phase 1 sun anchor: target = player (texel-snapped to eliminate shimmer), daytime offset = (28, 24, 12)
       const focusX = store.screen === 'playing' ? playerWorldX : 0;
       const focusY = store.screen === 'playing' ? playerWorldY : 0;
       const focusZ = store.screen === 'playing' ? playerWorldZ : 14;
-      const dirX = lightingFrame.sunDirection.x;
-      const dirY = Math.max(0.32, lightingFrame.sunDirection.y);
-      const dirZ = lightingFrame.sunDirection.z;
+      const arcBlend = Math.min(1, lightingFrame.sunsetFactor * 0.9 + lightingFrame.nightFactor);
+      const p1Len = Math.hypot(PHASE1_SUN_OFFSET.x, PHASE1_SUN_OFFSET.y, PHASE1_SUN_OFFSET.z) || 1;
+      const dirX = THREE.MathUtils.lerp(PHASE1_SUN_OFFSET.x / p1Len, lightingFrame.sunDirection.x, arcBlend);
+      const dirY = THREE.MathUtils.lerp(
+        PHASE1_SUN_OFFSET.y / p1Len,
+        Math.max(0.32, lightingFrame.sunDirection.y),
+        arcBlend
+      );
+      const dirZ = THREE.MathUtils.lerp(PHASE1_SUN_OFFSET.z / p1Len, lightingFrame.sunDirection.z, arcBlend);
       const dirLen = Math.hypot(dirX, dirY, dirZ) || 1;
       const sx = dirX / dirLen;
       const sy = dirY / dirLen;
       const sz = dirZ / dirLen;
+      latestSunDir.x = sx;
+      latestSunDir.y = sy;
+      latestSunDir.z = sz;
+      worldAtmosphere.setVisualSunDirection(latestSunDir);
 
       const shadowAnchor = computeTexelSnappedShadowAnchor(
         focusX,
@@ -1986,11 +2087,10 @@ export const UrbanverseCanvas: React.FC = () => {
       );
       sunLight.target.position.set(shadowAnchor.x, shadowAnchor.y, shadowAnchor.z);
       sunLight.target.updateMatrixWorld();
-      const sunArmNear = currentDualShadowConfig.near.frustumRadiusM * 2.4;
       sunLight.position.set(
-        shadowAnchor.x + sx * sunArmNear,
-        shadowAnchor.y + sy * sunArmNear,
-        shadowAnchor.z + sz * sunArmNear
+        shadowAnchor.x + sx * p1Len,
+        shadowAnchor.y + sy * p1Len,
+        shadowAnchor.z + sz * p1Len
       );
 
       if (sunLightWide.visible) {
@@ -2142,6 +2242,194 @@ export const UrbanverseCanvas: React.FC = () => {
             }))
           );
         }
+
+        // Wet-surface footstep drop rings (crowd) & vehicle tire spray (player + traffic fleet)
+        const outdoorsWetness = Math.max(
+          0.42,
+          surfaceWetness,
+          weatherFrame.rainIntensity,
+          isRainingNow ? 0.95 : 0
+        );
+        const roadWetness = Math.max(
+          0.52,
+          surfaceWetness,
+          weatherFrame.rainIntensity,
+          isRainingNow ? 1.0 : 0
+        );
+
+        // Moving crowd pedestrians: throw a ring of drops wherever each foot lands (stride-locked)
+        for (let ci = 0; ci < stage3Crowd.actors.length; ci++) {
+          const act = stage3Crowd.actors[ci];
+          const role = act.spec.role;
+          if (role !== 'walker' && role !== 'stroller' && role !== 'jogger') continue;
+          const ax = act.rig.root.position.x;
+          const ay = act.rig.root.position.y;
+          const az = act.rig.root.position.z;
+          if (Math.hypot(ax - camera.position.x, az - camera.position.z) > 38) continue;
+          const prev = sim.crowdLastPos.get(act.spec.id);
+          if (!prev) {
+            sim.crowdLastPos.set(act.spec.id, { x: ax, z: az, dist: 0, side: ci % 2 === 0 ? 1 : -1 });
+            continue;
+          }
+          const stepDist = Math.hypot(ax - prev.x, az - prev.z);
+          prev.x = ax;
+          prev.z = az;
+          prev.dist += stepDist;
+          const strideLen = role === 'jogger' ? 0.95 : role === 'walker' ? 0.68 : 0.56;
+          if (stepDist > 0.002 && stepDist < 2.0 && prev.dist >= strideLen) {
+            prev.dist -= strideLen;
+            prev.side *= -1;
+            const yaw = act.rig.root.rotation.y;
+            const fx = ax + Math.cos(yaw) * prev.side * 0.14;
+            const fz = az - Math.sin(yaw) * prev.side * 0.14;
+            wetSplashSpray.spawnFootstepRing(
+              fx,
+              ay,
+              fz,
+              outdoorsWetness * (role === 'jogger' ? 1.0 : 0.85),
+              role === 'jogger' ? 0.7 : 0
+            );
+          }
+        }
+
+        // Player vehicle tire spray (twin rear rooster tails + lighter front mist)
+        if (Math.abs(sim.car.speed) > 0.7 && !activeSpec.isWatercraft) {
+          const cSin = Math.sin(sim.car.heading);
+          const cCos = Math.cos(sim.car.heading);
+          const rightX = cCos;
+          const rightZ = -cSin;
+          const rearBack = -1.48;
+          const frontFwd = 1.38;
+          const halfTrack = 1.02;
+          const cY = sim.car.y;
+          // Rear tires
+          wetSplashSpray.spawnTireSprayBurst(
+            {
+              x: sim.car.x + rightX * halfTrack + cSin * rearBack,
+              y: cY,
+              z: sim.car.z + rightZ * halfTrack + cCos * rearBack,
+              fwdX: cSin,
+              fwdZ: cCos,
+              speedMps: sim.car.speed * 1.4,
+              widthScale: 1.05,
+              isRear: true,
+            },
+            dt,
+            roadWetness
+          );
+          wetSplashSpray.spawnTireSprayBurst(
+            {
+              x: sim.car.x - rightX * halfTrack + cSin * rearBack,
+              y: cY,
+              z: sim.car.z - rightZ * halfTrack + cCos * rearBack,
+              fwdX: cSin,
+              fwdZ: cCos,
+              speedMps: sim.car.speed * 1.4,
+              widthScale: 1.05,
+              isRear: true,
+            },
+            dt,
+            roadWetness
+          );
+          // Front tires (subtle lower mist)
+          wetSplashSpray.spawnTireSprayBurst(
+            {
+              x: sim.car.x + rightX * halfTrack + cSin * frontFwd,
+              y: cY,
+              z: sim.car.z + rightZ * halfTrack + cCos * frontFwd,
+              fwdX: cSin,
+              fwdZ: cCos,
+              speedMps: sim.car.speed * 1.2,
+              widthScale: 0.85,
+              isRear: false,
+            },
+            dt,
+            roadWetness
+          );
+          wetSplashSpray.spawnTireSprayBurst(
+            {
+              x: sim.car.x - rightX * halfTrack + cSin * frontFwd,
+              y: cY,
+              z: sim.car.z - rightZ * halfTrack + cCos * frontFwd,
+              fwdX: cSin,
+              fwdZ: cCos,
+              speedMps: sim.car.speed * 1.2,
+              widthScale: 0.85,
+              isRear: false,
+            },
+            dt,
+            roadWetness
+          );
+        }
+
+        // Moving Living City traffic fleet tire spray (within 85 m of camera)
+        const fleet = livingCity.getTrafficFleet();
+        for (let vi = 0; vi < fleet.length; vi++) {
+          const tc = fleet[vi];
+          const spd = Math.abs(tc.currentSpeed);
+          if (spd < 0.7) continue;
+          const vx = tc.mesh.position.x;
+          const vy = tc.mesh.position.y;
+          const vz = tc.mesh.position.z;
+          if (Math.hypot(vx - camera.position.x, vz - camera.position.z) > 85) continue;
+          const fwdZ = tc.dirZ >= 0 ? 1 : -1;
+          const isBike = tc.vehicleClass === 'motorcycle';
+          const isHeavy =
+            tc.vehicleClass === 'bus' ||
+            tc.vehicleClass === 'delivery_van' ||
+            tc.vehicleClass === 'municipal_service';
+          const rearZOffset = isHeavy ? -2.85 : isBike ? -0.75 : -1.55;
+          const trackX = isBike ? 0 : isHeavy ? 1.12 : 0.88;
+          const widthScale = isBike ? 0.55 : isHeavy ? 1.32 : 0.96;
+
+          if (isBike) {
+            wetSplashSpray.spawnTireSprayBurst(
+              {
+                x: vx,
+                y: vy,
+                z: vz + rearZOffset * fwdZ,
+                fwdX: 0,
+                fwdZ,
+                speedMps: spd,
+                widthScale,
+                isRear: true,
+              },
+              dt,
+              roadWetness
+            );
+          } else {
+            wetSplashSpray.spawnTireSprayBurst(
+              {
+                x: vx - trackX,
+                y: vy,
+                z: vz + rearZOffset * fwdZ,
+                fwdX: 0,
+                fwdZ,
+                speedMps: spd,
+                widthScale,
+                isRear: true,
+              },
+              dt,
+              roadWetness
+            );
+            wetSplashSpray.spawnTireSprayBurst(
+              {
+                x: vx + trackX,
+                y: vy,
+                z: vz + rearZOffset * fwdZ,
+                fwdX: 0,
+                fwdZ,
+                speedMps: spd,
+                widthScale,
+                isRear: true,
+              },
+              dt,
+              roadWetness
+            );
+          }
+        }
+
+        wetSplashSpray.update(dt, camera);
         npcSystem.setTalkingNpcId(store.activeConversationNpcId);
         closestNamedNPC = npcSystem.update(
           dt,
@@ -2319,6 +2607,16 @@ export const UrbanverseCanvas: React.FC = () => {
                 ? 1.4 / Math.max(90, scene.fog.far)
                 : undefined,
         });
+        camera.updateMatrixWorld();
+        weatherPostFX.applySunLight({
+          sunDirection: latestSunDir,
+          sunColorHex: latestLightingFrame.sunColorHex,
+          cloudCoverage: latestWeatherFrame.cloudCoverage,
+          rainIntensity: latestWeatherFrame.rainIntensity,
+          nightFactor,
+          sunsetFactor: latestLightingFrame.sunsetFactor,
+          isIndoors: Boolean(latestWeatherFrame.isIndoorsSheltered),
+        });
         weatherPostFX.render(activePostFXEnabled);
         hasRenderedOnce = true;
         if (isSoftwareGl) afterDraw(tick);
@@ -2329,11 +2627,7 @@ export const UrbanverseCanvas: React.FC = () => {
       // ACTIVE GAMEPLAY UPDATE (strictly frozen during Pause or blocking Modals)
       if (store.screen === 'playing' && !isSimulationFrozen) {
         sim.camYaw += inputHub.cameraYawDelta;
-        sim.camPitch = THREE.MathUtils.clamp(
-          sim.camPitch + inputHub.cameraPitchDelta,
-          0.06,
-          1.15
-        );
+        sim.camPitch = clampCameraPitchRad(sim.camPitch + inputHub.cameraPitchDelta);
         if (Math.abs(inputHub.cameraZoomDelta) > 1e-4) {
           sim.targetCamZoomDist = clampCameraZoomDist(
             sim.targetCamZoomDist + inputHub.cameraZoomDelta
@@ -2350,8 +2644,93 @@ export const UrbanverseCanvas: React.FC = () => {
         if (inputHub.consumeJustPressed('KeyH')) {
           store.toggleHeadlights();
         }
-        if (inputHub.consumeJustPressed('KeyV') || inputHub.consumeJustPressed('KeyC')) {
+        if (inputHub.consumeJustPressed('KeyV')) {
           store.cycleCameraPerspective();
+        }
+        if (inputHub.consumeJustPressed('KeyC')) {
+          if (sim.isSeated) {
+            sim.isSeated = false;
+            sim.standingUpTimer = 0.42;
+            soundEngine.playFootstep(false);
+          } else if (sim.inVehicle && !vehicleEntryExitCtrl.isBusy() && !sim.isTransitioningVehicle) {
+            const beganExit = vehicleEntryExitCtrl.beginExit({
+              car: {
+                vehicleId: store.selectedVehicleId,
+                specId: store.selectedVehicleId,
+                x: sim.car.x,
+                y: sim.car.y,
+                z: sim.car.z,
+                heading: sim.car.heading,
+                physicsDomain: getVehicleById(store.activeCatalogVehicleId).physicsDomain,
+                speed: sim.car.speed,
+              },
+              buildings: cachedCollidableBuildings,
+              dynamicObstacles: dynamicColliders,
+              allowWaterExit: Boolean(activeSpec.isWatercraft),
+            });
+            if (beganExit) {
+              sim.isTransitioningVehicle = true;
+              sim.vehicleExitAnimTimer = 0.85;
+              playerLocomotion.reset();
+              soundEngine.playVehicleDoor(false);
+            }
+          } else if (!sim.inVehicle && !vehicleEntryExitCtrl.isBusy() && !sim.isTransitioningVehicle) {
+            const nearBench = findNearestStage8Bench(activeActor.x, activeActor.z, 2.8);
+            const distCar = Math.hypot(activeActor.x - sim.car.x, activeActor.z - sim.car.z);
+            if (nearBench && distCar > 3.2) {
+              activeActor.x = nearBench.x;
+              activeActor.z = nearBench.z;
+              activeActor.heading = nearBench.facingRad;
+              sim.isSeated = true;
+              sim.isCrouching = false;
+              playerLocomotion.reset();
+              soundEngine.playFootstep(false);
+            } else if (distCar <= 4.8) {
+              const beganEntry = vehicleEntryExitCtrl.beginEntry({
+                actor: activeActor,
+                vehicle: {
+                  vehicleId: store.selectedVehicleId,
+                  specId: store.selectedVehicleId,
+                  name: activeSpec.name,
+                  x: sim.car.x,
+                  y: sim.car.y,
+                  z: sim.car.z,
+                  heading: sim.car.heading,
+                  physicsDomain: getVehicleById(store.activeCatalogVehicleId).physicsDomain,
+                },
+                seatRole: 'driver',
+                occupantId: 'player',
+              });
+              if (beganEntry) {
+                sim.isSeated = false;
+                sim.isCrouching = false;
+                sim.isTransitioningVehicle = true;
+                sim.vehicleEntryAnimTimer = 0.85;
+                playerLocomotion.reset();
+                soundEngine.playVehicleDoor(true);
+              }
+            }
+          }
+        }
+        if (inputHub.consumeJustPressed('KeyI') && !sim.inVehicle) {
+          const people = stage3Crowd.getActorPositions();
+          let bestPerson: { id: string; name: string; x: number; z: number; dist: number } | null = null;
+          for (const p of people) {
+            const d = Math.hypot(p.x - activeActor.x, p.z - activeActor.z);
+            if (d <= 12 && (!bestPerson || d < bestPerson.dist)) {
+              bestPerson = { id: p.id, name: p.name, x: p.x, z: p.z, dist: d };
+            }
+          }
+          const speakerName =
+            bestPerson?.name ??
+            STAGE8_RESIDENT_NAMES[Math.floor(elapsed) % STAGE8_RESIDENT_NAMES.length];
+          if (bestPerson) {
+            stage3Crowd.triggerGreetWave(bestPerson.id, activeActor.x, activeActor.z, 3.6);
+          }
+          sim.greetAnimTimer = 0.9;
+          const greeting = buildStage8ShopDirection(activeActor.x, activeActor.z, speakerName, 'BAKERY');
+          (window as unknown as { __URBANVERSE_STAGE8_EVENT__?: (p: typeof greeting) => void })
+            .__URBANVERSE_STAGE8_EVENT__?.(greeting);
         }
         if (inputHub.consumeJustPressed('KeyZ') || inputHub.consumeJustPressed('ControlLeft')) {
           if (!sim.inVehicle && !sim.isSeated && !sim.isClimbingLadder && !sim.isTransitioningVehicle) {
@@ -3357,6 +3736,10 @@ export const UrbanverseCanvas: React.FC = () => {
         }
         if (vehTransitionStep.justCompletedEntry) {
           sim.camYaw = sim.car.heading + Math.PI;
+          sim.targetCamZoomDist = DEFAULT_VEHICLE_ZOOM_M;
+        }
+        if (vehTransitionStep.justCompletedExit) {
+          sim.targetCamZoomDist = DEFAULT_CHARACTER_ZOOM_M;
         }
 
         if (vehTransitionStep.isTransitioning) {
@@ -3757,6 +4140,27 @@ export const UrbanverseCanvas: React.FC = () => {
 
               if (loco.footstepJustTriggered) {
                 soundEngine.playFootstep(loco.isSprinting);
+                const insideAnyShop = getStage5ShopContainingPoint(activeActor.x, activeActor.z) !== null;
+                if (activeActor.grounded && !insideBuildingName && !insideAnyShop) {
+                  sim.footstepSideSign *= -1;
+                  const fSin = Math.sin(activeActor.heading);
+                  const fCos = Math.cos(activeActor.heading);
+                  const footX = activeActor.x + fCos * sim.footstepSideSign * 0.16 + fSin * 0.08;
+                  const footZ = activeActor.z - fSin * sim.footstepSideSign * 0.16 + fCos * 0.08;
+                  const footWet = Math.max(
+                    0.58,
+                    surfaceWetness,
+                    weatherFrame.rainIntensity,
+                    isRainingNow ? 1.0 : 0
+                  );
+                  wetSplashSpray.spawnFootstepRing(
+                    footX,
+                    activeActor.y,
+                    footZ,
+                    footWet,
+                    loco.isSprinting ? 1.0 : 0.0
+                  );
+                }
               }
 
               if (activeActor.grounded) {
@@ -3784,6 +4188,21 @@ export const UrbanverseCanvas: React.FC = () => {
                 season: store.season,
                 dt,
               });
+
+              // Stage 8 solid collision pass: Stage 5 walls, Stage 6 trees/poles/hydrants/fountain, Stage 3 people & active car hull
+              if (!sim.inVehicle) {
+                const wallRes = resolveSolidAabbWalls(activeActor.x, activeActor.z, 0.36, stage5WallBoxes);
+                activeActor.x = wallRes.x;
+                activeActor.z = wallRes.z;
+                const solidCircles = [
+                  ...stage6Nature.colliders,
+                  ...stage3Crowd.getActorPositions(),
+                  { id: 's8_player_car', x: sim.car.x, z: sim.car.z, radius: 1.35 },
+                ];
+                const circRes = resolveSolidCircleObstacles(activeActor.x, activeActor.z, 0.34, solidCircles);
+                activeActor.x = circRes.x;
+                activeActor.z = circRes.z;
+              }
 
               if (charRes.justJumped) {
                 sim.coyoteTimer = 0;
@@ -4309,7 +4728,12 @@ export const UrbanverseCanvas: React.FC = () => {
           interiorRoomBounds: activeStage5Room,
         });
 
-        globalCameraManager.applyDampedCamera(camera, camPose, dt, convNpcPos ? 5.5 : 8.5);
+        globalCameraManager.applyDampedCamera(
+          camera,
+          camPose,
+          dt,
+          convNpcPos ? 5.5 : CAMERA_FOLLOW_LAMBDA
+        );
         _camTarget.set(camPose.lookAt.x, camPose.lookAt.y, camPose.lookAt.z);
         _desiredCamPos.set(camPose.position.x, camPose.position.y, camPose.position.z);
 
@@ -4416,7 +4840,7 @@ export const UrbanverseCanvas: React.FC = () => {
               ? buildingAccess.message.replace(/\s*\(Accessible Interior\)/i, '')
               : null,
             safetyAlertLevel: currentSafetyAlert,
-            timeOfDay: store.screen === 'startup' ? activeHour : liveTimeOfDay,
+            timeOfDay: liveTimeOfDay,
             physicsTelemetry,
             worldDiagnostics: {
               targetLandAreaKm2: ISLAND_GEOGRAPHY_AUDIT.targetLandAreaKm2,
@@ -4482,6 +4906,16 @@ export const UrbanverseCanvas: React.FC = () => {
               ? 1.4 / Math.max(90, scene.fog.far)
               : undefined,
       });
+      camera.updateMatrixWorld();
+      weatherPostFX.applySunLight({
+        sunDirection: latestSunDir,
+        sunColorHex: latestLightingFrame.sunColorHex,
+        cloudCoverage: latestWeatherFrame.cloudCoverage,
+        rainIntensity: latestWeatherFrame.rainIntensity,
+        nightFactor,
+        sunsetFactor: latestLightingFrame.sunsetFactor,
+        isIndoors: Boolean(latestWeatherFrame.isIndoorsSheltered),
+      });
       weatherPostFX.render(activePostFXEnabled);
       hasRenderedOnce = true;
 
@@ -4506,6 +4940,9 @@ export const UrbanverseCanvas: React.FC = () => {
         fps: Math.round(sim.fpsSmoothed),
         terrain: terrainChunkManager.getStats(),
         roadReflections: planarRoadReflections.getStats(),
+        wetSplashSpray: wetSplashSpray.getStats(),
+        sunRaymarch: weatherPostFX.getSunRaymarchStats(),
+        bloom: weatherPostFX.getBloomStats(),
         stage1LightAndCamera: {
           toneMapping: renderer.toneMapping === THREE.ACESFilmicToneMapping ? 'ACESFilmic' : 'other',
           outputColorSpace: renderer.outputColorSpace,
@@ -4553,6 +4990,15 @@ export const UrbanverseCanvas: React.FC = () => {
           rainVisible: rainInst.visible,
           rainCount: rainInst.count,
           audioMuted: useGameStore.getState().audioMuted,
+        },
+        stage8: {
+          walkSpeedMps: STAGE8_WALK_SPEED_MPS,
+          runSpeedMps: STAGE8_RUN_SPEED_MPS,
+          wallColliderCount: stage5WallBoxes.length,
+          propColliderCount: stage6Nature.colliders.length,
+          peopleColliderCount: stage3Crowd.getStats().totalPeople,
+          isSeated: sim.isSeated,
+          inVehicle: sim.inVehicle,
         },
         phase41Environment: environmentDetails.getStats(),
         phase42Showcase: {
@@ -4890,6 +5336,7 @@ export const UrbanverseCanvas: React.FC = () => {
       stage5World.dispose();
       stage6Nature.dispose();
       stage7LampPools.dispose();
+      wetSplashSpray.dispose();
       livingCity.dispose(scene);
       animalManager.dispose(scene);
       policeManager.dispose(scene);

@@ -179,9 +179,9 @@ const ALL_GROUPS: VehicleCategoryGroup[] = [
 ];
 
 export const PAINT_FINISH_OPTIONS: PaintFinishOption[] = [
-  { id: 'gloss', label: 'Factory Gloss', roughness: 0.36, metalness: 0.35, clearcoat: 0.95, clearcoatRoughness: 0.08, price: 0 },
-  { id: 'metallic', label: 'Metallic Flake', roughness: 0.2, metalness: 0.78, clearcoat: 1.0, clearcoatRoughness: 0.07, price: 650 },
-  { id: 'pearl', label: 'Iridescent Pearl', roughness: 0.18, metalness: 0.58, clearcoat: 1.0, clearcoatRoughness: 0.05, price: 950 },
+  { id: 'gloss', label: 'Factory Gloss', roughness: 0.34, metalness: 0.35, clearcoat: 1.0, clearcoatRoughness: 0.03, price: 0 },
+  { id: 'metallic', label: 'Metallic Flake', roughness: 0.2, metalness: 0.78, clearcoat: 1.0, clearcoatRoughness: 0.025, price: 650 },
+  { id: 'pearl', label: 'Iridescent Pearl', roughness: 0.18, metalness: 0.58, clearcoat: 1.0, clearcoatRoughness: 0.02, price: 950 },
   { id: 'matte', label: 'Stealth Matte', roughness: 0.72, metalness: 0.18, clearcoat: 0.08, clearcoatRoughness: 0.65, price: 850 },
   { id: 'satin', label: 'Touring Satin', roughness: 0.44, metalness: 0.48, clearcoat: 0.45, clearcoatRoughness: 0.3, price: 750 },
   { id: 'anodized', label: 'Anodized Alloy', roughness: 0.26, metalness: 0.88, clearcoat: 0.72, clearcoatRoughness: 0.15, price: 1100 },

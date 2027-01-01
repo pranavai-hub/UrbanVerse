@@ -12,6 +12,10 @@ import {
   VisualDamageDescriptors,
 } from './vehicleConditionAndCustomisation';
 import {
+  MIRROR_CLEARCOAT_ROUGHNESS,
+  applyMirrorClearcoatFresnel,
+} from './clearcoatFresnelPaint';
+import {
   VehicleCategoryGroup,
   VehicleLodTier,
   VehicleSilhouetteArchetype,
@@ -145,13 +149,16 @@ export function createSportsCarRig(
   chassisGroup.position.y = 0.36;
   root.add(chassisGroup);
 
-  const bodyPaintMat = new THREE.MeshPhysicalMaterial({
-    color: new THREE.Color(colorHex),
-    metalness: 0.75,
-    roughness: VEHICLE_PBR_ROUGHNESS.carPaint,
-    clearcoat: 1.0,
-    clearcoatRoughness: 0.08,
-  });
+  const bodyPaintMat = applyMirrorClearcoatFresnel(
+    new THREE.MeshPhysicalMaterial({
+      color: new THREE.Color(colorHex),
+      metalness: 0.78,
+      roughness: VEHICLE_PBR_ROUGHNESS.carPaint,
+      clearcoat: 1.0,
+      clearcoatRoughness: MIRROR_CLEARCOAT_ROUGHNESS,
+    }),
+    { clearcoat: 1.0, clearcoatRoughness: MIRROR_CLEARCOAT_ROUGHNESS, fresnelSheenStrength: 1.15 }
+  );
 
   const carbonMat = new THREE.MeshStandardMaterial({
     color: 0x0f172a,

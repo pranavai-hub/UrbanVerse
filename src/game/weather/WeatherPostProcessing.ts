@@ -1,10 +1,25 @@
 import * as THREE from 'three';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
-import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
-import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { BlendedWeatherFrame, WeatherAtmosphereParams } from './WeatherManager';
+import {
+  BloomMipDimension,
+  DEFAULT_BLOOM_RADIUS,
+  DEFAULT_BLOOM_STRENGTH,
+  DEFAULT_BLOOM_THRESHOLD,
+  SEVEN_MIP_BLOOM_LEVELS,
+  SevenMipBloomPass,
+} from './sevenMipBloomPass';
+import {
+  SUN_RAYMARCH_DAY_COLOR_HEX,
+  SUN_RAYMARCH_DEFAULT_SAMPLES,
+  SunRaymarchShader,
+  SunRaymarchStats,
+  computeSunRaymarchColorHex,
+  computeSunRaymarchStrength,
+  projectSunToScreenUv,
+} from './sunRaymarchEffect';
 
 /**
  * Custom Environmental Color Grading, Atmospheric Mist & Vignette ShaderPass.
@@ -78,8 +93,30 @@ const WeatherGradeShader = {
   `,
 };
 
+export interface SunLightRaymarchInput {
+  sunDirection: { x: number; y: number; z: number };
+  sunColorHex: number;
+  cloudCoverage: number;
+  rainIntensity: number;
+  nightFactor: number;
+  sunsetFactor: number;
+  isIndoors: boolean;
+}
+
+export interface BloomPipelineStats {
+  activeOnGpu: boolean;
+  mipCount: number;
+  strength: number;
+  radius: number;
+  threshold: number;
+  mipSizes: BloomMipDimension[];
+}
+
 export interface WeatherPostProcessingController {
   applyWeather: (blended: BlendedWeatherFrame, elapsed: number) => void;
+  applySunLight: (input: SunLightRaymarchInput) => void;
+  getSunRaymarchStats: () => SunRaymarchStats;
+  getBloomStats: () => BloomPipelineStats;
   render: (enablePostProcessing: boolean) => void;
   resize: (width: number, height: number) => void;
   dispose: () => void;
@@ -93,10 +130,57 @@ export function createWeatherPostProcessingPipeline(
   height: number,
   isSoftwareGl: boolean
 ): WeatherPostProcessingController {
+  const defaultHexStr = `#${SUN_RAYMARCH_DAY_COLOR_HEX.toString(16).padStart(6, '0')}`;
+  const lastSunStats: SunRaymarchStats = {
+    activeOnGpu: !isSoftwareGl,
+    strength: 0,
+    sunScreenU: 0.5,
+    sunScreenV: 0.75,
+    inFront: false,
+    visibility: 0,
+    sunColorHex: defaultHexStr,
+    samples: SUN_RAYMARCH_DEFAULT_SAMPLES,
+  };
+
+  const updateSunState = (input: SunLightRaymarchInput) => {
+    const proj = projectSunToScreenUv(input.sunDirection, camera);
+    const strength = computeSunRaymarchStrength({
+      sunElevation: input.sunDirection.y,
+      cloudCoverage: input.cloudCoverage,
+      rainIntensity: input.rainIntensity,
+      nightFactor: input.nightFactor,
+      sunsetFactor: input.sunsetFactor,
+      isIndoors: input.isIndoors,
+      visibility: proj.visibility,
+    });
+    const warmHex = computeSunRaymarchColorHex(input.sunColorHex, input.sunsetFactor);
+
+    lastSunStats.strength = Number(strength.toFixed(3));
+    lastSunStats.sunScreenU = Number(proj.u.toFixed(3));
+    lastSunStats.sunScreenV = Number(proj.v.toFixed(3));
+    lastSunStats.inFront = proj.inFront;
+    lastSunStats.visibility = Number(proj.visibility.toFixed(3));
+    lastSunStats.sunColorHex = `#${warmHex.toString(16).padStart(6, '0')}`;
+
+    return { proj, strength, warmHex };
+  };
+
   // Per Three.js software-WebGL guidelines, skip multi-pass EffectComposer on software renderers
   if (isSoftwareGl) {
     return {
       applyWeather: () => {},
+      applySunLight: (input: SunLightRaymarchInput) => {
+        updateSunState(input);
+      },
+      getSunRaymarchStats: () => ({ ...lastSunStats }),
+      getBloomStats: () => ({
+        activeOnGpu: false,
+        mipCount: SEVEN_MIP_BLOOM_LEVELS,
+        strength: 0,
+        radius: DEFAULT_BLOOM_RADIUS,
+        threshold: DEFAULT_BLOOM_THRESHOLD,
+        mipSizes: [],
+      }),
       render: () => {
         renderer.render(scene, camera);
       },
@@ -105,16 +189,48 @@ export function createWeatherPostProcessingPipeline(
     };
   }
 
-  const composer = new EffectComposer(renderer);
-  const renderPass = new RenderPass(scene, camera);
-  composer.addPass(renderPass);
+  const pixelRatio = renderer.getPixelRatio();
+  const rtW = Math.max(1, Math.floor(width * pixelRatio));
+  const rtH = Math.max(1, Math.floor(height * pixelRatio));
+  const isWebGL2 = renderer.capabilities.isWebGL2;
+  const hasHalfFloatRender =
+    isWebGL2 ||
+    renderer.extensions.has('EXT_color_buffer_half_float') ||
+    renderer.extensions.has('EXT_color_buffer_float');
+  const rtColorType = hasHalfFloatRender ? THREE.HalfFloatType : THREE.UnsignedByteType;
 
-  const bloomPass = new UnrealBloomPass(
-    new THREE.Vector2(Math.max(1, Math.floor(width / 2)), Math.max(1, Math.floor(height / 2))),
-    0.12,
-    0.28,
-    0.94
-  );
+  // Dedicated color + depth target so the scene renders once per frame and tDepth is never clobbered by ping-pong passes
+  const depthTexture = new THREE.DepthTexture(rtW, rtH);
+  depthTexture.type = isWebGL2 ? THREE.UnsignedIntType : THREE.UnsignedShortType;
+  depthTexture.minFilter = THREE.NearestFilter;
+  depthTexture.magFilter = THREE.NearestFilter;
+
+  const sceneTarget = new THREE.WebGLRenderTarget(rtW, rtH, {
+    type: rtColorType,
+    minFilter: THREE.LinearFilter,
+    magFilter: THREE.LinearFilter,
+    depthBuffer: true,
+    depthTexture,
+  });
+  sceneTarget.texture.name = 'WeatherPostFX.sceneColorDepth';
+
+  const composer = new EffectComposer(renderer);
+
+  // Empty textureID keeps tDiffuse bound directly to sceneTarget.texture instead of composer.readBuffer
+  const sunRaymarchPass = new ShaderPass(SunRaymarchShader, '');
+  sunRaymarchPass.uniforms.tDiffuse.value = sceneTarget.texture;
+  sunRaymarchPass.uniforms.tDepth.value = depthTexture;
+  sunRaymarchPass.uniforms.uCameraNear.value = camera.near;
+  sunRaymarchPass.uniforms.uCameraFar.value = camera.far;
+  sunRaymarchPass.uniforms.uAspect.value = width / Math.max(1, height);
+  composer.addPass(sunRaymarchPass);
+
+  const bloomPass = new SevenMipBloomPass(rtW, rtH, {
+    strength: DEFAULT_BLOOM_STRENGTH,
+    radius: DEFAULT_BLOOM_RADIUS,
+    threshold: DEFAULT_BLOOM_THRESHOLD,
+    renderTargetType: rtColorType,
+  });
   composer.addPass(bloomPass);
 
   const weatherGradePass = new ShaderPass(WeatherGradeShader);
@@ -125,9 +241,10 @@ export function createWeatherPostProcessingPipeline(
 
   return {
     applyWeather: (blended: BlendedWeatherFrame, elapsed: number) => {
-      bloomPass.strength = blended.bloomStrength;
-      bloomPass.radius = blended.bloomRadius;
-      bloomPass.threshold = blended.bloomThreshold;
+      // Keep bloom threshold strictly above linear white (1.02+) so only HDR bright parts bloom
+      bloomPass.strength = Math.max(0.18, blended.bloomStrength * 1.65);
+      bloomPass.radius = Math.max(0.55, Math.min(0.95, 0.35 + blended.bloomRadius));
+      bloomPass.threshold = Math.max(1.02, blended.bloomThreshold);
 
       weatherGradePass.uniforms.uSaturation.value = blended.saturation;
       weatherGradePass.uniforms.uContrast.value = blended.contrast;
@@ -141,19 +258,55 @@ export function createWeatherPostProcessingPipeline(
       weatherGradePass.uniforms.uLightning.value = blended.lightningFlash;
       weatherGradePass.uniforms.uTime.value = elapsed;
     },
+    applySunLight: (input: SunLightRaymarchInput) => {
+      const { proj, strength, warmHex } = updateSunState(input);
+      sunRaymarchPass.uniforms.uSunScreenPos.value.set(proj.u, proj.v);
+      sunRaymarchPass.uniforms.uSunColor.value.setHex(warmHex);
+      sunRaymarchPass.uniforms.uStrength.value = strength;
+      sunRaymarchPass.uniforms.uCameraNear.value = camera.near;
+      sunRaymarchPass.uniforms.uCameraFar.value = camera.far;
+    },
+    getSunRaymarchStats: () => ({ ...lastSunStats }),
+    getBloomStats: () => ({
+      activeOnGpu: bloomPass.enabled,
+      mipCount: bloomPass.mipCount,
+      strength: Number(bloomPass.strength.toFixed(3)),
+      radius: Number(bloomPass.radius.toFixed(3)),
+      threshold: Number(bloomPass.threshold.toFixed(3)),
+      mipSizes: bloomPass.getMipDimensions(),
+    }),
     render: (enablePostProcessing: boolean) => {
-      if (enablePostProcessing) {
+      const sunRaysActive = sunRaymarchPass.uniforms.uStrength.value > 0.002;
+      if (enablePostProcessing || sunRaysActive) {
+        // Always run 7-mip HDR bloom alongside sun raymarch so bright super-white sources glow across all 7 sizes
+        bloomPass.enabled = true;
+        weatherGradePass.enabled = enablePostProcessing;
+        renderer.setRenderTarget(sceneTarget);
+        renderer.clear();
+        renderer.render(scene, camera);
+        renderer.setRenderTarget(null);
         composer.render();
       } else {
         renderer.render(scene, camera);
       }
     },
     resize: (w: number, h: number) => {
+      const pr = renderer.getPixelRatio();
+      const targetW = Math.max(1, Math.floor(w * pr));
+      const targetH = Math.max(1, Math.floor(h * pr));
+      sceneTarget.setSize(targetW, targetH);
+      sunRaymarchPass.uniforms.tDepth.value = depthTexture;
+      sunRaymarchPass.uniforms.uAspect.value = w / Math.max(1, h);
       composer.setSize(w, h);
-      bloomPass.resolution.set(Math.max(1, Math.floor(w / 2)), Math.max(1, Math.floor(h / 2)));
+      bloomPass.setSize(targetW, targetH);
     },
     dispose: () => {
+      depthTexture.dispose();
+      sceneTarget.dispose();
+      sunRaymarchPass.dispose();
       bloomPass.dispose();
+      weatherGradePass.dispose();
+      outputPass.dispose();
       composer.dispose();
     },
   };

@@ -56,12 +56,12 @@ export interface LocomotionStepResult {
 }
 
 export const LOCOMOTION_GAIT_SPEEDS = {
-  crouch: 2.85,
-  walkSlow: 2.05,
-  walk: 3.45,
-  run: 6.1,
-  sprint: 9.4,
-  swim: 3.15,
+  crouch: 1.0,
+  walkSlow: 1.0,
+  walk: 1.4,
+  run: 1.4,
+  sprint: 4.0,
+  swim: 2.2,
 } as const;
 
 export function normalizeAngleSigned(angleRad: number): number {
