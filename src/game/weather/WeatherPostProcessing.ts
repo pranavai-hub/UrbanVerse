@@ -20,6 +20,15 @@ import {
   computeSunRaymarchStrength,
   projectSunToScreenUv,
 } from './sunRaymarchEffect';
+import {
+  CameraMotionBlurInput,
+  CameraMotionBlurShader,
+  CameraMotionBlurStats,
+  MOTION_BLUR_DEFAULT_SAMPLES,
+  computeMotionBlurShutterScale,
+  computeViewProjDelta,
+  shouldResetCameraHistory,
+} from './cameraMotionBlur';
 
 /**
  * Custom Environmental Color Grading, Atmospheric Mist & Vignette ShaderPass.
@@ -115,8 +124,10 @@ export interface BloomPipelineStats {
 export interface WeatherPostProcessingController {
   applyWeather: (blended: BlendedWeatherFrame, elapsed: number) => void;
   applySunLight: (input: SunLightRaymarchInput) => void;
+  applyMotionBlur: (input: CameraMotionBlurInput) => void;
   getSunRaymarchStats: () => SunRaymarchStats;
   getBloomStats: () => BloomPipelineStats;
+  getMotionBlurStats: () => CameraMotionBlurStats;
   render: (enablePostProcessing: boolean) => void;
   resize: (width: number, height: number) => void;
   dispose: () => void;
@@ -165,12 +176,68 @@ export function createWeatherPostProcessingPipeline(
     return { proj, strength, warmHex };
   };
 
+  const curViewProj = new THREE.Matrix4();
+  const invViewProj = new THREE.Matrix4();
+  const prevViewProj = new THREE.Matrix4();
+  const prevCamPos = new THREE.Vector3();
+  let hasPrevCamera = false;
+  let lastViewProjDelta = 0;
+
+  const lastMotionStats: CameraMotionBlurStats = {
+    activeOnGpu: !isSoftwareGl,
+    enabled: false,
+    shutterScale: 0,
+    cameraDeltaM: 0,
+    viewProjDelta: 0,
+    runnerInnerRadiusM: 0.72,
+    runnerOuterRadiusM: 1.32,
+    samples: MOTION_BLUR_DEFAULT_SAMPLES,
+  };
+
+  const updateMotionCameraState = (input: CameraMotionBlurInput) => {
+    camera.updateMatrixWorld();
+    camera.matrixWorldInverse.copy(camera.matrixWorld).invert();
+    curViewProj.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse);
+    invViewProj.copy(curViewProj).invert();
+
+    const reset = Boolean(input.resetHistory) || shouldResetCameraHistory(prevCamPos, camera.position, hasPrevCamera);
+    const camDelta = hasPrevCamera ? prevCamPos.distanceTo(camera.position) : 0;
+    if (reset) {
+      prevViewProj.copy(curViewProj);
+    }
+
+    lastViewProjDelta = computeViewProjDelta(curViewProj, prevViewProj);
+    const shutterScale =
+      input.enabled && !reset && lastViewProjDelta > 1e-4
+        ? computeMotionBlurShutterScale(input.dt)
+        : 0;
+
+    lastMotionStats.enabled = input.enabled;
+    lastMotionStats.shutterScale = Number(shutterScale.toFixed(3));
+    lastMotionStats.cameraDeltaM = Number(camDelta.toFixed(3));
+    lastMotionStats.viewProjDelta = Number(lastViewProjDelta.toFixed(5));
+    lastMotionStats.runnerInnerRadiusM = input.runner.innerRadiusM;
+    lastMotionStats.runnerOuterRadiusM = input.runner.outerRadiusM;
+
+    return { shutterScale, reset };
+  };
+
+  const commitPrevCameraState = () => {
+    prevViewProj.copy(curViewProj);
+    prevCamPos.copy(camera.position);
+    hasPrevCamera = true;
+  };
+
   // Per Three.js software-WebGL guidelines, skip multi-pass EffectComposer on software renderers
   if (isSoftwareGl) {
     return {
       applyWeather: () => {},
       applySunLight: (input: SunLightRaymarchInput) => {
         updateSunState(input);
+      },
+      applyMotionBlur: (input: CameraMotionBlurInput) => {
+        updateMotionCameraState(input);
+        commitPrevCameraState();
       },
       getSunRaymarchStats: () => ({ ...lastSunStats }),
       getBloomStats: () => ({
@@ -181,6 +248,7 @@ export function createWeatherPostProcessingPipeline(
         threshold: DEFAULT_BLOOM_THRESHOLD,
         mipSizes: [],
       }),
+      getMotionBlurStats: () => ({ ...lastMotionStats }),
       render: () => {
         renderer.render(scene, camera);
       },
@@ -233,6 +301,10 @@ export function createWeatherPostProcessingPipeline(
   });
   composer.addPass(bloomPass);
 
+  const motionBlurPass = new ShaderPass(CameraMotionBlurShader);
+  motionBlurPass.uniforms.tDepth.value = depthTexture;
+  composer.addPass(motionBlurPass);
+
   const weatherGradePass = new ShaderPass(WeatherGradeShader);
   composer.addPass(weatherGradePass);
 
@@ -266,6 +338,25 @@ export function createWeatherPostProcessingPipeline(
       sunRaymarchPass.uniforms.uCameraNear.value = camera.near;
       sunRaymarchPass.uniforms.uCameraFar.value = camera.far;
     },
+    applyMotionBlur: (input: CameraMotionBlurInput) => {
+      const { shutterScale } = updateMotionCameraState(input);
+      motionBlurPass.uniforms.uInvViewProj.value.copy(invViewProj);
+      motionBlurPass.uniforms.uPrevViewProj.value.copy(prevViewProj);
+      motionBlurPass.uniforms.uShutterScale.value = shutterScale;
+      motionBlurPass.uniforms.uRunnerStart.value.set(
+        input.runner.feetX,
+        input.runner.feetY,
+        input.runner.feetZ
+      );
+      motionBlurPass.uniforms.uRunnerEnd.value.set(
+        input.runner.feetX,
+        input.runner.feetY + input.runner.heightM,
+        input.runner.feetZ
+      );
+      motionBlurPass.uniforms.uRunnerInnerRadius.value = input.runner.innerRadiusM;
+      motionBlurPass.uniforms.uRunnerOuterRadius.value = input.runner.outerRadiusM;
+      commitPrevCameraState();
+    },
     getSunRaymarchStats: () => ({ ...lastSunStats }),
     getBloomStats: () => ({
       activeOnGpu: bloomPass.enabled,
@@ -275,11 +366,14 @@ export function createWeatherPostProcessingPipeline(
       threshold: Number(bloomPass.threshold.toFixed(3)),
       mipSizes: bloomPass.getMipDimensions(),
     }),
+    getMotionBlurStats: () => ({ ...lastMotionStats }),
     render: (enablePostProcessing: boolean) => {
       const sunRaysActive = sunRaymarchPass.uniforms.uStrength.value > 0.002;
-      if (enablePostProcessing || sunRaysActive) {
+      const motionBlurActive = motionBlurPass.uniforms.uShutterScale.value > 0.001;
+      if (enablePostProcessing || sunRaysActive || motionBlurActive) {
         // Always run 7-mip HDR bloom alongside sun raymarch so bright super-white sources glow across all 7 sizes
-        bloomPass.enabled = true;
+        bloomPass.enabled = enablePostProcessing || sunRaysActive;
+        motionBlurPass.enabled = motionBlurActive;
         weatherGradePass.enabled = enablePostProcessing;
         renderer.setRenderTarget(sceneTarget);
         renderer.clear();
@@ -296,6 +390,7 @@ export function createWeatherPostProcessingPipeline(
       const targetH = Math.max(1, Math.floor(h * pr));
       sceneTarget.setSize(targetW, targetH);
       sunRaymarchPass.uniforms.tDepth.value = depthTexture;
+      motionBlurPass.uniforms.tDepth.value = depthTexture;
       sunRaymarchPass.uniforms.uAspect.value = w / Math.max(1, h);
       composer.setSize(w, h);
       bloomPass.setSize(targetW, targetH);
@@ -305,6 +400,7 @@ export function createWeatherPostProcessingPipeline(
       sceneTarget.dispose();
       sunRaymarchPass.dispose();
       bloomPass.dispose();
+      motionBlurPass.dispose();
       weatherGradePass.dispose();
       outputPass.dispose();
       composer.dispose();

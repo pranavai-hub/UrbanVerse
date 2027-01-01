@@ -442,16 +442,18 @@ export function computeAtmosphericFrame(params: {
       ? Math.max(0, 1 - Math.abs(params.lighting.worldHour - 7.15) / 2.65)
       : 0;
   const morningZenith: [number, number, number] = [0.46, 0.57, 0.71];
-  const dayBlueGreyZenith: [number, number, number] = [0.5, 0.61, 0.75];
+  const dayBlueGreyZenith: [number, number, number] = [0.36, 0.49, 0.67];
 
-  let zenith = lerpRgb(loc.zenithRgb, dayBlueGreyZenith, 0.55 * (1 - cloud * 0.5) * (1 - night));
+  let zenith = lerpRgb(loc.zenithRgb, dayBlueGreyZenith, 0.72 * (1 - cloud * 0.45) * (1 - night));
   zenith = lerpRgb(zenith, overcastZenith, cloud * 0.72);
   zenith = lerpRgb(zenith, stormZenith, rain * 0.65);
-  zenith = lerpRgb(zenith, morningZenith, morning * 0.35 * (1 - cloud * 0.6));
+  zenith = lerpRgb(zenith, morningZenith, morning * 0.25 * (1 - cloud * 0.6));
   zenith = lerpRgb(zenith, sunsetZenith, sunset * 0.65 * loc.sunsetWarmthBias);
   zenith = lerpRgb(zenith, loc.nightRgb, night);
 
-  let horizon = lerpRgb(loc.horizonRgb, stage1HazeHorizon, 0.94 * (1 - cloud * 0.55) * (1 - night));
+  const clearDryMix = (1 - Math.min(1, cloud * 1.4)) * (1 - Math.min(1, rain * 2.0)) * (1 - night) * (1 - sunset * 0.85);
+  let horizon = lerpRgb(loc.horizonRgb, stage1HazeHorizon, Math.max(0.94, clearDryMix) * (1 - cloud * 0.55) * (1 - night));
+  horizon = lerpRgb(horizon, stage1HazeHorizon, clearDryMix * 0.98);
   horizon = lerpRgb(horizon, overcastHorizon, cloud * 0.75);
   horizon = lerpRgb(horizon, stormHorizon, rain * 0.68);
   horizon = lerpRgb(horizon, sunsetHorizon, sunset * 0.78 * loc.sunsetWarmthBias);
@@ -583,6 +585,7 @@ export class WorldAtmosphereController {
         uCloudCover: { value: 0.14 },
         uSunGlow: { value: 0.65 },
         uHazeBand: { value: 0.24 },
+        uCloudTime: { value: 0.0 },
       },
       vertexShader: /* glsl */ `
         varying vec3 vWorldDir;
@@ -602,7 +605,36 @@ export class WorldAtmosphereController {
         uniform float uCloudCover;
         uniform float uSunGlow;
         uniform float uHazeBand;
+        uniform float uCloudTime;
         varying vec3 vWorldDir;
+
+        float skyHash21(vec2 p) {
+          p = fract(p * vec2(123.34, 456.21));
+          p += dot(p, p + 45.32);
+          return fract(p.x * p.y);
+        }
+
+        float skyNoise(vec2 p) {
+          vec2 i = floor(p);
+          vec2 f = fract(p);
+          f = f * f * (3.0 - 2.0 * f);
+          float a = skyHash21(i);
+          float b = skyHash21(i + vec2(1.0, 0.0));
+          float c = skyHash21(i + vec2(0.0, 1.0));
+          float d = skyHash21(i + vec2(1.0, 1.0));
+          return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);
+        }
+
+        float skyFbm(vec2 p) {
+          float v = 0.0;
+          float amp = 0.5;
+          for (int i = 0; i < 4; i++) {
+            v += amp * skyNoise(p);
+            p = p * 2.03 + vec2(17.1, 31.7);
+            amp *= 0.5;
+          }
+          return v;
+        }
 
         void main() {
           vec3 dir = normalize(vWorldDir);
@@ -627,8 +659,24 @@ export class WorldAtmosphereController {
             col += vec3(0.08, 0.11, 0.19) * band * nightClear * 0.6;
           }
 
-          // Super-white HDR solar disc (~18x linear) + HDR corona + Mie forward scatter halo
+          // Soft wispy procedural clouds drifting overhead (faded smoothly near horizon for zero seam)
           vec3 sDir = normalize(uSunDir);
+          if (h > 0.04) {
+            vec2 cloudUv = (dir.xz / (h + 0.28)) * 1.45 + vec2(uCloudTime * 0.012, uCloudTime * 0.005);
+            float cShape = skyFbm(cloudUv);
+            float coverage = mix(0.62, 0.34, clamp(uCloudCover, 0.0, 1.0));
+            float cloudMask = smoothstep(coverage, coverage + 0.26, cShape);
+            float horizonFade = smoothstep(0.05, 0.26, h);
+            float cloudSunLit = 0.5 + 0.5 * max(0.0, dot(dir, sDir));
+            vec3 cloudCol = mix(
+              mix(vec3(0.86, 0.90, 0.95), vec3(0.98, 0.95, 0.90), cloudSunLit * 0.55),
+              vec3(0.22, 0.26, 0.34),
+              uNightFactor
+            );
+            col = mix(col, cloudCol, cloudMask * horizonFade * mix(0.32, 0.58, clamp(uCloudCover, 0.0, 1.0)));
+          }
+
+          // Super-white HDR solar disc (~18x linear) + HDR corona + Mie forward scatter halo
           float sunDot = max(0.0, dot(dir, sDir));
           float halo = pow(sunDot, 16.0) * 0.34 * uSunGlow;
           float corona = pow(sunDot, 220.0) * 3.2 * uSunGlow;
@@ -654,7 +702,9 @@ export class WorldAtmosphereController {
             col += vec3(0.84, 0.9, 1.0) * (moonMask * phaseSide * 0.75 + moonHalo * illum) * moonGlowVis;
           }
 
-          gl_FragColor = vec4(col, 1.0);
+          // Subtle screen-space triangular dither eliminates 8-bit sky gradient banding
+          float dither = (skyHash21(gl_FragCoord.xy) + skyHash21(gl_FragCoord.xy + 13.7) - 1.0) / 255.0;
+          gl_FragColor = vec4(max(col + dither, vec3(0.0)), 1.0);
           #include <tonemapping_fragment>
           #include <colorspace_fragment>
         }
@@ -801,6 +851,7 @@ export class WorldAtmosphereController {
     this.skyMat.uniforms.uCloudCover.value = params.weather.cloudCoverage;
     this.skyMat.uniforms.uSunGlow.value = frame.sunGlowStrength;
     this.skyMat.uniforms.uHazeBand.value = frame.hazeBandHeight;
+    this.skyMat.uniforms.uCloudTime.value = this.elapsedClock;
 
     this.starMat.uniforms.uTime.value = this.elapsedClock;
     this.starMat.uniforms.uVisibility.value = starVis;
@@ -825,7 +876,11 @@ export class WorldAtmosphereController {
       this.scene.background.copy(this.curHorizon);
     }
     if (this.scene.fog instanceof THREE.Fog) {
-      const weatherTighten = Math.max(0.45, 1 - params.weather.rainIntensity * 0.35 - params.weather.cloudCoverage * 0.15);
+      // Clear dry weather stays locked exactly at Phase 1/2 linear fog 95 m -> 330 m
+      const isClearDry = params.weather.rainIntensity < 0.05 && params.weather.cloudCoverage < 0.25;
+      const weatherTighten = isClearDry
+        ? 1.0
+        : Math.max(0.45, 1 - params.weather.rainIntensity * 0.35 - Math.max(0, params.weather.cloudCoverage - 0.25) * 0.18);
       this.scene.fog.color.copy(this.curHorizon);
       this.scene.fog.near = 95 * weatherTighten;
       this.scene.fog.far = 330 * weatherTighten;

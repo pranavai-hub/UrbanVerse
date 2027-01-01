@@ -447,6 +447,9 @@ export const UrbanverseCanvas: React.FC = () => {
     const sunLightWide = new THREE.DirectionalLight(0xffffff, 1.0);
     sunLightWide.position.set(240, 84, 120);
     applyDualShadowConfigToSunLights(sunLight, sunLightWide, renderer, currentDualShadowConfig);
+    // Phase 2: strictly ONE shadow-casting sun (2048x2048, +/-30m around player, PCFShadowMap radius 3)
+    sunLightWide.castShadow = false;
+    sunLightWide.visible = false;
     scene.add(sunLight);
     scene.add(sunLight.target);
     scene.add(sunLightWide);
@@ -870,13 +873,47 @@ export const UrbanverseCanvas: React.FC = () => {
     );
     const weatherCloudCanopy = createWeatherCloudCanopy(scene);
 
-    // Phase 1 shadow audit: ensure people, cars, trees, poles, buildings cast shadows; ground, roads, pavements, walls receive shadows
+    // Phase 2 shadow & reflection audit:
+    //  - People, cars, tyres, trees, poles, buildings cast shadows; ground, roads, pavements, walls receive shadows
+    //  - Very small non-instanced objects (< 0.22 m radius) do NOT cast shadows
+    //  - alphaTest materials (leaves, fences) receive matching customDepthMaterial for shaped shadows
+    //  - Glossy surfaces (paint, glass, water, metal) show sky reflections; asphalt, cloth, walls stay mostly matte
+    const autoAlphaDepthMatCache = new Map<string, THREE.MeshDepthMaterial>();
+    const ensureAlphaCutoutDepthMaterial = (obj: THREE.Mesh, mat: THREE.Material) => {
+      if (obj.customDepthMaterial || !(mat.alphaTest > 0)) return;
+      const std = mat as THREE.MeshStandardMaterial;
+      if (!std.map && !std.alphaMap) return;
+      let depthMat = autoAlphaDepthMatCache.get(std.uuid);
+      if (!depthMat) {
+        depthMat = new THREE.MeshDepthMaterial({
+          depthPacking: THREE.RGBADepthPacking,
+          map: std.map ?? undefined,
+          alphaMap: std.alphaMap ?? undefined,
+          alphaTest: std.alphaTest,
+          side: std.side,
+        });
+        autoAlphaDepthMatCache.set(std.uuid, depthMat);
+      }
+      obj.customDepthMaterial = depthMat;
+    };
+
+    const isVerySmallMesh = (obj: THREE.Mesh): boolean => {
+      if (obj instanceof THREE.InstancedMesh) return false;
+      const geo = obj.geometry;
+      if (!geo) return true;
+      if (!geo.boundingSphere) geo.computeBoundingSphere();
+      const baseR = geo.boundingSphere?.radius ?? 0;
+      const maxScale = Math.max(Math.abs(obj.scale.x), Math.abs(obj.scale.y), Math.abs(obj.scale.z));
+      return baseR * maxScale < 0.22;
+    };
+
     const ensureShadows = (root: THREE.Object3D, cast: boolean, receive: boolean) => {
       root.traverse((obj) => {
         if (obj instanceof THREE.Mesh) {
-          const mat = obj.material;
-          if (mat instanceof THREE.MeshBasicMaterial || mat instanceof THREE.ShaderMaterial) return;
-          if (cast) obj.castShadow = true;
+          const mat = Array.isArray(obj.material) ? obj.material[0] : obj.material;
+          if (!mat || mat instanceof THREE.MeshBasicMaterial || mat instanceof THREE.ShaderMaterial) return;
+          ensureAlphaCutoutDepthMaterial(obj, mat);
+          if (cast && !isVerySmallMesh(obj)) obj.castShadow = true;
           if (receive) obj.receiveShadow = true;
         }
       });
@@ -887,13 +924,16 @@ export const UrbanverseCanvas: React.FC = () => {
     ensureShadows(parkedFleetGroup, true, true);
     ensureShadows(stage5World.group, true, true);
     ensureShadows(stage6Nature.group, true, true);
+
     scene.traverse((obj: THREE.Object3D) => {
       if (!(obj instanceof THREE.Mesh)) return;
-      const mat = Array.isArray(obj.material) ? obj.material[0] : obj.material;
-      if (!mat || mat instanceof THREE.MeshBasicMaterial || mat instanceof THREE.ShaderMaterial) return;
-      if (mat.transparent && mat.opacity < 0.75) return;
+      const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
+      const primaryMat = mats[0];
+      if (!primaryMat || primaryMat instanceof THREE.MeshBasicMaterial || primaryMat instanceof THREE.ShaderMaterial) return;
+      ensureAlphaCutoutDepthMaterial(obj, primaryMat);
+
       const nameLower = `${obj.name} ${obj.parent?.name ?? ''}`.toLowerCase();
-      if (
+      const isSkyOrFx =
         nameLower.includes('sky') ||
         nameLower.includes('star') ||
         nameLower.includes('rain') ||
@@ -902,11 +942,55 @@ export const UrbanverseCanvas: React.FC = () => {
         nameLower.includes('lamp_pool') ||
         nameLower.includes('halo') ||
         nameLower.includes('reflection') ||
-        nameLower.includes('ocean') ||
-        nameLower.includes('water')
-      ) {
-        return;
+        nameLower.includes('spray') ||
+        nameLower.includes('droplet') ||
+        nameLower.includes('splash');
+
+      // Reflection response balance: glossy paint/glass/water/metal reflect sky; asphalt/cloth/walls stay matte
+      const isWater = nameLower.includes('ocean') || nameLower.includes('water');
+      const isGlassOrPaint =
+        nameLower.includes('glass') ||
+        nameLower.includes('window') ||
+        nameLower.includes('windshield') ||
+        nameLower.includes('body_paint') ||
+        nameLower.includes('car_paint');
+      const isMatteSurface =
+        nameLower.includes('road') ||
+        nameLower.includes('asphalt') ||
+        nameLower.includes('sidewalk') ||
+        nameLower.includes('pavement') ||
+        nameLower.includes('ground') ||
+        nameLower.includes('marking') ||
+        nameLower.includes('crosswalk') ||
+        nameLower.includes('zebra') ||
+        nameLower.includes('lane') ||
+        nameLower.includes('brick') ||
+        nameLower.includes('plaster') ||
+        nameLower.includes('concrete') ||
+        nameLower.includes('wall') ||
+        nameLower.includes('cloth') ||
+        nameLower.includes('fabric') ||
+        nameLower.includes('shirt') ||
+        nameLower.includes('pants') ||
+        nameLower.includes('shorts');
+
+      for (const m of mats) {
+        if (!(m instanceof THREE.MeshStandardMaterial)) continue;
+        const isPhys = m instanceof THREE.MeshPhysicalMaterial;
+        const hasClearcoat = isPhys && m.clearcoat > 0.25;
+        if (isWater || isGlassOrPaint || hasClearcoat || m.metalness >= 0.55) {
+          m.envMapIntensity = Math.max(m.envMapIntensity, 1.05);
+        } else if (isMatteSurface) {
+          m.envMapIntensity = Math.min(m.envMapIntensity, 0.28);
+          if (nameLower.includes('asphalt') || nameLower.includes('road') || nameLower.includes('wall') || nameLower.includes('cloth')) {
+            m.roughness = Math.max(m.roughness, 0.72);
+          }
+        }
       }
+
+      if (isSkyOrFx || isWater) return;
+      if (primaryMat.transparent && primaryMat.opacity < 0.75 && !(primaryMat.alphaTest > 0)) return;
+
       const isGroundSurface =
         nameLower.includes('road') ||
         nameLower.includes('asphalt') ||
@@ -922,7 +1006,9 @@ export const UrbanverseCanvas: React.FC = () => {
         nameLower.includes('lane') ||
         nameLower.includes('terrain');
       obj.receiveShadow = true;
-      if (!isGroundSurface && !obj.castShadow) {
+      if (isVerySmallMesh(obj)) {
+        obj.castShadow = false;
+      } else if (!isGroundSurface && !obj.castShadow) {
         obj.castShadow = true;
       }
     });
@@ -1504,6 +1590,8 @@ export const UrbanverseCanvas: React.FC = () => {
         );
         currentShadowConfig = currentDualShadowConfig.near;
         applyDualShadowConfigToSunLights(sunLight, sunLightWide, renderer, currentDualShadowConfig);
+        sunLightWide.castShadow = false;
+        sunLightWide.visible = false;
         if (camera.far !== 600) {
           camera.far = 600;
           camera.updateProjectionMatrix();
@@ -2083,7 +2171,8 @@ export const UrbanverseCanvas: React.FC = () => {
         focusX,
         focusY,
         focusZ,
-        currentDualShadowConfig.near
+        currentDualShadowConfig.near,
+        latestSunDir
       );
       sunLight.target.position.set(shadowAnchor.x, shadowAnchor.y, shadowAnchor.z);
       sunLight.target.updateMatrixWorld();
@@ -2616,6 +2705,19 @@ export const UrbanverseCanvas: React.FC = () => {
           nightFactor,
           sunsetFactor: latestLightingFrame.sunsetFactor,
           isIndoors: Boolean(latestWeatherFrame.isIndoorsSheltered),
+        });
+        weatherPostFX.applyMotionBlur({
+          dt,
+          enabled: false,
+          resetHistory: true,
+          runner: {
+            feetX: sim.inVehicle ? sim.car.x : activeActor.x,
+            feetY: sim.inVehicle ? sim.car.y : activeActor.y,
+            feetZ: sim.inVehicle ? sim.car.z : activeActor.z,
+            heightM: sim.inVehicle ? 1.55 : 1.75,
+            innerRadiusM: sim.inVehicle ? 2.35 : 0.72,
+            outerRadiusM: sim.inVehicle ? 3.35 : 1.32,
+          },
         });
         weatherPostFX.render(activePostFXEnabled);
         hasRenderedOnce = true;
@@ -4916,6 +5018,18 @@ export const UrbanverseCanvas: React.FC = () => {
         sunsetFactor: latestLightingFrame.sunsetFactor,
         isIndoors: Boolean(latestWeatherFrame.isIndoorsSheltered),
       });
+      weatherPostFX.applyMotionBlur({
+        dt,
+        enabled: store.screen === 'playing' && !isSimulationFrozen,
+        runner: {
+          feetX: sim.inVehicle ? sim.car.x : activeActor.x,
+          feetY: sim.inVehicle ? sim.car.y : activeActor.y,
+          feetZ: sim.inVehicle ? sim.car.z : activeActor.z,
+          heightM: sim.inVehicle ? 1.55 : 1.75,
+          innerRadiusM: sim.inVehicle ? 2.35 : 0.72,
+          outerRadiusM: sim.inVehicle ? 3.35 : 1.32,
+        },
+      });
       weatherPostFX.render(activePostFXEnabled);
       hasRenderedOnce = true;
 
@@ -4943,6 +5057,7 @@ export const UrbanverseCanvas: React.FC = () => {
         wetSplashSpray: wetSplashSpray.getStats(),
         sunRaymarch: weatherPostFX.getSunRaymarchStats(),
         bloom: weatherPostFX.getBloomStats(),
+        motionBlur: weatherPostFX.getMotionBlurStats(),
         stage1LightAndCamera: {
           toneMapping: renderer.toneMapping === THREE.ACESFilmicToneMapping ? 'ACESFilmic' : 'other',
           outputColorSpace: renderer.outputColorSpace,

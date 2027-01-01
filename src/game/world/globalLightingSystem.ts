@@ -664,13 +664,52 @@ export function computeTexelSnappedShadowAnchor(
   focusX: number,
   focusY: number,
   focusZ: number,
-  shadowConfig: ShadowQualityConfig
+  shadowConfig: ShadowQualityConfig,
+  sunDir?: { x: number; y: number; z: number }
 ): { x: number; y: number; z: number } {
-  const step = Math.max(0.05, shadowConfig.worldUnitsPerTexel);
+  const step = Math.max(0.005, shadowConfig.worldUnitsPerTexel);
+  if (!sunDir) {
+    return {
+      x: Math.round(focusX / step) * step,
+      y: Math.round(focusY / step) * step,
+      z: Math.round(focusZ / step) * step,
+    };
+  }
+
+  // Orthonormal light-space basis so shadow-map texels stay locked to the world as the player moves in any direction
+  const fLen = Math.hypot(sunDir.x, sunDir.y, sunDir.z) || 1;
+  const fx = sunDir.x / fLen;
+  const fy = sunDir.y / fLen;
+  const fz = sunDir.z / fLen;
+
+  const upRefX = 0;
+  const upRefY = Math.abs(fy) > 0.99 ? 0 : 1;
+  const upRefZ = Math.abs(fy) > 0.99 ? 1 : 0;
+
+  let rx = upRefY * fz - upRefZ * fy;
+  let ry = upRefZ * fx - upRefX * fz;
+  let rz = upRefX * fy - upRefY * fx;
+  const rLen = Math.hypot(rx, ry, rz) || 1;
+  rx /= rLen;
+  ry /= rLen;
+  rz /= rLen;
+
+  const ux = fy * rz - fz * ry;
+  const uy = fz * rx - fx * rz;
+  const uz = fx * ry - fy * rx;
+
+  const lx = focusX * rx + focusY * ry + focusZ * rz;
+  const ly = focusX * ux + focusY * uy + focusZ * uz;
+  const lz = focusX * fx + focusY * fy + focusZ * fz;
+
+  const slx = Math.round(lx / step) * step;
+  const sly = Math.round(ly / step) * step;
+  const slz = Math.round(lz / step) * step;
+
   return {
-    x: Math.round(focusX / step) * step,
-    y: Math.round(focusY / step) * step,
-    z: Math.round(focusZ / step) * step,
+    x: rx * slx + ux * sly + fx * slz,
+    y: ry * slx + uy * sly + fy * slz,
+    z: rz * slx + uz * sly + fz * slz,
   };
 }
 
@@ -867,15 +906,15 @@ export function buildEquirectangularSkyHdriData(
       cirrusAlpha: 0.28,
     },
     day_clear: {
-      zenith: [0.18, 0.48, 1.05],
-      horizonCool: [0.78, 0.9, 1.04],
-      horizonWarm: [1.18, 1.12, 0.98],
-      ground: [0.22, 0.24, 0.27],
-      sunDir: [0.2, 0.82, 0.53],
-      sunColor: [1.0, 0.96, 0.88],
-      sunDiscGain: 12.0,
-      sunHaloGain: 1.1,
-      cirrusAlpha: 0.16,
+      zenith: [0.22, 0.34, 0.54],
+      horizonCool: [0.46, 0.6, 0.78],
+      horizonWarm: [0.58, 0.68, 0.8],
+      ground: [0.16, 0.14, 0.1],
+      sunDir: [28, 24, 12],
+      sunColor: [1.0, 0.86, 0.68],
+      sunDiscGain: 14.0,
+      sunHaloGain: 1.0,
+      cirrusAlpha: 0.22,
     },
     day_overcast: {
       zenith: [0.34, 0.4, 0.48],
