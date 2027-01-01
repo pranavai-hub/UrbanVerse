@@ -1,17 +1,23 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import {
+  LAGOON_REFLECTION_EXCLUDED_LAYER,
+  LAGOON_WATER_CONSTANTS,
   OCEAN_WAVE_COMPONENTS,
   UNIFIED_LAKES_CATALOG,
   UNIFIED_WATERFALLS_CATALOG,
   UnifiedWaterDisturbanceRegistry,
   auditIslandRivers,
   computeAnimatedFoamFactor,
+  computeLagoonReflectedCameraState,
   computeMarineVesselWaterSync,
   computeUnderwaterAtmosphere,
   computeWaterQualityTier,
+  createLagoonPlanarReflectionPass,
+  createProceduralLagoonNormalMap,
   createUnifiedOceanShaderMaterial,
   getSeaStateFromWeather,
+  resolveLagoonReflectionConfig,
   sampleAnimatedCaustics,
   sampleOceanWaveHeightAndNormal,
   sampleRiverFlowAt,
@@ -138,9 +144,80 @@ describe('Phases 73–75: Unified Ocean, Rivers, Lakes, Waterfalls, Foam, Causti
     reg.prune(3.0);
     assert.equal(reg.getActiveCount(), 0);
 
-    // Shader material creation & disposal
+    // Calm lagoon water shader material creation, settings & disposal
     const shader = createUnifiedOceanShaderMaterial('low');
-    assert.equal(shader.material.isShaderMaterial, true);
+    assert.equal(shader.material.isMeshPhysicalMaterial, true);
+    assert.equal(shader.material.fog, true);
+    assert.equal(shader.material.toneMapped, true);
+    assert.equal(shader.material.userData.isUnifiedLagoonWaterShader, true);
+    assert.equal(shader.uniforms.uShallowColor.value.getHex(), 0x2f7f80);
+    assert.equal(shader.uniforms.uDeepColor.value.getHex(), 0x0b3440);
+    assert.equal(shader.uniforms.uTileSizeA.value, 6);
+    assert.equal(shader.uniforms.uTileSizeB.value, 25);
+    assert.equal(shader.uniforms.uScrollSpeedA.value, 0.03);
+    assert.equal(shader.uniforms.uScrollSpeedB.value, 0.05);
+    assert.equal(shader.uniforms.uFresnelF0.value, 0.02);
+    assert.ok(LAGOON_WATER_CONSTANTS.maxCalmWaveAmplitudeM <= 0.05);
+
+    const dirDot =
+      LAGOON_WATER_CONSTANTS.scrollDirA[0] * LAGOON_WATER_CONSTANTS.scrollDirB[0] +
+      LAGOON_WATER_CONSTANTS.scrollDirA[1] * LAGOON_WATER_CONSTANTS.scrollDirB[1];
+    assert.ok(Math.abs(dirDot) < 0.3, 'Two normal maps should scroll in clearly different directions');
+
+    const mapA = createProceduralLagoonNormalMap('fine_6m', 64);
+    assert.equal(mapA.image.width, 64);
+    assert.equal(mapA.image.height, 64);
+    mapA.dispose();
+    shader.dispose();
+  });
+
+  it('configures lagoon-only planar reflection with 1280x720 HalfFloat, phone halving + every-2nd-frame cadence, mirrored camera, and layer masking', () => {
+    const desktopCfg = resolveLagoonReflectionConfig(false);
+    assert.equal(desktopCfg.width, 1280);
+    assert.equal(desktopCfg.height, 720);
+    assert.equal(desktopCfg.updateIntervalFrames, 1);
+    assert.equal(desktopCfg.waterHeight, -0.38);
+    assert.equal(desktopCfg.distortionStrength, 0.02);
+    assert.equal(desktopCfg.excludedLayer, LAGOON_REFLECTION_EXCLUDED_LAYER);
+
+    const phoneCfg = resolveLagoonReflectionConfig(true);
+    assert.equal(phoneCfg.width, 640);
+    assert.equal(phoneCfg.height, 360);
+    assert.equal(phoneCfg.updateIntervalFrames, 2);
+
+    const mirrored = computeLagoonReflectedCameraState(
+      [10, 4.62, -20],
+      [0.8, -0.2, 0.5],
+      [0, 1, 0],
+      -0.38
+    );
+    assert.equal(mirrored.position[0], 10);
+    assert.ok(Math.abs(mirrored.position[1] - -5.38) < 1e-6);
+    assert.equal(mirrored.position[2], -20);
+    assert.ok(Math.abs(mirrored.target[1] - -5.18) < 1e-6);
+    assert.deepEqual(mirrored.up, [0, -1, 0]);
+
+    const shader = createUnifiedOceanShaderMaterial('high');
+    const pass = createLagoonPlanarReflectionPass(false, shader);
+    const statsDesktop = pass.getStats();
+    assert.equal(statsDesktop.width, 1280);
+    assert.equal(statsDesktop.height, 720);
+    assert.equal(statsDesktop.halfFloat, true);
+    assert.equal(statsDesktop.updateIntervalFrames, 1);
+    assert.equal(statsDesktop.distortionStrength, 0.02);
+    assert.equal(shader.uniforms.uPlanarReflection.value, pass.renderTarget.texture);
+    assert.equal(shader.uniforms.uReflectionNormalStrength.value, 0.02);
+    assert.equal(pass.virtualCamera.layers.isEnabled(0), true);
+    assert.equal(pass.virtualCamera.layers.isEnabled(LAGOON_REFLECTION_EXCLUDED_LAYER), false);
+
+    pass.setPhoneMode(true);
+    const statsPhone = pass.getStats();
+    assert.equal(statsPhone.width, 640);
+    assert.equal(statsPhone.height, 360);
+    assert.equal(statsPhone.updateIntervalFrames, 2);
+
+    pass.dispose();
+    assert.equal(shader.uniforms.uPlanarReflection.value, null);
     shader.dispose();
   });
 });

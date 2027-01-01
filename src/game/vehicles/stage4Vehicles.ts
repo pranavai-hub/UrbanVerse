@@ -89,43 +89,141 @@ export function updateVehicleWheelsAndSteer(
   }
 }
 
+let _carConceptTemplateCache: Promise<THREE.Group | null> | null = null;
+let _missingCarWarned = false;
+const CAR_CONCEPT_PAINT_REGEX = /(paint|body|chassis|car_color)/i;
+
+function warnMissingCarConceptFile(reason: string): void {
+  if (_missingCarWarned) return;
+  _missingCarWarned = true;
+  console.warn(
+    `[UrbanVerse] Missing car GLB "${CAR_CONCEPT_GLB_URL}" (${reason}). ` +
+      `Add this file at public/assets/models/vehicles/car_concept.glb. Using procedural car fallback.`
+  );
+}
+
+function loadCarConceptTemplateOnce(): Promise<THREE.Group | null> {
+  if (_carConceptTemplateCache) return _carConceptTemplateCache;
+
+  _carConceptTemplateCache = (async (): Promise<THREE.Group | null> => {
+    if (typeof window === 'undefined' || typeof fetch === 'undefined') return null;
+    try {
+      const resp = await fetch(CAR_CONCEPT_GLB_URL, { method: 'HEAD' });
+      const contentType = resp.headers.get('content-type') || '';
+      if (!resp.ok || /text\/html/i.test(contentType)) {
+        warnMissingCarConceptFile(
+          !resp.ok ? `HTTP ${resp.status}` : 'received HTML fallback instead of GLB binary'
+        );
+        return null;
+      }
+
+      const loader = new GLTFLoader();
+      const gltf = await loader.loadAsync(CAR_CONCEPT_GLB_URL);
+      const root = gltf.scene;
+      root.updateMatrixWorld(true);
+
+      // Normalize once to standard ~4.4 m car length with tyres resting cleanly on y = 0
+      const box = new THREE.Box3().setFromObject(root);
+      const size = new THREE.Vector3();
+      box.getSize(size);
+      const longestHorizontal = Math.max(size.x, size.z);
+      if (longestHorizontal > 0.5) {
+        const s = 4.4 / longestHorizontal;
+        root.scale.multiplyScalar(s);
+        root.position.y -= box.min.y * s;
+        // Align longest axis with local +Z forward convention if model is oriented along X
+        if (size.x > size.z * 1.2) {
+          root.rotation.y = Math.PI / 2;
+        }
+      }
+
+      root.traverse((obj) => {
+        if (!(obj instanceof THREE.Mesh)) return;
+        obj.castShadow = true;
+        obj.receiveShadow = true;
+      });
+      return root;
+    } catch (err) {
+      warnMissingCarConceptFile(err instanceof Error ? err.message : String(err));
+      return null;
+    }
+  })();
+
+  return _carConceptTemplateCache;
+}
+
 /**
- * Attempts to load Khronos "Car Concept" by Eric Chadwick (CC BY 4.0).
- * Returns null gracefully when public/assets/models/vehicles/car_concept.glb is absent.
+ * Loads Khronos "Car Concept" by Eric Chadwick (CC BY 4.0) ONCE, caches it,
+ * and returns a cloned THREE.Group with per-instance recolored paint materials.
+ * Logs a clear console warning once and returns null gracefully if absent.
  */
 export async function tryLoadCarConceptGlb(
   paintColorHex?: number
 ): Promise<THREE.Group | null> {
-  if (typeof window === 'undefined' || typeof fetch === 'undefined') return null;
-  try {
-    const resp = await fetch(CAR_CONCEPT_GLB_URL, { method: 'HEAD' });
-    if (!resp.ok) return null;
-    const loader = new GLTFLoader();
-    const gltf = await loader.loadAsync(CAR_CONCEPT_GLB_URL);
-    const root = gltf.scene;
-    root.traverse((obj) => {
+  const template = await loadCarConceptTemplateOnce();
+  if (!template) return null;
+
+  const clone = template.clone(true);
+  if (paintColorHex !== undefined) {
+    clone.traverse((obj) => {
       if (!(obj instanceof THREE.Mesh)) return;
-      obj.castShadow = true;
-      obj.receiveShadow = true;
-      if (paintColorHex !== undefined) {
-        const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
-        for (const m of mats) {
+      if (Array.isArray(obj.material)) {
+        obj.material = obj.material.map((m) => {
           if (
             m instanceof THREE.MeshStandardMaterial &&
-            /(paint|body|chassis|car_color)/i.test(m.name || obj.name)
+            CAR_CONCEPT_PAINT_REGEX.test(m.name || obj.name)
           ) {
-            m.color.setHex(paintColorHex);
-            m.roughness = VEHICLE_PBR_ROUGHNESS.carPaint;
-            m.metalness = 0.72;
-            m.needsUpdate = true;
+            const copy = m.clone();
+            copy.color.setHex(paintColorHex);
+            copy.roughness = VEHICLE_PBR_ROUGHNESS.carPaint;
+            copy.metalness = 0.72;
+            copy.needsUpdate = true;
+            return copy;
           }
-        }
+          return m;
+        });
+      } else if (
+        obj.material instanceof THREE.MeshStandardMaterial &&
+        CAR_CONCEPT_PAINT_REGEX.test(obj.material.name || obj.name)
+      ) {
+        const copy = obj.material.clone();
+        copy.color.setHex(paintColorHex);
+        copy.roughness = VEHICLE_PBR_ROUGHNESS.carPaint;
+        copy.metalness = 0.72;
+        copy.needsUpdate = true;
+        obj.material = copy;
       }
     });
-    return root;
-  } catch {
-    return null;
   }
+  return clone;
+}
+
+/**
+ * Attaches a cloned car_concept.glb onto a procedural vehicleGroup, hiding the fallback
+ * shell children once loaded while keeping position, rotation, and contact shadow/glows.
+ */
+export async function attachCarConceptGlbToVehicle(
+  vehicleGroup: THREE.Group,
+  paintColorHex?: number,
+  isDisposed?: () => boolean
+): Promise<boolean> {
+  const glb = await tryLoadCarConceptGlb(paintColorHex);
+  if (!glb || isDisposed?.()) return false;
+  if (vehicleGroup.userData.carConceptGlbRoot) return true;
+
+  for (const child of vehicleGroup.children) {
+    if (child.userData?.keepWithGlbCar) continue;
+    child.visible = false;
+  }
+  glb.name = 'glb_car_concept';
+  vehicleGroup.add(glb);
+  vehicleGroup.userData.carConceptGlbRoot = glb;
+  return true;
+}
+
+export function resetCarConceptCacheForTest(): void {
+  _carConceptTemplateCache = null;
+  _missingCarWarned = false;
 }
 
 const _plateCache = new Map<string, THREE.CanvasTexture | null>();

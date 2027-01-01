@@ -124,14 +124,14 @@ export function applySeasonalEnvironment(
   const mat = handles.waterMaterial as THREE.MeshStandardMaterial & {
     uniforms?: Record<string, { value: unknown }>;
   };
-  if (mat.color) {
+  if (mat.color && !mat.userData?.isUnifiedLagoonWaterShader) {
     mat.color.setHex(seasonParams.waterHex);
   }
 }
 
 /**
- * Animates multi-layered ocean water wave motion and shoreline foam surge.
- * Compatible with both MeshStandardMaterial fallback and Phase 73–75 ShaderMaterial.
+ * Animates multi-layered ocean water wave motion and calm lagoon shoreline surge.
+ * Compatible with MeshStandardMaterial fallback and MeshPhysicalMaterial lagoon water shader.
  */
 export function updateOceanWaves(
   waterMesh: THREE.Mesh,
@@ -140,13 +140,15 @@ export function updateOceanWaves(
   waveHeightScale = 1.0
 ) {
   const mat = waterMesh.material as THREE.ShaderMaterial | THREE.MeshStandardMaterial;
-  const isShader = Boolean((mat as THREE.ShaderMaterial).isShaderMaterial);
+  const isShader = Boolean(
+    (mat as THREE.ShaderMaterial).isShaderMaterial || mat.userData?.isUnifiedLagoonWaterShader
+  );
   waterMesh.position.y = isShader
     ? -0.38
     : -0.4 + Math.sin(elapsed * 1.5) * 0.05 * waveHeightScale;
-  shorelineFoamMesh.position.x = 64.2 + Math.sin(elapsed * 2.1) * 0.65 * waveHeightScale;
+  shorelineFoamMesh.position.x = 64.2 + Math.sin(elapsed * 1.35) * 0.25 * waveHeightScale;
   const foamMat = shorelineFoamMesh.material as THREE.MeshBasicMaterial;
-  foamMat.opacity = Math.min(0.88, 0.42 + Math.sin(elapsed * 2.1) * 0.16);
+  foamMat.opacity = Math.min(0.32, 0.18 + Math.sin(elapsed * 1.35) * 0.06);
 }
 
 /**
@@ -667,19 +669,20 @@ export function buildViceBayDistrict(
   });
   const waterMesh = new THREE.Mesh(waterGeo, waterMaterial);
   waterMesh.position.set(178, -0.4, -30);
+  waterMesh.receiveShadow = true;
   worldGroup.add(waterMesh);
 
-  // Shoreline White Wave Foam Ribbon
-  const foamGeo = new THREE.PlaneGeometry(1.8, 1040);
+  // Subtle calm lagoon shoreline foam ribbon
+  const foamGeo = new THREE.PlaneGeometry(1.4, 1040);
   foamGeo.rotateX(-Math.PI / 2);
   const foamMat = new THREE.MeshBasicMaterial({
-    color: 0xe0f2fe,
+    color: 0xd9f2f0,
     transparent: true,
-    opacity: 0.48,
+    opacity: 0.22,
     depthWrite: false,
   });
   const shorelineFoamMesh = new THREE.Mesh(foamGeo, foamMat);
-  shorelineFoamMesh.position.set(64.2, -0.28, -30);
+  shorelineFoamMesh.position.set(64.2, -0.365, -30);
   worldGroup.add(shorelineFoamMesh);
 
   // South Harbour District Freight Quay, Seawall, Containers & Gantry Crane (X = 48..76, Z = 96..136)

@@ -358,6 +358,7 @@ export class TerrainChunkManager {
   private readonly terrainRoughnessMap: THREE.CanvasTexture | null;
   private readonly terrainNormalMap: THREE.CanvasTexture | null;
   private readonly oceanWaveMap: THREE.CanvasTexture | null;
+  private hasExternalOceanMaterial = false;
   private lastWeatherWetness = 0;
 
   // Shared unit geometries for composite 3-part instanced trees, boulders, highway barriers & rail sleepers
@@ -628,7 +629,7 @@ export class TerrainChunkManager {
     this.railSleeperGeo.translate(0, 0.08, 0);
 
     // Massive surrounding Ocean Water Mesh that follows player across the 500 km² island
-    const oceanGeo = new THREE.PlaneGeometry(7600, 7600, 1, 1);
+    const oceanGeo = new THREE.PlaneGeometry(7600, 7600, 48, 48);
     oceanGeo.rotateX(-Math.PI / 2);
     const oceanMat = new THREE.MeshStandardMaterial({
       color: 0x0b5d8a,
@@ -637,7 +638,7 @@ export class TerrainChunkManager {
       metalness: 0.25,
     });
     this.oceanMesh = new THREE.Mesh(oceanGeo, oceanMat);
-    this.oceanMesh.position.set(0, ISLAND_WORLD_BOUNDS.waterSurfaceY - 0.02, 0);
+    this.oceanMesh.position.set(0, ISLAND_WORLD_BOUNDS.waterSurfaceY - 0.035, 0);
     this.oceanMesh.receiveShadow = true;
     this.rootGroup.add(this.oceanMesh);
   }
@@ -2195,9 +2196,13 @@ export class TerrainChunkManager {
     const snapZ = Math.round(playerZ / 256) * 256;
     this.oceanMesh.position.x = snapX;
     this.oceanMesh.position.z = snapZ;
-    this.oceanMesh.position.y = ISLAND_WORLD_BOUNDS.waterSurfaceY - 0.02 + Math.sin(elapsedSec * 0.85) * 0.08;
-    if (this.oceanWaveMap) {
-      this.oceanWaveMap.offset.set((elapsedSec * 0.028) % 1, (elapsedSec * 0.019) % 1);
+    if (this.hasExternalOceanMaterial) {
+      this.oceanMesh.position.y = ISLAND_WORLD_BOUNDS.waterSurfaceY - 0.035;
+    } else {
+      this.oceanMesh.position.y = ISLAND_WORLD_BOUNDS.waterSurfaceY - 0.02 + Math.sin(elapsedSec * 0.85) * 0.08;
+      if (this.oceanWaveMap) {
+        this.oceanWaveMap.offset.set((elapsedSec * 0.028) % 1, (elapsedSec * 0.019) % 1);
+      }
     }
 
     const pcx = Math.floor(playerX / CHUNK_SIZE_METERS);
@@ -2301,13 +2306,31 @@ export class TerrainChunkManager {
     this.rockMat.roughness = 0.86 - w * 0.32;
   }
 
+  public getOceanMesh(): THREE.Mesh {
+    return this.oceanMesh;
+  }
+
+  public setOceanMaterial(material: THREE.Material): void {
+    if (!this.hasExternalOceanMaterial && this.oceanMesh.material instanceof THREE.Material) {
+      this.oceanMesh.material.dispose();
+    }
+    this.oceanMesh.material = material;
+    this.oceanMesh.receiveShadow = true;
+    this.oceanMesh.position.y = ISLAND_WORLD_BOUNDS.waterSurfaceY - 0.035;
+    this.hasExternalOceanMaterial = true;
+  }
+
   public updateWaterSurface(elapsedSec: number, waveScale = 0.7, chopIntensity = 0.3): void {
-    this.oceanMesh.position.y = -0.38 + Math.sin(elapsedSec * 1.15) * 0.06 * waveScale;
-    if (this.oceanWaveMap) {
-      this.oceanWaveMap.offset.set(
-        (elapsedSec * 0.018 * (0.6 + chopIntensity)) % 1,
-        (elapsedSec * 0.012) % 1
-      );
+    if (this.hasExternalOceanMaterial) {
+      this.oceanMesh.position.y = ISLAND_WORLD_BOUNDS.waterSurfaceY - 0.035;
+    } else {
+      this.oceanMesh.position.y = -0.38 + Math.sin(elapsedSec * 1.15) * 0.06 * waveScale;
+      if (this.oceanWaveMap) {
+        this.oceanWaveMap.offset.set(
+          (elapsedSec * 0.018 * (0.6 + chopIntensity)) % 1,
+          (elapsedSec * 0.012) % 1
+        );
+      }
     }
     this.freshwaterMaterial.roughness = Math.max(0.08, Math.min(0.45, 0.14 + chopIntensity * 0.18));
     this.freshwaterMaterial.opacity = Math.max(0.78, Math.min(0.94, 0.86 + Math.sin(elapsedSec * 1.3) * 0.03));
@@ -2322,7 +2345,9 @@ export class TerrainChunkManager {
       this.disposeChunk(c);
     }
     this.oceanMesh.geometry.dispose();
-    (this.oceanMesh.material as THREE.Material).dispose();
+    if (!this.hasExternalOceanMaterial && this.oceanMesh.material instanceof THREE.Material) {
+      this.oceanMesh.material.dispose();
+    }
     this.terrainMaterial.dispose();
     this.bridgeDeckMaterial.dispose();
     this.asphaltRoadMaterial.dispose();

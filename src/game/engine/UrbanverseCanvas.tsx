@@ -72,7 +72,11 @@ import { getWorldEconomyEcosystem } from '../economy/worldEconomyEcosystemPhase1
 import { getWorldEcosystemPhase106To110 } from '../economy/worldEcosystemPhase106To110';
 import { getWorldEcosystemPhase111To115 } from '../economy/worldEcosystemPhase111To115';
 import { getWorldEcosystemPhase116To120 } from '../economy/worldEcosystemPhase116To120';
-import { createCivilianTrafficCar, createSportsCarRig } from '../vehicles/vehicleModel';
+import {
+  attachCarConceptGlbToSportsCar,
+  createCivilianTrafficCar,
+  createSportsCarRig,
+} from '../vehicles/vehicleModel';
 import {
   SHOWROOM_DISPLAY_BAYS,
   findNearestShowroomDisplayBay,
@@ -141,12 +145,14 @@ import {
 } from '../vehicles/vehicleConditionAndCustomisation';
 import { runPhase72VehicleIntegrationAudit } from '../vehicles/vehicleIntegrationAudit';
 import {
+  LAGOON_REFLECTION_EXCLUDED_LAYER,
   UNIFIED_LAKES_CATALOG,
   UNIFIED_WATERFALLS_CATALOG,
   UnifiedWaterDisturbanceRegistry,
   auditIslandRivers,
   computeUnderwaterAtmosphere,
   computeWaterQualityTier,
+  createLagoonPlanarReflectionPass,
   createUnifiedOceanShaderMaterial,
   getSeaStateFromWeather,
   sampleOceanWaveHeightAndNormal,
@@ -184,7 +190,12 @@ import { EasternFrontierOperationsEngine } from '../world/easternFrontier';
 import { HighwayOperationsEngine } from '../navigation/highwayNetwork';
 import { LivingCityManager } from '../npcs/livingCityManager';
 import { NPCSystemManager } from '../npcs/NPCSystem';
-import { buildStage3LivingCrowd } from '../characters/rocketboxLoader';
+import {
+  DEFAULT_PERSON_GLB_FILENAME,
+  attachRocketboxAvatarToRig,
+  buildStage3LivingCrowd,
+  disposeGlbAvatarFromRig,
+} from '../characters/rocketboxLoader';
 import { AnimalManager } from '../environment/AnimalManager';
 import { PoliceManager } from '../npcs/PoliceManager';
 import { globalWeatherManager } from '../weather/WeatherManager';
@@ -573,6 +584,8 @@ export const UrbanverseCanvas: React.FC = () => {
       600
     );
     camera.position.set(0, 4.5, 22);
+    // Main camera renders both default scene layer (0) and small props excluded from lagoon mirror (1)
+    camera.layers.enable(LAGOON_REFLECTION_EXCLUDED_LAYER);
 
     const hemiLight = new THREE.HemisphereLight(0xa9c8f5, 0x5d5136, 0.34);
     hemiLight.position.set(0, 60, 0);
@@ -678,17 +691,37 @@ export const UrbanverseCanvas: React.FC = () => {
     });
     const viceBay = buildViceBayDistrict(scene, maxAniso);
     const waterQualityTier = computeWaterQualityTier(isSoftwareGl, window.innerWidth < 768);
+    const initialDeviceCaps = detectDeviceCapabilities({
+      rendererString: isSoftwareGl ? 'SwiftShader Software WebGL' : 'Hardware WebGL',
+    });
+    const isPhoneDevice = () => {
+      const cur = useGameStore.getState();
+      return initialDeviceCaps.formFactor === 'phone' || cur.selectedPlatform === 'mobile';
+    };
     const unifiedOceanShader = createUnifiedOceanShaderMaterial(waterQualityTier);
+    const lagoonPlanarReflection = createLagoonPlanarReflectionPass(
+      isPhoneDevice(),
+      unifiedOceanShader
+    );
     const prevViceBayOceanMat = viceBay.waterMesh.material;
     viceBay.waterMesh.material = unifiedOceanShader.material;
+    viceBay.waterMesh.receiveShadow = true;
     if (prevViceBayOceanMat instanceof THREE.Material) {
       prevViceBayOceanMat.dispose();
     }
+    terrainChunkManager.setOceanMaterial(unifiedOceanShader.material);
+    const lagoonHiddenObjects: THREE.Object3D[] = [
+      viceBay.waterMesh,
+      viceBay.shorelineFoamMesh,
+      terrainChunkManager.getOceanMesh(),
+      planarRoadReflections.group,
+    ];
     const waterDisturbances = new UnifiedWaterDisturbanceRegistry();
     const oceanSunDirVec = new THREE.Vector3(0.45, 0.72, 0.38).normalize();
     const oceanMoonDirVec = new THREE.Vector3(-0.45, 0.55, -0.35).normalize();
     const oceanSunColor = new THREE.Color(0xfffbeb);
     const oceanSkyColor = new THREE.Color(0x7dd3fc);
+    const oceanHorizonColor = new THREE.Color(0xb4cbe4);
     if (highwayAsphaltPbr.normalMap && !viceBay.roadMaterial.normalMap) {
       viceBay.roadMaterial.normalMap = highwayAsphaltPbr.normalMap;
       viceBay.roadMaterial.normalScale.set(0.55, 0.55);
@@ -771,6 +804,25 @@ export const UrbanverseCanvas: React.FC = () => {
     scene.add(phoenixRig.root);
     scene.add(celesteRig.root);
 
+    let glbMountDisposed = false;
+    // Load one shared person GLB once and clone with SkeletonUtils onto both playable avatars.
+    void attachRocketboxAvatarToRig(
+      phoenixRig,
+      false,
+      phoenixRig.appearance.outfit.upperColorHex,
+      phoenixRig.appearance.outfit.lowerColorHex,
+      DEFAULT_PERSON_GLB_FILENAME,
+      () => glbMountDisposed
+    );
+    void attachRocketboxAvatarToRig(
+      celesteRig,
+      true,
+      celesteRig.appearance.outfit.upperColorHex,
+      celesteRig.appearance.outfit.lowerColorHex,
+      DEFAULT_PERSON_GLB_FILENAME,
+      () => glbMountDisposed
+    );
+
     const initialVehicleSpec =
       GARAGE_VEHICLES.find((v) => v.id === useGameStore.getState().selectedVehicleId) ||
       GARAGE_VEHICLES[0];
@@ -785,6 +837,13 @@ export const UrbanverseCanvas: React.FC = () => {
       initialVehicleSpec.accentHex
     );
     scene.add(sportsCar.root);
+
+    // Load one shared car GLB once and reuse clones across player car and traffic sedans.
+    void attachCarConceptGlbToSportsCar(
+      sportsCar,
+      new THREE.Color(initialVehicleSpec.colorHex).getHex(),
+      () => glbMountDisposed
+    );
 
     // Persistent World Parked Vehicle Fleet Meshes (16 classes across Vice Bay parking bays & Marina slip)
     const parkedFleetGroup = new THREE.Group();
@@ -1147,6 +1206,47 @@ export const UrbanverseCanvas: React.FC = () => {
         obj.castShadow = false;
       } else if (!isGroundSurface && !obj.castShadow) {
         obj.castShadow = true;
+      }
+    });
+
+    // Exclude small props & transient detail meshes from the lagoon planar mirror pass using layer 1
+    // (main camera has layer 1 enabled; virtual mirror camera renders layer 0 only)
+    const excludeFromLagoonMirror = (root: THREE.Object3D) => {
+      root.traverse((child) => {
+        if (child instanceof THREE.Mesh || child instanceof THREE.Points || child instanceof THREE.Line) {
+          child.layers.set(LAGOON_REFLECTION_EXCLUDED_LAYER);
+        }
+      });
+    };
+    const isExcludedSmallPropName = (name: string): boolean => {
+      const n = name.toLowerCase();
+      return (
+        n === 'stage6_swaying_grass_60k' ||
+        n === 'stage6_park_flowers' ||
+        n === 'stage6_fountain_spray'
+      );
+    };
+    excludeFromLagoonMirror(rainInst);
+    excludeFromLagoonMirror(stage7LampPools.group);
+    excludeFromLagoonMirror(wetSplashSpray.group);
+    const staticSmallPropRoots: THREE.Object3D[] = [
+      stage5World.group,
+      stage6Nature.group,
+      realEstateWorldGroup,
+    ];
+    for (const root of staticSmallPropRoots) {
+      root.traverse((obj) => {
+        if (!(obj instanceof THREE.Mesh)) return;
+        if (isExcludedSmallPropName(obj.name) || isVerySmallMesh(obj)) {
+          obj.layers.set(LAGOON_REFLECTION_EXCLUDED_LAYER);
+        }
+      });
+    }
+    const viceBayDistrictRoot = scene.getObjectByName('vice_bay_district');
+    viceBayDistrictRoot?.traverse((obj) => {
+      if (!(obj instanceof THREE.Mesh)) return;
+      if (isVerySmallMesh(obj)) {
+        obj.layers.set(LAGOON_REFLECTION_EXCLUDED_LAYER);
       }
     });
 
@@ -1719,6 +1819,7 @@ export const UrbanverseCanvas: React.FC = () => {
         if (Math.abs(renderer.getPixelRatio() - targetPR) > 0.05) {
           renderer.setPixelRatio(targetPR);
         }
+        lagoonPlanarReflection.setPhoneMode(isPhoneDevice());
         currentDualShadowConfig = resolveDualSunShadowConfig(
           store.graphicsPreset,
           isSoftwareGl,
@@ -2020,31 +2121,37 @@ export const UrbanverseCanvas: React.FC = () => {
         const activeSeaState = getSeaStateFromWeather(store.weather, latestWeatherFrame.wind.speedMs * 3.6);
         if (isNearViceBayCore) {
           updateOceanWaves(viceBay.waterMesh, viceBay.shorelineFoamMesh, elapsed, activeSeaState.waveScale);
-          oceanSunDirVec.set(
-            latestLightingFrame.sunDirection.x,
-            Math.max(0.08, latestLightingFrame.sunDirection.y),
-            latestLightingFrame.sunDirection.z
-          ).normalize();
-          const celStats = worldAtmosphere.getCelestialStats();
-          oceanMoonDirVec.set(
-            celStats.moon.direction.x,
-            Math.max(0.06, celStats.moon.direction.y),
-            celStats.moon.direction.z
-          ).normalize();
-          oceanSunColor.setHex(latestLightingFrame.sunColorHex);
-          oceanSkyColor.setHex(latestLightingFrame.hemiSkyColorHex);
-          unifiedOceanShader.update({
-            elapsedSec: elapsed,
-            sunDir: oceanSunDirVec,
-            sunColor: oceanSunColor,
-            skyColor: oceanSkyColor,
-            seaState: activeSeaState,
-            cameraPos: camera.position,
-            moonDir: oceanMoonDirVec,
-            moonIntensity: celStats.moon.moonlightIntensity * latestLightingFrame.nightFactor,
-            cloudCoverage: latestWeatherFrame.cloudCoverage,
-          });
         }
+        oceanSunDirVec.set(
+          latestLightingFrame.sunDirection.x,
+          Math.max(0.08, latestLightingFrame.sunDirection.y),
+          latestLightingFrame.sunDirection.z
+        ).normalize();
+        const celStats = worldAtmosphere.getCelestialStats();
+        oceanMoonDirVec.set(
+          celStats.moon.direction.x,
+          Math.max(0.06, celStats.moon.direction.y),
+          celStats.moon.direction.z
+        ).normalize();
+        oceanSunColor.setHex(latestLightingFrame.sunColorHex);
+        oceanSkyColor.setHex(latestLightingFrame.hemiSkyColorHex);
+        if (scene.fog instanceof THREE.Fog || scene.fog instanceof THREE.FogExp2) {
+          oceanHorizonColor.copy(scene.fog.color);
+        } else {
+          oceanHorizonColor.copy(oceanSkyColor);
+        }
+        unifiedOceanShader.update({
+          elapsedSec: elapsed,
+          sunDir: oceanSunDirVec,
+          sunColor: oceanSunColor,
+          skyColor: oceanSkyColor,
+          horizonColor: oceanHorizonColor,
+          seaState: activeSeaState,
+          cameraPos: camera.position,
+          moonDir: oceanMoonDirVec,
+          moonIntensity: celStats.moon.moonlightIntensity * latestLightingFrame.nightFactor,
+          cloudCoverage: latestWeatherFrame.cloudCoverage,
+        });
         const weatherAudioTargets = computeWeatherAudioTargets({
           rainIntensity: latestWeatherFrame.rainIntensity,
           windStrength01: Math.min(1, latestWeatherFrame.wind.normalizedStrength),
@@ -2849,6 +2956,7 @@ export const UrbanverseCanvas: React.FC = () => {
                 ? 1.4 / Math.max(90, scene.fog.far)
                 : undefined,
         });
+        lagoonPlanarReflection.render(renderer, scene, camera, lagoonHiddenObjects);
         camera.updateMatrixWorld();
         weatherPostFX.applySunLight({
           sunDirection: latestSunDir,
@@ -5163,6 +5271,7 @@ export const UrbanverseCanvas: React.FC = () => {
               ? 1.4 / Math.max(90, scene.fog.far)
               : undefined,
       });
+      lagoonPlanarReflection.render(renderer, scene, camera, lagoonHiddenObjects);
       camera.updateMatrixWorld();
       weatherPostFX.applySunLight({
         sunDirection: latestSunDir,
@@ -5440,11 +5549,29 @@ export const UrbanverseCanvas: React.FC = () => {
         phase73OceanWaveSim: (() => {
           const curStore = useGameStore.getState();
           const diagSea = getSeaStateFromWeather(curStore.weather, latestWeatherFrame.wind.speedMs * 3.6);
+          const waterMat = viceBay.waterMesh.material as THREE.MeshPhysicalMaterial;
           return {
             qualityTier: waterQualityTier,
             seaState: diagSea.label,
             sampleWaveAtShore: sampleOceanWaveHeightAndNormal(80, 0, performance.now() * 0.001, diagSea),
-            shaderActive: Boolean((viceBay.waterMesh.material as THREE.ShaderMaterial).isShaderMaterial),
+            shaderActive: Boolean(waterMat.userData?.isUnifiedLagoonWaterShader),
+            lagoonWater: {
+              fog: waterMat.fog,
+              toneMapped: waterMat.toneMapped,
+              receiveShadow: viceBay.waterMesh.receiveShadow,
+              shallowColorHex: `#${unifiedOceanShader.uniforms.uShallowColor.value.getHexString()}`,
+              deepColorHex: `#${unifiedOceanShader.uniforms.uDeepColor.value.getHexString()}`,
+              tileMeters: [
+                unifiedOceanShader.uniforms.uTileSizeA.value,
+                unifiedOceanShader.uniforms.uTileSizeB.value,
+              ],
+              scrollSpeedMps: [
+                unifiedOceanShader.uniforms.uScrollSpeedA.value,
+                unifiedOceanShader.uniforms.uScrollSpeedB.value,
+              ],
+              fresnelF0: unifiedOceanShader.uniforms.uFresnelF0.value,
+              planarReflection: lagoonPlanarReflection.getStats(),
+            },
           };
         })(),
         phase74RiversLakesWaterfalls: {
@@ -5599,6 +5726,9 @@ export const UrbanverseCanvas: React.FC = () => {
       renderer.domElement.removeEventListener('wheel', onWheel);
       window.removeEventListener('blur', onBlur);
       window.removeEventListener('resize', onResize);
+      glbMountDisposed = true;
+      disposeGlbAvatarFromRig(phoenixRig);
+      disposeGlbAvatarFromRig(celesteRig);
       phoenixRig.dispose();
       celesteRig.dispose();
       sportsCar.dispose();
@@ -5658,6 +5788,7 @@ export const UrbanverseCanvas: React.FC = () => {
         goldenHdrTex = null;
       }
       reflectionEnvManager.dispose();
+      lagoonPlanarReflection.dispose();
       unifiedOceanShader.dispose();
       planarRoadReflections.dispose();
       disposeEmissiveGlowCache();

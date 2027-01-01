@@ -639,14 +639,421 @@ export class UnifiedWaterDisturbanceRegistry {
   }
 }
 
+export const LAGOON_REFLECTION_EXCLUDED_LAYER = 1;
+
+export const LAGOON_WATER_CONSTANTS = {
+  shallowColorHex: 0x2f7f80,
+  deepColorHex: 0x0b3440,
+  waterSurfaceY: -0.38,
+  normalTileMetersA: 6.0,
+  normalTileMetersB: 25.0,
+  scrollSpeedMpsA: 0.03,
+  scrollSpeedMpsB: 0.05,
+  scrollDirA: [0.84, 0.54] as readonly [number, number],
+  scrollDirB: [-0.58, 0.81] as readonly [number, number],
+  fresnelF0: 0.02,
+  maxCalmWaveAmplitudeM: 0.024,
+  planarReflectionWidth: 1280,
+  planarReflectionHeight: 720,
+  planarReflectionDistortion: 0.02,
+  planarReflectionClipBias: 0.004,
+} as const;
+
+export interface LagoonReflectionConfig {
+  width: number;
+  height: number;
+  updateIntervalFrames: 1 | 2;
+  waterHeight: number;
+  distortionStrength: number;
+  clipBias: number;
+  excludedLayer: number;
+}
+
+/**
+ * Resolves lagoon planar reflection target resolution and cadence.
+ * Desktop/tablet: 1280x720 every frame. Phones: halved (640x360) every second frame.
+ */
+export function resolveLagoonReflectionConfig(isPhone: boolean): LagoonReflectionConfig {
+  const scale = isPhone ? 0.5 : 1;
+  return {
+    width: Math.round(LAGOON_WATER_CONSTANTS.planarReflectionWidth * scale),
+    height: Math.round(LAGOON_WATER_CONSTANTS.planarReflectionHeight * scale),
+    updateIntervalFrames: isPhone ? 2 : 1,
+    waterHeight: LAGOON_WATER_CONSTANTS.waterSurfaceY,
+    distortionStrength: LAGOON_WATER_CONSTANTS.planarReflectionDistortion,
+    clipBias: LAGOON_WATER_CONSTANTS.planarReflectionClipBias,
+    excludedLayer: LAGOON_REFLECTION_EXCLUDED_LAYER,
+  };
+}
+
+/**
+ * Mirrors a camera position, forward vector, and up vector across y = waterHeight.
+ */
+export function computeLagoonReflectedCameraState(
+  camPos: readonly [number, number, number],
+  camForward: readonly [number, number, number],
+  camUp: readonly [number, number, number],
+  waterHeight: number = LAGOON_WATER_CONSTANTS.waterSurfaceY
+): {
+  position: [number, number, number];
+  target: [number, number, number];
+  up: [number, number, number];
+} {
+  const reflectedY = 2 * waterHeight - camPos[1];
+  return {
+    position: [camPos[0], reflectedY, camPos[2]],
+    target: [camPos[0] + camForward[0], reflectedY - camForward[1], camPos[2] + camForward[2]],
+    up: [camUp[0], -camUp[1], camUp[2]],
+  };
+}
+
+interface PeriodicWaveMode {
+  kx: number;
+  kz: number;
+  amp: number;
+  phase: number;
+}
+
+const NORMAL_MAP_A_MODES: PeriodicWaveMode[] = [
+  { kx: 1, kz: 2, amp: 0.026, phase: 0.4 },
+  { kx: -2, kz: 1, amp: 0.022, phase: 1.7 },
+  { kx: 3, kz: -2, amp: 0.015, phase: 2.9 },
+  { kx: -1, kz: -3, amp: 0.014, phase: 0.8 },
+  { kx: 4, kz: 3, amp: 0.010, phase: 4.1 },
+  { kx: -4, kz: 2, amp: 0.009, phase: 5.2 },
+  { kx: 2, kz: -5, amp: 0.006, phase: 2.1 },
+  { kx: 5, kz: 1, amp: 0.005, phase: 3.6 },
+];
+
+const NORMAL_MAP_B_MODES: PeriodicWaveMode[] = [
+  { kx: 1, kz: 1, amp: 0.032, phase: 1.1 },
+  { kx: -1, kz: 2, amp: 0.024, phase: 2.4 },
+  { kx: 2, kz: -1, amp: 0.019, phase: 4.3 },
+  { kx: -2, kz: -2, amp: 0.014, phase: 0.5 },
+  { kx: 3, kz: 1, amp: 0.010, phase: 3.2 },
+  { kx: -3, kz: 2, amp: 0.008, phase: 5.0 },
+  { kx: 1, kz: -3, amp: 0.008, phase: 1.9 },
+];
+
+/**
+ * Builds a seamless tileable tangent-space normal DataTexture from integer-periodic
+ * multi-directional wave harmonics. Works in both browser WebGL and Node tests.
+ */
+export function createProceduralLagoonNormalMap(
+  variant: 'fine_6m' | 'swell_25m',
+  size = 256
+): THREE.DataTexture {
+  const modes = variant === 'fine_6m' ? NORMAL_MAP_A_MODES : NORMAL_MAP_B_MODES;
+  const slopeScale = variant === 'fine_6m' ? 0.24 : 0.20;
+  const data = new Uint8Array(size * size * 4);
+  const twoPi = Math.PI * 2;
+
+  for (let iy = 0; iy < size; iy++) {
+    const v = iy / size;
+    for (let ix = 0; ix < size; ix++) {
+      const u = ix / size;
+      let dhdu = 0;
+      let dhdv = 0;
+      for (let m = 0; m < modes.length; m++) {
+        const mode = modes[m];
+        const arg = twoPi * (mode.kx * u + mode.kz * v) + mode.phase;
+        const c = Math.cos(arg);
+        dhdu += mode.amp * twoPi * mode.kx * c;
+        dhdv += mode.amp * twoPi * mode.kz * c;
+      }
+      const nx = -dhdu * slopeScale;
+      const ny = -dhdv * slopeScale;
+      const nz = 1.0;
+      const invLen = 1 / Math.hypot(nx, ny, nz);
+
+      const offset = (iy * size + ix) * 4;
+      data[offset] = Math.max(0, Math.min(255, Math.round((nx * invLen * 0.5 + 0.5) * 255)));
+      data[offset + 1] = Math.max(0, Math.min(255, Math.round((ny * invLen * 0.5 + 0.5) * 255)));
+      data[offset + 2] = Math.max(0, Math.min(255, Math.round((nz * invLen * 0.5 + 0.5) * 255)));
+      data[offset + 3] = 255;
+    }
+  }
+
+  const texture = new THREE.DataTexture(data, size, size, THREE.RGBAFormat, THREE.UnsignedByteType);
+  texture.wrapS = THREE.RepeatWrapping;
+  texture.wrapT = THREE.RepeatWrapping;
+  texture.colorSpace = THREE.NoColorSpace;
+  texture.magFilter = THREE.LinearFilter;
+  texture.minFilter = THREE.LinearMipmapLinearFilter;
+  texture.generateMipmaps = true;
+  texture.needsUpdate = true;
+  return texture;
+}
+
+export interface LagoonWaterUniforms {
+  uTime: { value: number };
+  uWaveScale: { value: number };
+  uNormalMapA: { value: THREE.DataTexture };
+  uNormalMapB: { value: THREE.DataTexture };
+  uShallowColor: { value: THREE.Color };
+  uDeepColor: { value: THREE.Color };
+  uSkyHorizonColor: { value: THREE.Color };
+  uCameraPos: { value: THREE.Vector3 };
+  uShorelineX: { value: number };
+  uTileSizeA: { value: number };
+  uTileSizeB: { value: number };
+  uScrollSpeedA: { value: number };
+  uScrollSpeedB: { value: number };
+  uFresnelF0: { value: number };
+  uCloudCover: { value: number };
+  uPlanarReflection: { value: THREE.Texture | null };
+  uReflectionMatrix: { value: THREE.Matrix4 };
+  uReflectionNormalStrength: { value: number };
+  uHasPlanarReflection: { value: number };
+}
+
+export interface LagoonPlanarReflectionPass {
+  renderTarget: THREE.WebGLRenderTarget;
+  virtualCamera: THREE.PerspectiveCamera;
+  textureMatrix: THREE.Matrix4;
+  config: LagoonReflectionConfig;
+  render: (
+    renderer: THREE.WebGLRenderer,
+    scene: THREE.Scene,
+    camera: THREE.PerspectiveCamera,
+    hiddenObjects?: readonly (THREE.Object3D | null | undefined)[]
+  ) => boolean;
+  setPhoneMode: (isPhone: boolean) => void;
+  getStats: () => {
+    width: number;
+    height: number;
+    halfFloat: boolean;
+    updateIntervalFrames: 1 | 2;
+    waterHeight: number;
+    distortionStrength: number;
+    excludedLayer: number;
+    renderedFrames: number;
+    skippedFrames: number;
+    lastRenderMs: number;
+  };
+  dispose: () => void;
+}
+
+/**
+ * Dedicated planar mirror pass for the lagoon only.
+ * Mirrors the camera across waterHeight, clips geometry below the water with Lengyel's
+ * oblique near plane, hides small props via layer exclusion, and halves target size +
+ * updates every second frame on phones.
+ */
+export function createLagoonPlanarReflectionPass(
+  isPhone: boolean,
+  oceanShader: UnifiedOceanShaderHandles
+): LagoonPlanarReflectionPass {
+  let config = resolveLagoonReflectionConfig(isPhone);
+  let renderTarget = new THREE.WebGLRenderTarget(config.width, config.height, {
+    minFilter: THREE.LinearFilter,
+    magFilter: THREE.LinearFilter,
+    format: THREE.RGBAFormat,
+    type: THREE.HalfFloatType,
+    depthBuffer: true,
+    stencilBuffer: false,
+  });
+  renderTarget.texture.name = 'LagoonPlanarReflection.color';
+  renderTarget.texture.colorSpace = THREE.NoColorSpace;
+  renderTarget.texture.generateMipmaps = false;
+
+  const virtualCamera = new THREE.PerspectiveCamera();
+  virtualCamera.layers.set(0); // Exclude LAGOON_REFLECTION_EXCLUDED_LAYER (small props)
+
+  const textureMatrix = new THREE.Matrix4();
+  oceanShader.uniforms.uPlanarReflection.value = renderTarget.texture;
+  oceanShader.uniforms.uReflectionMatrix.value = textureMatrix;
+  oceanShader.uniforms.uReflectionNormalStrength.value = config.distortionStrength;
+  oceanShader.uniforms.uHasPlanarReflection.value = 0.0;
+
+  // Reusable scratch objects (zero per-frame allocations)
+  const cameraWorldPos = new THREE.Vector3();
+  const cameraFwd = new THREE.Vector3();
+  const cameraUp = new THREE.Vector3();
+  const reflectorPos = new THREE.Vector3();
+  const worldNormal = new THREE.Vector3(0, 1, 0);
+  const clipPlane = new THREE.Plane();
+  const clipVec = new THREE.Vector4();
+  const qVec = new THREE.Vector4();
+  const savedVisibility: boolean[] = [];
+
+  let frameCounter = 0;
+  let renderedFrames = 0;
+  let skippedFrames = 0;
+  let lastRenderMs = 0;
+  let hasValidFrame = false;
+
+  const setPhoneMode = (nextIsPhone: boolean) => {
+    const nextConfig = resolveLagoonReflectionConfig(nextIsPhone);
+    if (
+      nextConfig.width === config.width &&
+      nextConfig.height === config.height &&
+      nextConfig.updateIntervalFrames === config.updateIntervalFrames
+    ) {
+      return;
+    }
+    config = nextConfig;
+    renderTarget.setSize(config.width, config.height);
+    hasValidFrame = false;
+    oceanShader.uniforms.uHasPlanarReflection.value = 0.0;
+  };
+
+  const render: LagoonPlanarReflectionPass['render'] = (
+    renderer,
+    targetScene,
+    camera,
+    hiddenObjects = []
+  ) => {
+    camera.updateMatrixWorld();
+    cameraWorldPos.setFromMatrixPosition(camera.matrixWorld);
+
+    if (cameraWorldPos.y <= config.waterHeight + 0.08) {
+      oceanShader.uniforms.uHasPlanarReflection.value = 0.0;
+      skippedFrames++;
+      return false;
+    }
+
+    const currentFrame = frameCounter++;
+    if (hasValidFrame && config.updateIntervalFrames > 1 && currentFrame % config.updateIntervalFrames !== 0) {
+      skippedFrames++;
+      return false;
+    }
+
+    const startMs = typeof performance !== 'undefined' ? performance.now() : 0;
+
+    camera.getWorldDirection(cameraFwd);
+    cameraUp.set(0, 1, 0).applyQuaternion(camera.quaternion);
+    const mirrored = computeLagoonReflectedCameraState(
+      [cameraWorldPos.x, cameraWorldPos.y, cameraWorldPos.z],
+      [cameraFwd.x, cameraFwd.y, cameraFwd.z],
+      [cameraUp.x, cameraUp.y, cameraUp.z],
+      config.waterHeight
+    );
+
+    virtualCamera.fov = camera.fov;
+    virtualCamera.aspect = camera.aspect;
+    virtualCamera.near = camera.near;
+    virtualCamera.far = camera.far;
+    virtualCamera.layers.set(0);
+    virtualCamera.position.set(mirrored.position[0], mirrored.position[1], mirrored.position[2]);
+    virtualCamera.up.set(mirrored.up[0], mirrored.up[1], mirrored.up[2]);
+    virtualCamera.lookAt(mirrored.target[0], mirrored.target[1], mirrored.target[2]);
+    virtualCamera.updateMatrixWorld(true);
+    virtualCamera.updateProjectionMatrix();
+
+    // Projective texture matrix maps lagoon world coordinates into virtualCamera UV [0..1]
+    textureMatrix.set(
+      0.5, 0.0, 0.0, 0.5,
+      0.0, 0.5, 0.0, 0.5,
+      0.0, 0.0, 0.5, 0.5,
+      0.0, 0.0, 0.0, 1.0
+    );
+    textureMatrix.multiply(virtualCamera.projectionMatrix);
+    textureMatrix.multiply(virtualCamera.matrixWorldInverse);
+
+    // Lengyel oblique near-plane clip discards geometry below y = config.waterHeight
+    reflectorPos.set(cameraWorldPos.x, config.waterHeight, cameraWorldPos.z);
+    clipPlane.setFromNormalAndCoplanarPoint(worldNormal, reflectorPos);
+    clipPlane.applyMatrix4(virtualCamera.matrixWorldInverse);
+    clipVec.set(clipPlane.normal.x, clipPlane.normal.y, clipPlane.normal.z, clipPlane.constant);
+    const proj = virtualCamera.projectionMatrix;
+    qVec.x = (Math.sign(clipVec.x) + proj.elements[8]) / proj.elements[0];
+    qVec.y = (Math.sign(clipVec.y) + proj.elements[9]) / proj.elements[5];
+    qVec.z = -1.0;
+    qVec.w = (1.0 + proj.elements[10]) / proj.elements[14];
+    const dotVal = clipVec.dot(qVec);
+    if (Math.abs(dotVal) > 1e-6) {
+      clipVec.multiplyScalar(2.0 / dotVal);
+      proj.elements[2] = clipVec.x;
+      proj.elements[6] = clipVec.y;
+      proj.elements[10] = clipVec.z + 1.0 - config.clipBias;
+      proj.elements[14] = clipVec.w;
+    }
+
+    const prevTarget = renderer.getRenderTarget();
+    const prevShadowAuto = renderer.shadowMap.autoUpdate;
+    const prevXrEnabled = renderer.xr.enabled;
+    const prevToneMapping = renderer.toneMapping;
+
+    savedVisibility.length = hiddenObjects.length;
+    for (let i = 0; i < hiddenObjects.length; i++) {
+      const obj = hiddenObjects[i];
+      savedVisibility[i] = obj ? obj.visible : false;
+      if (obj) obj.visible = false;
+    }
+
+    renderer.shadowMap.autoUpdate = false;
+    renderer.xr.enabled = false;
+    renderer.toneMapping = THREE.NoToneMapping;
+
+    try {
+      renderer.setRenderTarget(renderTarget);
+      renderer.state.buffers.depth.setMask(true);
+      renderer.clear(true, true, false);
+      renderer.render(targetScene, virtualCamera);
+      hasValidFrame = true;
+      renderedFrames++;
+      oceanShader.uniforms.uHasPlanarReflection.value = 1.0;
+    } finally {
+      renderer.setRenderTarget(prevTarget);
+      renderer.shadowMap.autoUpdate = prevShadowAuto;
+      renderer.xr.enabled = prevXrEnabled;
+      renderer.toneMapping = prevToneMapping;
+      for (let i = 0; i < hiddenObjects.length; i++) {
+        const obj = hiddenObjects[i];
+        if (obj) obj.visible = savedVisibility[i];
+      }
+    }
+
+    if (typeof performance !== 'undefined') {
+      lastRenderMs = performance.now() - startMs;
+    }
+    return true;
+  };
+
+  const getStats = () => ({
+    width: config.width,
+    height: config.height,
+    halfFloat: renderTarget.texture.type === THREE.HalfFloatType,
+    updateIntervalFrames: config.updateIntervalFrames,
+    waterHeight: config.waterHeight,
+    distortionStrength: oceanShader.uniforms.uReflectionNormalStrength.value,
+    excludedLayer: config.excludedLayer,
+    renderedFrames,
+    skippedFrames,
+    lastRenderMs: Number(lastRenderMs.toFixed(2)),
+  });
+
+  const dispose = () => {
+    oceanShader.uniforms.uHasPlanarReflection.value = 0.0;
+    oceanShader.uniforms.uPlanarReflection.value = null;
+    renderTarget.dispose();
+  };
+
+  return {
+    renderTarget,
+    virtualCamera,
+    textureMatrix,
+    config,
+    render,
+    setPhoneMode,
+    getStats,
+    dispose,
+  };
+}
+
 export interface UnifiedOceanShaderHandles {
-  material: THREE.ShaderMaterial;
+  material: THREE.MeshPhysicalMaterial;
+  uniforms: LagoonWaterUniforms;
+  normalMapA: THREE.DataTexture;
+  normalMapB: THREE.DataTexture;
   qualityTier: WaterQualityTier;
   update: (params: {
     elapsedSec: number;
     sunDir: THREE.Vector3;
     sunColor: THREE.Color;
     skyColor: THREE.Color;
+    horizonColor?: THREE.Color;
     shallowColor?: THREE.Color;
     deepColor?: THREE.Color;
     moonDir?: THREE.Vector3;
@@ -659,189 +1066,205 @@ export interface UnifiedOceanShaderHandles {
 }
 
 /**
- * Creates the upgraded Phase 73–75 GPU ShaderMaterial for ocean water:
- * multi-wave Gerstner displacement, shallow/deep depth tint, Schlick Fresnel sky/sun reflection,
- * animated shoreline + whitecap foam, shallow caustics, and device quality scaling.
+ * Calm lagoon water shader built on Three.js MeshPhysicalMaterial so scene fog,
+ * ACES Filmic tone mapping, PCF shadows (receiveShadow), and PMREM sky reflections
+ * all operate natively alongside two scrolling world-space normal maps (6m @ 0.03 m/s
+ * and 25m @ 0.05 m/s), #2f7f80->#0b3440 depth gradient, F0 = 0.02 Fresnel, and
+ * normal-distorted planar lagoon reflection.
  */
 export function createUnifiedOceanShaderMaterial(
   qualityTier: WaterQualityTier
 ): UnifiedOceanShaderHandles {
-  const octaveCount = qualityTier === 'high' ? 5 : qualityTier === 'medium' ? 3 : 2;
-  const material = new THREE.ShaderMaterial({
-    transparent: true,
+  const texSize = qualityTier === 'low' ? 128 : 256;
+  const normalMapA = createProceduralLagoonNormalMap('fine_6m', texSize);
+  const normalMapB = createProceduralLagoonNormalMap('swell_25m', texSize);
+
+  const uniforms: LagoonWaterUniforms = {
+    uTime: { value: 0 },
+    uWaveScale: { value: 0.65 },
+    uNormalMapA: { value: normalMapA },
+    uNormalMapB: { value: normalMapB },
+    uShallowColor: { value: new THREE.Color(LAGOON_WATER_CONSTANTS.shallowColorHex) },
+    uDeepColor: { value: new THREE.Color(LAGOON_WATER_CONSTANTS.deepColorHex) },
+    uSkyHorizonColor: { value: new THREE.Color(0xb4cbe4) },
+    uCameraPos: { value: new THREE.Vector3(0, 12, 30) },
+    uShorelineX: { value: 64.2 },
+    uTileSizeA: { value: LAGOON_WATER_CONSTANTS.normalTileMetersA },
+    uTileSizeB: { value: LAGOON_WATER_CONSTANTS.normalTileMetersB },
+    uScrollSpeedA: { value: LAGOON_WATER_CONSTANTS.scrollSpeedMpsA },
+    uScrollSpeedB: { value: LAGOON_WATER_CONSTANTS.scrollSpeedMpsB },
+    uFresnelF0: { value: LAGOON_WATER_CONSTANTS.fresnelF0 },
+    uCloudCover: { value: 0.14 },
+    uPlanarReflection: { value: null },
+    uReflectionMatrix: { value: new THREE.Matrix4() },
+    uReflectionNormalStrength: { value: LAGOON_WATER_CONSTANTS.planarReflectionDistortion },
+    uHasPlanarReflection: { value: 0.0 },
+  };
+
+  const material = new THREE.MeshPhysicalMaterial({
+    color: 0xffffff,
+    roughness: 0.075,
+    metalness: 0.0,
+    ior: 1.3292,
+    specularIntensity: 1.0,
+    specularColor: new THREE.Color(0xffffff),
+    envMapIntensity: 1.35,
+    fog: true,
+    toneMapped: true,
+    transparent: false,
     depthWrite: true,
-    uniforms: {
-      uTime: { value: 0 },
-      uWaveScale: { value: 0.7 },
-      uChop: { value: 0.35 },
-      uWhitecapThresh: { value: 0.72 },
-      uSunDir: { value: new THREE.Vector3(0.45, 0.72, 0.38).normalize() },
-      uSunColor: { value: new THREE.Color(0xfffbeb) },
-      uSkyColor: { value: new THREE.Color(0x7dd3fc) },
-      uMoonDir: { value: new THREE.Vector3(-0.45, 0.55, -0.35).normalize() },
-      uMoonIntensity: { value: 0.0 },
-      uCloudCover: { value: 0.14 },
-      uShallowColor: { value: new THREE.Color(0x0f7278) },
-      uDeepColor: { value: new THREE.Color(0x062d3c) },
-      uCameraPos: { value: new THREE.Vector3(0, 12, 30) },
-      uShorelineX: { value: 64.2 },
-      uOctaves: { value: octaveCount },
-      uFoamDetail: { value: qualityTier === 'low' ? 0.55 : 1.0 },
-    },
-    vertexShader: `
-      uniform float uTime;
-      uniform float uWaveScale;
-      uniform float uChop;
-      uniform int uOctaves;
-      varying vec3 vWorldPos;
-      varying vec3 vNormal;
-      varying float vCrest;
-
-      void main() {
-        vec4 worldBase = modelMatrix * vec4(position, 1.0);
-        float wx = worldBase.x;
-        float wz = worldBase.z;
-        float h = 0.0;
-        float dhx = 0.0;
-        float dhz = 0.0;
-
-        // Octave 1
-        float k1 = 6.28318 / 42.0;
-        float p1 = k1 * (0.86 * wx + 0.51 * wz) - 1.15 * uTime;
-        float a1 = 0.24 * uWaveScale;
-        h += a1 * sin(p1);
-        dhx += k1 * a1 * cos(p1) * 0.86;
-        dhz += k1 * a1 * cos(p1) * 0.51;
-
-        // Octave 2
-        if (uOctaves >= 2) {
-          float k2 = 6.28318 / 26.0;
-          float p2 = k2 * (-0.42 * wx + 0.91 * wz) - 1.38 * uTime;
-          float a2 = 0.14 * uWaveScale;
-          h += a2 * sin(p2);
-          dhx += k2 * a2 * cos(p2) * -0.42;
-          dhz += k2 * a2 * cos(p2) * 0.91;
-        }
-
-        // Octave 3
-        if (uOctaves >= 3) {
-          float k3 = 6.28318 / 16.5;
-          float p3 = k3 * (0.97 * wx - 0.24 * wz) - 1.72 * uTime;
-          float a3 = 0.085 * uWaveScale * (0.6 + 0.4 * uChop);
-          h += a3 * sin(p3);
-          dhx += k3 * a3 * cos(p3) * 0.97;
-          dhz += k3 * a3 * cos(p3) * -0.24;
-        }
-
-        // Octave 4 & 5 (High quality)
-        if (uOctaves >= 4) {
-          float k4 = 6.28318 / 10.2;
-          float p4 = k4 * (-0.78 * wx - 0.62 * wz) - 2.15 * uTime;
-          float a4 = 0.048 * uWaveScale;
-          h += a4 * sin(p4);
-          dhx += k4 * a4 * cos(p4) * -0.78;
-          dhz += k4 * a4 * cos(p4) * -0.62;
-        }
-        if (uOctaves >= 5) {
-          float k5 = 6.28318 / 6.4;
-          float p5 = k5 * (0.21 * wx + 0.98 * wz) - 2.65 * uTime;
-          float a5 = 0.025 * uWaveScale;
-          h += a5 * sin(p5);
-          dhx += k5 * a5 * cos(p5) * 0.21;
-          dhz += k5 * a5 * cos(p5) * 0.98;
-        }
-
-        worldBase.y += h;
-        vWorldPos = worldBase.xyz;
-        vNormal = normalize(vec3(-dhx * 1.45, 1.0, -dhz * 1.45));
-        vCrest = clamp((h / max(0.08, uWaveScale * 0.45) + 0.3), 0.0, 1.0);
-        gl_Position = projectionMatrix * viewMatrix * worldBase;
-      }
-    `,
-    fragmentShader: `
-      uniform float uTime;
-      uniform float uWhitecapThresh;
-      uniform vec3 uSunDir;
-      uniform vec3 uSunColor;
-      uniform vec3 uSkyColor;
-      uniform vec3 uMoonDir;
-      uniform float uMoonIntensity;
-      uniform float uCloudCover;
-      uniform vec3 uShallowColor;
-      uniform vec3 uDeepColor;
-      uniform vec3 uCameraPos;
-      uniform float uShorelineX;
-      uniform float uFoamDetail;
-      varying vec3 vWorldPos;
-      varying vec3 vNormal;
-      varying float vCrest;
-
-      void main() {
-        float distShore = max(0.0, vWorldPos.x - uShorelineX);
-        float depthT = clamp(distShore / 75.0, 0.0, 1.0);
-
-        // Dual-frequency moving wave normal perturbation for crisp sunlight glints
-        float r1 = sin(vWorldPos.x * 0.85 + uTime * 2.1) * cos(vWorldPos.z * 0.72 - uTime * 1.6);
-        float r2 = sin(vWorldPos.x * 1.95 - uTime * 2.8 + vWorldPos.z * 1.35) * cos(vWorldPos.z * 2.15 + uTime * 2.2);
-        vec3 N = normalize(vNormal + vec3(r1 * 0.11 + r2 * 0.06, 0.0, -r1 * 0.11 + r2 * 0.05));
-        vec3 V = normalize(uCameraPos - vWorldPos);
-
-        // Schlick Fresnel reflection
-        float ndotv = clamp(dot(N, V), 0.0, 1.0);
-        float fresnel = 0.04 + 0.96 * pow(1.0 - ndotv, 4.0);
-
-        vec3 baseWater = mix(uShallowColor, uDeepColor, depthT);
-
-        // Subtle shallow caustic shimmer
-        float caust = pow(max(0.0, sin(vWorldPos.x * 0.45 + uTime * 1.4) * cos(vWorldPos.z * 0.41 - uTime * 1.2) + 0.45), 2.5);
-        baseWater += vec3(0.18, 0.34, 0.42) * caust * (1.0 - depthT) * 0.45 * (1.0 - uCloudCover * 0.55);
-
-        // Sky & cloud overcast reflection + Sun specular glint
-        vec3 col = mix(baseWater, uSkyColor * mix(0.92, 0.68, uCloudCover), fresnel * 0.68);
-        vec3 H = normalize(normalize(uSunDir) + V);
-        float spec = pow(max(dot(N, H), 0.0), 110.0) * (1.0 - uCloudCover * 0.65);
-        col += uSunColor * spec * 1.35;
-
-        // Phase 76–77 night-time moon shimmer & subtle star sparkle reflection
-        if (uMoonIntensity > 0.01) {
-          vec3 Hm = normalize(normalize(uMoonDir) + V);
-          float moonSpec = pow(max(dot(N, Hm), 0.0), 72.0) * (1.0 - uCloudCover * 0.7);
-          float starSparkle = pow(max(0.0, sin(vWorldPos.x * 2.1 + uTime * 3.0) * cos(vWorldPos.z * 1.9 - uTime * 2.4)), 14.0);
-          col += vec3(0.82, 0.9, 1.0) * (moonSpec * 1.2 + starSparkle * 0.14 * fresnel) * uMoonIntensity;
-        }
-
-        // Shoreline breaking foam + whitecaps
-        float shoreBand = (1.0 - smoothstep(0.0, 9.5, distShore)) * (0.58 + 0.42 * sin(distShore * 1.6 - uTime * 2.4));
-        float whitecap = smoothstep(uWhitecapThresh, 1.0, vCrest) * 0.65 * uFoamDetail;
-        float foam = clamp(shoreBand + whitecap, 0.0, 1.0);
-        col = mix(col, vec3(0.88, 0.96, 1.0), foam * 0.8);
-
-        float alpha = mix(0.68, 0.96, smoothstep(0.0, 16.0, distShore));
-        gl_FragColor = vec4(col, alpha);
-      }
-    `,
   });
+
+  material.userData.isUnifiedLagoonWaterShader = true;
+  material.userData.uniforms = uniforms;
+  material.customProgramCacheKey = () => 'urbanverse_calm_lagoon_water_v2_planar';
+
+  material.onBeforeCompile = (shader) => {
+    Object.assign(shader.uniforms, uniforms);
+
+    shader.vertexShader = shader.vertexShader
+      .replace(
+        '#include <common>',
+        `#include <common>
+        uniform float uTime;
+        uniform float uWaveScale;
+        uniform float uShorelineX;
+        uniform mat4 uReflectionMatrix;
+        varying vec3 vLagoonWorldPos;
+        varying vec4 vLagoonMirrorCoord;`
+      )
+      .replace(
+        '#include <begin_vertex>',
+        `#include <begin_vertex>
+        vec4 lagoonBaseW = modelMatrix * vec4(transformed, 1.0);
+        float lagoonShoreD = max(0.0, lagoonBaseW.x - uShorelineX);
+        float lagoonShoreDamp = smoothstep(0.0, 18.0, lagoonShoreD);
+        float lagoonAmp = clamp(uWaveScale, 0.35, 1.25) * ${LAGOON_WATER_CONSTANTS.maxCalmWaveAmplitudeM.toFixed(4)} * lagoonShoreDamp;
+        float lagoonW1 = sin(lagoonBaseW.x * 0.28 + lagoonBaseW.z * 0.19 - uTime * 0.92);
+        float lagoonW2 = cos(lagoonBaseW.x * -0.17 + lagoonBaseW.z * 0.26 - uTime * 0.68);
+        transformed.y += lagoonAmp * (0.62 * lagoonW1 + 0.38 * lagoonW2);`
+      )
+      .replace(
+        '#include <worldpos_vertex>',
+        `#include <worldpos_vertex>
+        vec4 lagoonFinalW = modelMatrix * vec4(transformed, 1.0);
+        vLagoonWorldPos = lagoonFinalW.xyz;
+        vLagoonMirrorCoord = uReflectionMatrix * lagoonFinalW;`
+      );
+
+    shader.fragmentShader = shader.fragmentShader
+      .replace(
+        '#include <common>',
+        `#include <common>
+        uniform float uTime;
+        uniform sampler2D uNormalMapA;
+        uniform sampler2D uNormalMapB;
+        uniform vec3 uShallowColor;
+        uniform vec3 uDeepColor;
+        uniform vec3 uSkyHorizonColor;
+        uniform vec3 uCameraPos;
+        uniform float uShorelineX;
+        uniform float uTileSizeA;
+        uniform float uTileSizeB;
+        uniform float uScrollSpeedA;
+        uniform float uScrollSpeedB;
+        uniform float uFresnelF0;
+        uniform float uCloudCover;
+        uniform sampler2D uPlanarReflection;
+        uniform float uReflectionNormalStrength;
+        uniform float uHasPlanarReflection;
+        varying vec3 vLagoonWorldPos;
+        varying vec4 vLagoonMirrorCoord;`
+      )
+      .replace(
+        '#include <color_fragment>',
+        `#include <color_fragment>
+        {
+          // Blend from #2f7f80 near the shore to #0b3440 in deep water
+          float inViceBayShore = (1.0 - smoothstep(850.0, 1500.0, abs(vLagoonWorldPos.z))) * smoothstep(24.0, 54.0, vLagoonWorldPos.x);
+          float distShore = max(0.0, vLagoonWorldPos.x - uShorelineX);
+          float eastDepthT = smoothstep(0.0, 92.0, distShore);
+          float depthT = mix(1.0, eastDepthT, inViceBayShore);
+          diffuseColor.rgb = mix(uShallowColor, uDeepColor, depthT);
+        }`
+      )
+      .replace(
+        '#include <normal_fragment_maps>',
+        `#include <normal_fragment_maps>
+        vec2 lagoonRippleXY = vec2(0.0);
+        {
+          vec2 dirA = normalize(vec2(${LAGOON_WATER_CONSTANTS.scrollDirA[0]}, ${LAGOON_WATER_CONSTANTS.scrollDirA[1]}));
+          vec2 dirB = normalize(vec2(${LAGOON_WATER_CONSTANTS.scrollDirB[0]}, ${LAGOON_WATER_CONSTANTS.scrollDirB[1]}));
+          vec2 uvA = vLagoonWorldPos.xz / uTileSizeA + dirA * (uTime * uScrollSpeedA / uTileSizeA);
+          vec2 uvB = vLagoonWorldPos.xz / uTileSizeB + dirB * (uTime * uScrollSpeedB / uTileSizeB);
+          vec3 nA = texture2D(uNormalMapA, uvA).xyz * 2.0 - 1.0;
+          vec3 nB = texture2D(uNormalMapB, uvB).xyz * 2.0 - 1.0;
+          lagoonRippleXY = nA.xy * 0.62 + nB.xy * 0.52;
+          float camDistW = length(uCameraPos - vLagoonWorldPos);
+          float detailAtten = 1.0 - smoothstep(95.0, 280.0, camDistW) * 0.52;
+          vec3 worldLagoonN = normalize(vec3(lagoonRippleXY.x * detailAtten, 1.0, lagoonRippleXY.y * detailAtten));
+          normal = normalize((viewMatrix * vec4(worldLagoonN, 0.0)).xyz);
+        }`
+      )
+      .replace(
+        '#include <lights_physical_fragment>',
+        `#include <lights_physical_fragment>
+        material.specularColor = vec3(uFresnelF0);
+        material.specularColorBlended = vec3(uFresnelF0);
+        material.specularF90 = 1.0;`
+      )
+      .replace(
+        '#include <lights_fragment_end>',
+        `#include <lights_fragment_end>
+        {
+          float ndotvLagoon = clamp(dot(geometryNormal, geometryViewDir), 0.0, 1.0);
+          float fresnelLagoon = uFresnelF0 + (1.0 - uFresnelF0) * pow(1.0 - ndotvLagoon, 5.0);
+          vec3 fallbackSpec = reflectedLight.indirectSpecular;
+          #if defined( USE_ENVMAP ) && defined( RE_IndirectSpecular )
+            fallbackSpec += radiance * fresnelLagoon * 0.72;
+          #else
+            fallbackSpec += uSkyHorizonColor * (1.0 - uCloudCover * 0.3) * fresnelLagoon * 0.85;
+          #endif
+          float planarMask = 0.0;
+          vec3 planarCol = fallbackSpec;
+          if (uHasPlanarReflection > 0.5 && vLagoonMirrorCoord.w > 0.001) {
+            vec2 reflUv = vLagoonMirrorCoord.xy / vLagoonMirrorCoord.w;
+            vec2 distortedUv = reflUv + lagoonRippleXY * uReflectionNormalStrength;
+            vec2 edgeFade = smoothstep(vec2(0.0), vec2(0.035), distortedUv) * (1.0 - smoothstep(vec2(0.965), vec2(1.0), distortedUv));
+            planarMask = edgeFade.x * edgeFade.y;
+            vec2 clampedUv = clamp(distortedUv, vec2(0.002), vec2(0.998));
+            planarCol = texture2D(uPlanarReflection, clampedUv).rgb;
+          }
+          reflectedLight.indirectDiffuse *= (1.0 - fresnelLagoon * 0.82);
+          reflectedLight.directDiffuse *= (1.0 - fresnelLagoon * 0.55);
+          reflectedLight.indirectSpecular = mix(fallbackSpec, planarCol * fresnelLagoon, planarMask);
+        }`
+      );
+  };
 
   return {
     material,
+    uniforms,
+    normalMapA,
+    normalMapB,
     qualityTier,
     update(params) {
-      material.uniforms.uTime.value = params.elapsedSec;
-      material.uniforms.uWaveScale.value = params.seaState.waveScale;
-      material.uniforms.uChop.value = params.seaState.chopIntensity;
-      material.uniforms.uWhitecapThresh.value = params.seaState.whitecapThreshold;
-      material.uniforms.uSunDir.value.copy(params.sunDir).normalize();
-      material.uniforms.uSunColor.value.copy(params.sunColor);
-      material.uniforms.uSkyColor.value.copy(params.skyColor);
-      if (params.shallowColor) material.uniforms.uShallowColor.value.copy(params.shallowColor);
-      if (params.deepColor) material.uniforms.uDeepColor.value.copy(params.deepColor);
-      if (params.moonDir) material.uniforms.uMoonDir.value.copy(params.moonDir).normalize();
-      if (typeof params.moonIntensity === 'number') material.uniforms.uMoonIntensity.value = params.moonIntensity;
-      if (typeof params.cloudCoverage === 'number') material.uniforms.uCloudCover.value = params.cloudCoverage;
-      material.uniforms.uCameraPos.value.copy(params.cameraPos);
+      uniforms.uTime.value = params.elapsedSec;
+      uniforms.uWaveScale.value = Math.min(0.95, Math.max(0.45, params.seaState.waveScale * 0.7));
+      uniforms.uSkyHorizonColor.value.copy(params.horizonColor ?? params.skyColor);
+      if (params.shallowColor) uniforms.uShallowColor.value.copy(params.shallowColor);
+      if (params.deepColor) uniforms.uDeepColor.value.copy(params.deepColor);
+      if (typeof params.cloudCoverage === 'number') {
+        uniforms.uCloudCover.value = params.cloudCoverage;
+      }
+      uniforms.uCameraPos.value.copy(params.cameraPos);
     },
     dispose() {
+      normalMapA.dispose();
+      normalMapB.dispose();
       material.dispose();
     },
   };
 }
+
+

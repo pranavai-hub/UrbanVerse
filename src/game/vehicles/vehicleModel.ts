@@ -39,7 +39,11 @@ import {
   computeBrakeLightState,
   createBrakeLightGlowAssembly,
 } from '../world/emissiveGlowSystem';
-import { createRoundedStage4CarMesh } from './stage4Vehicles';
+import {
+  attachCarConceptGlbToVehicle,
+  createRoundedStage4CarMesh,
+  tryLoadCarConceptGlb,
+} from './stage4Vehicles';
 
 export interface SportsCarRig {
   root: THREE.Group;
@@ -764,10 +768,36 @@ export function createSportsCarRig(
 
 /**
  * Builds a multi-part civilian traffic sedan/SUV/taxi/emergency/van unit with wheel rims and mirrors.
+ * Sedan units reuse the cached car_concept.glb when available and fall back cleanly otherwise.
  */
 export function createCivilianTrafficCar(
   colorHex: number,
   variant: 'sedan' | 'suv' | 'taxi' | 'emergency' | 'van' = 'sedan'
 ): THREE.Group {
-  return createRoundedStage4CarMesh(colorHex, variant);
+  const car = createRoundedStage4CarMesh(colorHex, variant);
+  if (variant === 'sedan' && typeof window !== 'undefined') {
+    void attachCarConceptGlbToVehicle(car, colorHex);
+  }
+  return car;
+}
+
+/**
+ * Attaches the cached car_concept.glb onto the player's SportsCarRig when present,
+ * hiding the procedural body shell while keeping physics, lights, and contact shadow.
+ */
+export async function attachCarConceptGlbToSportsCar(
+  rig: SportsCarRig,
+  paintColorHex: number,
+  isDisposed?: () => boolean
+): Promise<boolean> {
+  const glb = await tryLoadCarConceptGlb(paintColorHex);
+  if (!glb || isDisposed?.()) return false;
+  if (rig.root.userData.carConceptGlbRoot) return true;
+
+  rig.chassisGroup.visible = false;
+  for (const w of rig.wheels) w.visible = false;
+  glb.name = 'glb_player_car_concept';
+  rig.root.add(glb);
+  rig.root.userData.carConceptGlbRoot = glb;
+  return true;
 }
