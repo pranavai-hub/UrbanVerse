@@ -10,11 +10,18 @@ import {
   WATERFALL_MIST_SPRITE_COUNT,
   WATERFALL_MIST_VERTEX_SHADER,
   WATERFALL_MOBILE_DROP_COUNT,
+  WATERFALL_SITE,
   WATERFALL_TERMINAL_SPEED_MPS,
+  WATERFALL_TOWER_HEIGHT_M,
   computeWaterfallBallistics,
   evaluateWaterfallDropKinematics,
   resolveWaterfallDropCount,
 } from './twinTowerWaterfall';
+import {
+  VICE_BAY_MAIN_ATTRACTION,
+  VICE_BAY_MAIN_ATTRACTIONS,
+  getViceBayDistrict18At,
+} from './viceBayDistricts';
 
 test('waterfall counts, opacity, gravity, and height match spec', () => {
   assert.equal(WATERFALL_HEIGHT_M, 120.0);
@@ -54,4 +61,21 @@ test('vertex shaders implement gravity acceleration, speed stretching, and soft 
   assert.ok(WATERFALL_MIST_VERTEX_SHADER.includes('groundFade'));
   assert.ok(WATERFALL_MIST_VERTEX_SHADER.includes('uGroundFadeM'));
   assert.ok(WATERFALL_MIST_VERTEX_SHADER.includes('uMistOpacity'));
+});
+
+test('waterfall tower is registered as Vice Bay main city attraction matching WATERFALL_SITE', () => {
+  assert.equal(VICE_BAY_MAIN_ATTRACTION.isMainAttraction, true);
+  assert.equal(VICE_BAY_MAIN_ATTRACTION.rank, 1);
+  assert.equal(VICE_BAY_MAIN_ATTRACTION.worldX, WATERFALL_SITE.x);
+  assert.equal(VICE_BAY_MAIN_ATTRACTION.worldZ, WATERFALL_SITE.z);
+  assert.equal(VICE_BAY_MAIN_ATTRACTION.heightM, WATERFALL_HEIGHT_M);
+  assert.equal(VICE_BAY_MAIN_ATTRACTION.towerHeightM, WATERFALL_TOWER_HEIGHT_M);
+  assert.equal(VICE_BAY_MAIN_ATTRACTIONS[0]?.id, VICE_BAY_MAIN_ATTRACTION.id);
+  const dist = getViceBayDistrict18At(
+    VICE_BAY_MAIN_ATTRACTION.worldX,
+    VICE_BAY_MAIN_ATTRACTION.worldZ
+  );
+  assert.equal(dist?.id, VICE_BAY_MAIN_ATTRACTION.districtId);
+  // Overlook sits west of open lagoon on the coastal promenade road (X = 40.5)
+  assert.ok(VICE_BAY_MAIN_ATTRACTION.overlookX < 52);
 });

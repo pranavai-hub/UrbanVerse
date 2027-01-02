@@ -332,7 +332,7 @@ export const LOCATION_ENVIRONMENT_IDENTITIES: readonly LocationEnvironmentIdenti
     vegetationDensity: 0.28,
     rockDensity: 0.16,
     groundDetailDensity: 0.62,
-    environmentalSummary: 'Dense coastal metropolitan avenue, stone curbs, roadside planters, harbour seawalls, and sandy bay shoreline.',
+    environmentalSummary: 'Dense coastal metropolitan avenue, stone curbs, roadside planters, harbour seawalls, sandy bay shoreline, and the flagship 120 m Twin-Tower Waterfall lagoon centerpiece.',
   },
   {
     locationId: 'metrovale_city',

@@ -169,6 +169,19 @@ async function startServer() {
     }
   });
 
+  // Serve .cube 3D LUT assets cleanly as text/plain before Vite SPA fallback
+  const lutsPath = path.resolve(process.cwd(), 'public', 'luts');
+  app.use(
+    '/luts',
+    express.static(lutsPath, {
+      setHeaders: (res, filePath) => {
+        if (filePath.endsWith('.cube')) {
+          res.setHeader('Content-Type', 'text/plain; charset=utf-8');
+        }
+      },
+    })
+  );
+
   if (process.env.NODE_ENV !== 'production') {
     const vite = await createViteServer({
       server: { middlewareMode: true },

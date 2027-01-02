@@ -25,7 +25,8 @@ export type ModalTab =
   | 'multiplayer'
   | 'showroom_inspect'
   | 'wardrobe'
-  | 'npc_chat';
+  | 'npc_chat'
+  | 'penthouse';
 
 export type PlayableCharacterId = 'phoenix' | 'celeste';
 

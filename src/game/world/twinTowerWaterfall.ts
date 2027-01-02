@@ -3,6 +3,10 @@ import {
   LAGOON_REFLECTION_EXCLUDED_LAYER,
   LAGOON_WATER_CONSTANTS,
 } from './unifiedWaterEngine';
+import {
+  buildTowerReflectiveWindows,
+  createSharedWindowGlassMaterial,
+} from './reflectiveWindowGlass';
 
 export const WATERFALL_HEIGHT_M = 120.0;
 export const WATERFALL_GRAVITY_MPS2 = 9.8;
@@ -46,6 +50,16 @@ export interface WaterfallStats {
   depthWrite: boolean;
   blending: 'normal';
   position: { x: number; y: number; z: number };
+  windowGlass?: {
+    totalPanels: number;
+    litCurtainLampPanels: number;
+    maxAppliedTiltDeg: number;
+    roughness: number;
+    metalness: number;
+    colorHex: string;
+    envMapIntensity: number;
+    hasEnvMap: boolean;
+  };
 }
 
 export function resolveWaterfallDropCount(isPhone: boolean): number {
@@ -140,7 +154,7 @@ function createSoftMistTexture(size = 128): THREE.CanvasTexture {
   return tex;
 }
 
-/** Generates subtle architectural glass-and-mullion facade textures for the twin towers. */
+/** Generates architectural concrete mullion/spandrel framing texture for the twin towers (real glass & interiors sit in the bays). */
 function createTwinTowerFacadeTexture(maxAnisotropy = 8): {
   map: THREE.CanvasTexture;
   roughnessMap: THREE.CanvasTexture;
@@ -159,31 +173,18 @@ function createTwinTowerFacadeTexture(maxAnisotropy = 8): {
 
   if (cCtx && rCtx) {
     // Pale warm architectural concrete frame
-    cCtx.fillStyle = '#c8c4bc';
+    cCtx.fillStyle = '#c8c3ba';
     cCtx.fillRect(0, 0, w, h);
-    rCtx.fillStyle = '#d4d4d4'; // matte concrete (~0.83)
+    rCtx.fillStyle = '#d8d8d8'; // matte concrete (~0.85)
     rCtx.fillRect(0, 0, w, h);
 
-    const cols = 4;
+    // Subtle concrete horizontal slab joints & tonal variation
     const rows = 14;
-    const cellW = w / cols;
     const cellH = h / rows;
-
     for (let r = 0; r < rows; r++) {
-      for (let c = 0; c < cols; c++) {
-        const px = c * cellW + 6;
-        const py = r * cellH + 5;
-        const pw = cellW - 12;
-        const ph = cellH - 10;
-        const shade = ((r * 17 + c * 31) % 15) - 7;
-        cCtx.fillStyle = `rgb(${54 + shade}, ${76 + shade}, ${92 + shade})`;
-        cCtx.fillRect(px, py, pw, ph);
-        // Glazing is smooth (low roughness), concrete mullions stay matte
-        rCtx.fillStyle = '#262626';
-        rCtx.fillRect(px, py, pw, ph);
-      }
-      // Slab band highlight
-      cCtx.fillStyle = '#b9b4aa';
+      cCtx.fillStyle = r % 2 === 0 ? 'rgba(170,165,155,0.28)' : 'rgba(215,210,202,0.18)';
+      cCtx.fillRect(0, r * cellH, w, cellH);
+      cCtx.fillStyle = '#b4aea3';
       cCtx.fillRect(0, r * cellH, w, 4);
     }
   }
@@ -407,12 +408,16 @@ export interface TwinTowerWaterfallOptions {
   position?: { x: number; y: number; z: number };
   rotationY?: number;
   includeTowers?: boolean;
+  sharedGlassMaterial?: THREE.MeshStandardMaterial;
+  envMap?: THREE.Texture | null;
 }
 
 export interface TwinTowerWaterfallController {
   group: THREE.Group;
   dropsMesh: THREE.Mesh;
   mistMesh: THREE.Mesh;
+  glassMaterial: THREE.MeshStandardMaterial;
+  setWindowEnvMap: (envMap: THREE.Texture | null) => void;
   setPhoneMode: (isPhone: boolean) => void;
   update: (
     elapsedSeconds: number,
@@ -458,6 +463,12 @@ export function createTwinTowerWaterfall(
   const disposableGeos: THREE.BufferGeometry[] = [];
   const disposableMats: THREE.Material[] = [];
   const disposableTexs: THREE.Texture[] = [];
+  const ownsGlassMaterial = !options.sharedGlassMaterial;
+  const glassMaterial =
+    options.sharedGlassMaterial ?? createSharedWindowGlassMaterial(options.envMap ?? null);
+  if (ownsGlassMaterial) disposableMats.push(glassMaterial);
+
+  let windowSystem: ReturnType<typeof buildTowerReflectiveWindows> | null = null;
 
   if (includeTowers) {
     const facade = createTwinTowerFacadeTexture(maxAnisotropy);
@@ -513,6 +524,29 @@ export function createTwinTowerWaterfall(
       plinth.receiveShadow = true;
       group.add(plinth);
     }
+
+    // Real sky-reflective glass panes (single shared material, <=0.3° tilted normals) + 1-in-5 curtains & warm lamps
+    windowSystem = buildTowerReflectiveWindows(
+      glassMaterial,
+      {
+        towerWidthM: towerW,
+        towerHeightM: towerH,
+        towerDepthM: towerD,
+        towerOffsets: [
+          { x: -halfSpan, y: towerH * 0.5 - 2.0, z: -4.0 },
+          { x: halfSpan, y: towerH * 0.5 - 2.0, z: -4.0 },
+        ],
+        columns: 4,
+        rows: 30,
+        mullionFracX: 0.14,
+        spandrelFracY: 0.22,
+        maxTiltDeg: 0.3,
+        litRatio: 0.2,
+      },
+      maxAnisotropy
+    );
+    group.add(windowSystem.interiorMesh);
+    group.add(windowSystem.glassMesh);
 
     // Elevated sky-canal spillway bridge right at heightM (120 m) between the two towers
     const bridgeGeo = new THREE.BoxGeometry(WATERFALL_TOWER_GAP_M + 2.0, 3.2, 10.0);
@@ -688,6 +722,11 @@ export function createTwinTowerWaterfall(
     group,
     dropsMesh,
     mistMesh,
+    glassMaterial,
+    setWindowEnvMap: (envMap: THREE.Texture | null) => {
+      glassMaterial.envMap = envMap;
+      glassMaterial.needsUpdate = true;
+    },
     setPhoneMode: (phone: boolean) => {
       const next = Boolean(phone);
       if (next === isPhone) return;
@@ -735,8 +774,21 @@ export function createTwinTowerWaterfall(
         y: group.position.y,
         z: group.position.z,
       },
+      windowGlass: windowSystem
+        ? {
+            totalPanels: windowSystem.totalPanels,
+            litCurtainLampPanels: windowSystem.litCurtainLampPanels,
+            maxAppliedTiltDeg: windowSystem.maxAppliedTiltDeg,
+            roughness: glassMaterial.roughness,
+            metalness: glassMaterial.metalness,
+            colorHex: `#${glassMaterial.color.getHexString()}`,
+            envMapIntensity: glassMaterial.envMapIntensity,
+            hasEnvMap: Boolean(glassMaterial.envMap),
+          }
+        : undefined,
     }),
     dispose: () => {
+      windowSystem?.dispose();
       for (const g of disposableGeos) g.dispose();
       for (const m of disposableMats) m.dispose();
       for (const t of disposableTexs) t.dispose();

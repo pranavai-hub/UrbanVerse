@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { Sparkles, Waves } from 'lucide-react';
 import { useGameStore } from '../../stores/useGameStore';
 import {
   ISLAND_SETTLEMENTS,
@@ -65,7 +66,10 @@ import {
   EASTERN_FRONTIER_12_DISTRICTS,
   EASTERN_FRONTIER_LANDMARK_BUILDINGS,
 } from '../../game/world/cities/worldData';
-import { VICE_BAY_18_DISTRICTS } from '../../game/world/viceBayDistricts';
+import {
+  VICE_BAY_18_DISTRICTS,
+  VICE_BAY_MAIN_ATTRACTION,
+} from '../../game/world/viceBayDistricts';
 import { VICE_BAY_BUS_STOPS } from '../../game/world/viceBayInteractions';
 import {
   PUBLIC_BUS_ROUTES,
@@ -975,6 +979,42 @@ export const UrbanverseWorldMap: React.FC = () => {
         <div className="rounded-xl bg-[#070d1b]/92 border border-slate-700/80 px-3 py-2 shadow-xl max-h-[160px] overflow-y-auto">
           {mapScope === 'vice_bay' ? (
             <>
+              <div className="text-[10px] font-display font-extrabold tracking-widest text-amber-300 uppercase border-b border-amber-500/35 pb-1 mb-1 flex items-center gap-1">
+                <Sparkles className="w-3 h-3 text-amber-300 shrink-0" />
+                <span>Main City Attraction</span>
+              </div>
+              <button
+                type="button"
+                data-testid="vb-sidebar-main-attraction-waterfall"
+                onClick={() => {
+                  setSelectedPropertyId(null);
+                  setSelectedShowroomId(null);
+                  setSelectedCityPlace({
+                    id: VICE_BAY_MAIN_ATTRACTION.id,
+                    name: VICE_BAY_MAIN_ATTRACTION.name,
+                    subtitle: VICE_BAY_MAIN_ATTRACTION.subtitle,
+                    worldX: VICE_BAY_MAIN_ATTRACTION.overlookX,
+                    worldZ: VICE_BAY_MAIN_ATTRACTION.overlookZ,
+                    description: VICE_BAY_MAIN_ATTRACTION.description,
+                  });
+                  setGpsDestination({
+                    x: VICE_BAY_MAIN_ATTRACTION.overlookX,
+                    y: 0,
+                    z: VICE_BAY_MAIN_ATTRACTION.overlookZ,
+                  });
+                }}
+                className={`w-full flex items-center justify-between gap-1.5 text-left px-1.5 py-1 mb-1.5 rounded border text-[9.5px] font-mono-tabular cursor-pointer transition-colors ${
+                  selectedCityPlace?.id === VICE_BAY_MAIN_ATTRACTION.id
+                    ? 'bg-cyan-500/25 border-cyan-300 text-white'
+                    : 'bg-cyan-950/70 border-cyan-500/50 text-cyan-100 hover:bg-cyan-900/80'
+                }`}
+              >
+                <span className="flex items-center gap-1 min-w-0">
+                  <Waves className="w-3 h-3 text-cyan-300 shrink-0" />
+                  <span className="truncate font-semibold">{VICE_BAY_MAIN_ATTRACTION.shortLabel}</span>
+                </span>
+                <span className="text-[8.5px] text-amber-300 font-bold shrink-0">120 m</span>
+              </button>
               <div className="text-[10px] font-display font-extrabold tracking-widest text-cyan-300 uppercase border-b border-slate-700/70 pb-1 mb-1">
                 VICE BAY DISTRICTS ({VICE_BAY_18_DISTRICTS.length})
               </div>
@@ -1785,6 +1825,39 @@ export const UrbanverseWorldMap: React.FC = () => {
                       .join(' ')}
                   />
                 )}
+
+                {/* Sightline from Walkable Coastal Promenade Overlook to Main City Attraction */}
+                {selectedCityPlace?.id === VICE_BAY_MAIN_ATTRACTION.id && (() => {
+                  const viewPt = worldToViceBayPercent(
+                    VICE_BAY_MAIN_ATTRACTION.overlookX,
+                    VICE_BAY_MAIN_ATTRACTION.overlookZ
+                  );
+                  const towerPt = worldToViceBayPercent(
+                    VICE_BAY_MAIN_ATTRACTION.worldX,
+                    VICE_BAY_MAIN_ATTRACTION.worldZ
+                  );
+                  return (
+                    <g>
+                      <line
+                        x1={viewPt.x}
+                        y1={viewPt.y}
+                        x2={towerPt.x}
+                        y2={towerPt.y}
+                        stroke="#fbbf24"
+                        strokeWidth={0.45}
+                        strokeDasharray="1.1 0.7"
+                      />
+                      <circle
+                        cx={viewPt.x}
+                        cy={viewPt.y}
+                        r={1.15}
+                        fill="#fbbf24"
+                        stroke="#0f172a"
+                        strokeWidth={0.35}
+                      />
+                    </g>
+                  );
+                })()}
               </svg>
 
               {/* Interactive All-18 Vice Bay Landmark Buildings */}
@@ -1845,6 +1918,57 @@ export const UrbanverseWorldMap: React.FC = () => {
                   </button>
                 );
               })}
+
+              {/* Featured Main City Attraction Pin — 120 m Twin-Tower Waterfall (East Calm Lagoon) */}
+              {(() => {
+                const attr = VICE_BAY_MAIN_ATTRACTION;
+                const ap = worldToViceBayPercent(attr.worldX, attr.worldZ);
+                const isSel = selectedCityPlace?.id === attr.id;
+                return (
+                  <button
+                    type="button"
+                    data-testid="vb-map-main-attraction-waterfall"
+                    onClick={() => {
+                      setSelectedPropertyId(null);
+                      setSelectedShowroomId(null);
+                      setSelectedCityPlace({
+                        id: attr.id,
+                        name: attr.name,
+                        subtitle: attr.subtitle,
+                        worldX: attr.overlookX,
+                        worldZ: attr.overlookZ,
+                        description: attr.description,
+                      });
+                      setGpsDestination({
+                        x: attr.overlookX,
+                        y: 0,
+                        z: attr.overlookZ,
+                      });
+                    }}
+                    title={`${attr.name} — ${attr.subtitle}`}
+                    style={{ left: `${ap.x}%`, top: `${ap.y}%` }}
+                    className={`absolute -translate-x-1/2 -translate-y-1/2 flex items-center cursor-pointer transition-transform ${
+                      isSel ? 'scale-105 z-40' : 'z-30 hover:scale-105'
+                    }`}
+                  >
+                    <div className="absolute right-full mr-1.5 flex flex-col items-end whitespace-nowrap">
+                      <div className="flex items-center gap-1 rounded-full bg-slate-950/92 border border-amber-300 px-1.5 py-0.5 shadow-xl shadow-cyan-500/30">
+                        <Sparkles className="w-2.5 h-2.5 text-amber-300 shrink-0" />
+                        <Waves className="w-3 h-3 text-cyan-300 shrink-0" />
+                        <span className="text-[8.5px] font-display font-extrabold tracking-wide text-white">
+                          {attr.shortLabel}
+                        </span>
+                      </div>
+                      <span className="mt-0.5 rounded bg-amber-400/95 px-1 py-px text-[6.5px] font-mono-tabular font-black uppercase tracking-wider text-slate-950 shadow">
+                        Main · 120 m
+                      </span>
+                    </div>
+                    <span className="relative flex h-4 w-4 items-center justify-center rounded-full bg-cyan-400 border-2 border-amber-300 shadow-lg shadow-cyan-400/60">
+                      <span className="h-1.5 w-1.5 rounded-full bg-white" />
+                    </span>
+                  </button>
+                );
+              })()}
 
               {/* 8 Vice Bay Transit Bus Stops */}
               {VICE_BAY_BUS_STOPS.map((stop) => {

@@ -1,6 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import * as THREE from 'three';
 import { useGameStore } from '../../stores/useGameStore';
+import { setSharedPenthouseHdri } from '../rendering/penthouseHdrBridge';
 import {
   ALL_AIRPORT_BUILDINGS,
   ALL_DREAMLAND_BUILDINGS,
@@ -204,7 +205,14 @@ import {
   createWeatherPostProcessingPipeline,
 } from '../weather/WeatherPostProcessing';
 import { GTAO_DEBUG_KEY_CODE, type GtaoViewMode } from '../weather/gtaoConfig';
+import { VOLUMETRIC_TOGGLE_KEY_CODE } from '../weather/volumetricLightPass';
+import { COLOR_GRADE_TOGGLE_KEY_CODE } from '../weather/colorGradeLutPass';
+import {
+  bindColorGradeController,
+  toggleColorGradeCompareOverlay,
+} from '../weather/colorGradeBridge';
 import { createTwinTowerWaterfall } from '../world/twinTowerWaterfall';
+import { configureSharedWindowGlassMaterial } from '../world/reflectiveWindowGlass';
 import {
   WorldMissionTriggerRenderer,
   findActiveMissionTriggerZone,
@@ -419,6 +427,7 @@ export const UrbanverseCanvas: React.FC = () => {
     const reflectionEnvManager = new DynamicReflectionEnvironmentManager(renderer);
     let lastReflectionBucket: ReflectionBucketId = 'morning_golden';
     const initialEnvTexture = reflectionEnvManager.getEnvironmentTexture('morning_golden');
+    let sharedWindowGlassMatRef: THREE.MeshStandardMaterial | null = null;
     if (initialEnvTexture) {
       scene.environment = initialEnvTexture;
     }
@@ -517,9 +526,14 @@ export const UrbanverseCanvas: React.FC = () => {
           }
 
           goldenHdrTex = loadedTex;
+          setSharedPenthouseHdri(loadedTex);
           goldenEnvRT = nextEnvRT;
           scene.background = loadedTex;
           scene.environment = nextEnvRT.texture;
+          if (sharedWindowGlassMatRef) {
+            sharedWindowGlassMatRef.envMap = nextEnvRT.texture;
+            sharedWindowGlassMatRef.needsUpdate = true;
+          }
           scene.environmentIntensity = POLY_HAVEN_GOLDEN_HOUR_ENV_INTENSITY;
           renderer.toneMapping = THREE.ACESFilmicToneMapping;
           renderer.toneMappingExposure = POLY_HAVEN_GOLDEN_HOUR_EXPOSURE;
@@ -653,6 +667,10 @@ export const UrbanverseCanvas: React.FC = () => {
     environmentDetails.update(0, 14, isSoftwareGl, groundHeightAt);
     const facadeLibrary = new BuildingFacadeMaterialLibrary();
     const viceBayArchMats = createDefaultArchitecturalMaterials();
+    sharedWindowGlassMatRef = configureSharedWindowGlassMaterial(
+      viceBayArchMats.glassMat,
+      scene.environment
+    );
     viceBayArchMats.wallMat.dispose();
     viceBayArchMats.wallMat = facadeLibrary.getFacadeMaterial({
       locationId: 'vice_bay_city',
@@ -719,6 +737,7 @@ export const UrbanverseCanvas: React.FC = () => {
     const twinTowerWaterfall = createTwinTowerWaterfall({
       isPhone: isPhoneDevice(),
       maxAnisotropy: maxAniso,
+      sharedGlassMaterial: viceBayArchMats.glassMat,
     });
     scene.add(twinTowerWaterfall.group);
     const prevViceBayOceanMat = viceBay.waterMesh.material;
@@ -1085,6 +1104,11 @@ export const UrbanverseCanvas: React.FC = () => {
       container.clientHeight || window.innerHeight,
       isSoftwareGl && !forceSunRays
     );
+    bindColorGradeController({
+      toggleCompare: () => weatherPostFX.toggleColorGradeCompare(),
+      setCompare: (opts) => weatherPostFX.setColorGradeCompare(opts),
+      getStats: () => weatherPostFX.getColorGradeStats(),
+    });
     const weatherCloudCanopy = createWeatherCloudCanopy(scene);
 
     // Phase 2 shadow & reflection audit:
@@ -1395,6 +1419,24 @@ export const UrbanverseCanvas: React.FC = () => {
       ) {
         e.preventDefault();
         weatherPostFX.toggleAoDebugView();
+        return;
+      }
+
+      if (
+        e.code === VOLUMETRIC_TOGGLE_KEY_CODE &&
+        !(e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement)
+      ) {
+        e.preventDefault();
+        weatherPostFX.toggleVolumetricLight();
+        return;
+      }
+
+      if (
+        e.code === COLOR_GRADE_TOGGLE_KEY_CODE &&
+        !(e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement)
+      ) {
+        e.preventDefault();
+        toggleColorGradeCompareOverlay();
         return;
       }
 
@@ -2012,6 +2054,10 @@ export const UrbanverseCanvas: React.FC = () => {
           const nextEnv = reflectionEnvManager.getEnvironmentTexture(lastReflectionBucket);
           if (nextEnv) {
             scene.environment = nextEnv;
+            if (sharedWindowGlassMatRef) {
+              sharedWindowGlassMatRef.envMap = nextEnv;
+              sharedWindowGlassMatRef.needsUpdate = true;
+            }
           }
         }
         scene.environmentIntensity = THREE.MathUtils.lerp(
@@ -3068,6 +3114,20 @@ export const UrbanverseCanvas: React.FC = () => {
           },
         });
         weatherPostFX.applyAmbientOcclusion({
+          isIndoors: Boolean(latestWeatherFrame.isIndoorsSheltered),
+        });
+        weatherPostFX.applyVolumetricLight({
+          sunDirection: latestSunDir,
+          sunColorHex: goldenHdriActive
+            ? POLY_HAVEN_GOLDEN_HOUR_SUN_COLOR_HEX
+            : latestLightingFrame.sunColorHex,
+          skyColorHex: hemiLight.color.getHex(),
+          sunLight,
+          sunLightWide,
+          cloudCoverage: goldenHdriActive ? 0.1 : latestWeatherFrame.cloudCoverage,
+          rainIntensity: latestWeatherFrame.rainIntensity,
+          nightFactor: goldenHdriActive ? 0 : nightFactor,
+          sunsetFactor: goldenHdriActive ? 0.72 : latestLightingFrame.sunsetFactor,
           isIndoors: Boolean(latestWeatherFrame.isIndoorsSheltered),
         });
         weatherPostFX.render(activePostFXEnabled);
@@ -5387,6 +5447,20 @@ export const UrbanverseCanvas: React.FC = () => {
       weatherPostFX.applyAmbientOcclusion({
         isIndoors: Boolean(latestWeatherFrame.isIndoorsSheltered),
       });
+      weatherPostFX.applyVolumetricLight({
+        sunDirection: latestSunDir,
+        sunColorHex: goldenHdriActive
+          ? POLY_HAVEN_GOLDEN_HOUR_SUN_COLOR_HEX
+          : latestLightingFrame.sunColorHex,
+        skyColorHex: hemiLight.color.getHex(),
+        sunLight,
+        sunLightWide,
+        cloudCoverage: goldenHdriActive ? 0.1 : latestWeatherFrame.cloudCoverage,
+        rainIntensity: latestWeatherFrame.rainIntensity,
+        nightFactor: goldenHdriActive ? 0 : nightFactor,
+        sunsetFactor: goldenHdriActive ? 0.72 : latestLightingFrame.sunsetFactor,
+        isIndoors: Boolean(latestWeatherFrame.isIndoorsSheltered),
+      });
       weatherPostFX.render(activePostFXEnabled);
       hasRenderedOnce = true;
 
@@ -5416,6 +5490,7 @@ export const UrbanverseCanvas: React.FC = () => {
         bloom: weatherPostFX.getBloomStats(),
         motionBlur: weatherPostFX.getMotionBlurStats(),
         gtao: weatherPostFX.getGtaoStats(),
+        volumetricLight: weatherPostFX.getVolumetricLightStats(),
         waterfall: twinTowerWaterfall.getStats(),
         polyHavenHdri: { ...goldenHdriStats },
         polyHavenPbr: polyHavenPbrUpgrader.getStats(),
@@ -5811,6 +5886,10 @@ export const UrbanverseCanvas: React.FC = () => {
     (window as unknown as Record<string, unknown>).__URBANVERSE_SET_AO_VIEW__ = (
       mode: GtaoViewMode
     ) => weatherPostFX.setAoViewMode(mode);
+    (window as unknown as Record<string, unknown>).__URBANVERSE_SET_VOLUMETRIC_LIGHT__ = (
+      opts: boolean | { enabled?: boolean; intensity?: number }
+    ) =>
+      weatherPostFX.setVolumetricLight(typeof opts === 'boolean' ? { enabled: opts } : opts);
 
     frameId = requestAnimationFrame(tick);
 
@@ -5820,6 +5899,7 @@ export const UrbanverseCanvas: React.FC = () => {
       delete (window as unknown as Record<string, unknown>).__URBANVERSE_POLICE_DIAG__;
       delete (window as unknown as Record<string, unknown>).__URBANVERSE_SET_NORMAL_MAPS__;
       delete (window as unknown as Record<string, unknown>).__URBANVERSE_SET_AO_VIEW__;
+      delete (window as unknown as Record<string, unknown>).__URBANVERSE_SET_VOLUMETRIC_LIGHT__;
       cancelAnimationFrame(frameId);
       clearTimeout(frameId);
       resizeObserver?.disconnect();
@@ -5886,12 +5966,14 @@ export const UrbanverseCanvas: React.FC = () => {
       aviationVisuals.dispose();
       marineVisuals.dispose();
       publicTransportVisuals.dispose();
+      bindColorGradeController(null);
       polyHavenDisposed = true;
       if (goldenEnvRT) {
         goldenEnvRT.dispose();
         goldenEnvRT = null;
       }
       if (goldenHdrTex) {
+        setSharedPenthouseHdri(null);
         goldenHdrTex.dispose();
         goldenHdrTex = null;
       }

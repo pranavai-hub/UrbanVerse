@@ -56,7 +56,7 @@ export const ISLAND_SETTLEMENTS: SettlementLocation[] = [
     z: 14,
     plateauRadius: 240,
     targetElevation: 0,
-    description: 'Primary coastal financial metropolis along Ocean Drive & Vice Bay Harbour.',
+    description: 'Primary coastal financial metropolis along Ocean Drive & Vice Bay Harbour, anchored by the 120 m Twin-Tower Waterfall over the lagoon.',
   },
   {
     id: 'metrovale_city',

@@ -18,6 +18,7 @@ import {
   Radio,
   Settings,
   ShieldAlert,
+  SlidersHorizontal,
   Smartphone,
   Snowflake,
   Star,
@@ -43,6 +44,8 @@ import {
 } from '../../game/npcs/NPCSystem';
 import { VICE_BAY_BUS_STOPS, getBusScheduleInfo } from '../../game/world/viceBayInteractions';
 import { Minimap } from './Minimap';
+import { ColorGradeCompareOverlay } from './ColorGradeCompareOverlay';
+import { toggleColorGradeCompareOverlay } from '../../game/weather/colorGradeBridge';
 import { MedicalHudPanel } from './MedicalHudPanel';
 import {
   CharacterWheelModal,
@@ -319,6 +322,36 @@ export const GameHud: React.FC = () => {
             className={`w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-white/8 hover:bg-white/18 border border-white/15 flex items-center justify-center text-white cursor-pointer shrink-0 ${animClass}`}
           >
             <Pause className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+          </button>
+
+          <button
+            type="button"
+            tabIndex={-1}
+            data-testid="hud-penthouse-btn"
+            aria-label="Open Penthouse Path-Traced View"
+            title="Penthouse View"
+            onClick={(e) => {
+              e.currentTarget.blur();
+              setActiveModal('penthouse');
+            }}
+            className={`w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-amber-500/15 hover:bg-amber-500/30 border border-amber-400/35 flex items-center justify-center text-amber-200 cursor-pointer shrink-0 ${animClass}`}
+          >
+            <Camera className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+          </button>
+
+          <button
+            type="button"
+            tabIndex={-1}
+            data-testid="hud-color-grade-btn"
+            aria-label="Compare Colour Grade Before and After"
+            title="Colour Grade Compare (G)"
+            onClick={(e) => {
+              e.currentTarget.blur();
+              toggleColorGradeCompareOverlay();
+            }}
+            className={`w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-white/8 hover:bg-amber-500/25 border border-white/15 hover:border-amber-400/40 flex items-center justify-center text-white cursor-pointer shrink-0 ${animClass}`}
+          >
+            <SlidersHorizontal className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
           </button>
 
           <button
@@ -1429,6 +1462,7 @@ export const GameHud: React.FC = () => {
         onClose={() => setGarageOpen(false)}
       />
       <Stage8PlayOverlay wallet={stage8Wallet} onWalletChange={setStage8Wallet} />
+      <ColorGradeCompareOverlay />
     </>
   );
 };

@@ -1304,12 +1304,13 @@ const BASE_TEN_ISLAND_ZONES: IslandZoneInfo[] = [
     biome: 'Golden Beaches, Deep-Water Harbour, Marina Pier & Coastal Cape',
     tagline: 'Beaches, harbour, marina, waterfront and coastal highways.',
     description:
-      'Eastern coastal beaches, Vice Bay Marina Pier, Coastal Ferris Wheel boardwalk, and the rugged Eastern Frontier coastal cape.',
+      'Anchored by Vice Bay’s main city attraction — the 120 m Twin-Tower Waterfall over the lagoon — alongside eastern coastal beaches, Vice Bay Marina Pier, Coastal Ferris Wheel boardwalk, and the Eastern Frontier coastal cape.',
     centerX: 420,
     centerZ: 3600,
     worldCenter: { x: 420, z: 3600 },
     bounds: { minX: -1200, maxX: 2500, minZ: 1400, maxZ: 5400 },
     landmarks: [
+      'Vice Bay Twin-Tower Waterfall (120 m — Main City Attraction)',
       'Vice Bay Marina & Wooden Pier',
       'Coastal Ferris Wheel & Boardwalk',
       'Eastern Frontier Coastal Cape',

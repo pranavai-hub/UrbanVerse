@@ -4,6 +4,8 @@ import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { LUTPass } from 'three/addons/postprocessing/LUTPass.js';
+import { LUTCubeLoader } from 'three/addons/loaders/LUTCubeLoader.js';
 import { BlendedWeatherFrame, WeatherAtmosphereParams } from './WeatherManager';
 import {
   GTAO_DEBUG_KEY_LABEL,
@@ -55,6 +57,34 @@ import {
   computeViewProjDelta,
   shouldResetCameraHistory,
 } from './cameraMotionBlur';
+import {
+  HalfResVolumetricLightPass,
+  VOLUMETRIC_BASE_DENSITY,
+  VOLUMETRIC_BLUE_NOISE_SIZE,
+  VOLUMETRIC_DEFAULT_ENABLED,
+  VOLUMETRIC_DEFAULT_INTENSITY,
+  VOLUMETRIC_HALF_HEIGHT_M,
+  VOLUMETRIC_HG_G,
+  VOLUMETRIC_LIGHT_STEPS,
+  VOLUMETRIC_RES_SCALE,
+  VOLUMETRIC_TOGGLE_KEY_LABEL,
+  VolumetricLightInput,
+  VolumetricLightStats,
+  computeVolumetricHalfSize,
+} from './volumetricLightPass';
+import {
+  COLOR_GRADE_DEFAULT_SPLIT,
+  COLOR_GRADE_GRAIN_STRENGTH,
+  COLOR_GRADE_LUT_INTENSITY,
+  COLOR_GRADE_LUT_SIZE,
+  COLOR_GRADE_LUT_URL,
+  COLOR_GRADE_TOGGLE_KEY_LABEL,
+  COLOR_GRADE_VIGNETTE_STRENGTH,
+  ColorGradeCopyBeforePass,
+  ColorGradeFinishShader,
+  ColorGradeStats,
+  createBalancedGradeLutTexture,
+} from './colorGradeLutPass';
 
 /**
  * Custom Environmental Color Grading, Atmospheric Mist & Vignette ShaderPass.
@@ -158,9 +188,16 @@ export interface WeatherPostProcessingController {
   applySunLight: (input: SunLightRaymarchInput) => void;
   applyMotionBlur: (input: CameraMotionBlurInput) => void;
   applyAmbientOcclusion: (input: AmbientOcclusionInput) => void;
+  applyVolumetricLight: (input: VolumetricLightInput) => void;
+  toggleVolumetricLight: () => boolean;
+  setVolumetricLight: (opts: { enabled?: boolean; intensity?: number }) => VolumetricLightStats;
+  toggleColorGradeCompare: () => boolean;
+  setColorGradeCompare: (opts: { active?: boolean; split?: number; enabled?: boolean; lutIntensity?: number }) => ColorGradeStats;
+  getColorGradeStats: () => ColorGradeStats;
   toggleAoDebugView: () => boolean;
   setAoViewMode: (mode: GtaoViewMode) => GtaoStats;
   getGtaoStats: () => GtaoStats;
+  getVolumetricLightStats: () => VolumetricLightStats;
   getSunRaymarchStats: () => SunRaymarchStats;
   getBloomStats: () => BloomPipelineStats;
   getMotionBlurStats: () => CameraMotionBlurStats;
@@ -323,6 +360,61 @@ export function createWeatherPostProcessingPipeline(
     lastAoStats.viewMode = mode;
   };
 
+  let softVolEnabled = VOLUMETRIC_DEFAULT_ENABLED;
+  let softVolIntensity = VOLUMETRIC_DEFAULT_INTENSITY;
+  const makeDisabledVolStats = (): VolumetricLightStats => {
+    const half = computeVolumetricHalfSize(width, height, VOLUMETRIC_RES_SCALE);
+    return {
+      activeOnGpu: false,
+      enabled: softVolEnabled,
+      steps: VOLUMETRIC_LIGHT_STEPS,
+      hgG: VOLUMETRIC_HG_G,
+      halfHeightM: VOLUMETRIC_HALF_HEIGHT_M,
+      baseDensity: VOLUMETRIC_BASE_DENSITY,
+      intensity: Number(softVolIntensity.toFixed(3)),
+      effectiveStrength: 0,
+      resolutionScale: VOLUMETRIC_RES_SCALE,
+      halfWidth: half.width,
+      halfHeight: half.height,
+      blueNoiseSize: VOLUMETRIC_BLUE_NOISE_SIZE,
+      hasNearShadowMap: false,
+      hasWideShadowMap: false,
+      toggleKey: VOLUMETRIC_TOGGLE_KEY_LABEL,
+    };
+  };
+
+  let gradeEnabled = true;
+  let gradeCompareActive = false;
+  let gradeCompareSplit = COLOR_GRADE_DEFAULT_SPLIT;
+  let gradeLutIntensity = COLOR_GRADE_LUT_INTENSITY;
+  let gradeLutLoadedFromFile = false;
+  const GRADE_PASS_ORDER = [
+    'RenderPass',
+    'GTAOPass',
+    'GtaoCompositePass',
+    'HalfResVolumetricLightPass',
+    'SevenMipBloomPass',
+    'CameraMotionBlurPass',
+    'WeatherGradePass',
+    'OutputPass',
+    'LUTPass',
+    'ColorGradeFinishPass',
+  ];
+  const makeColorGradeStats = (activeOnGpu: boolean): ColorGradeStats => ({
+    activeOnGpu,
+    lutUrl: COLOR_GRADE_LUT_URL,
+    lutLoadedFromFile: gradeLutLoadedFromFile,
+    lutSize: COLOR_GRADE_LUT_SIZE,
+    lutIntensity: Number(gradeLutIntensity.toFixed(3)),
+    vignetteStrength: COLOR_GRADE_VIGNETTE_STRENGTH,
+    grainStrength: COLOR_GRADE_GRAIN_STRENGTH,
+    enabled: gradeEnabled,
+    compareActive: gradeCompareActive,
+    compareSplit: Number(gradeCompareSplit.toFixed(3)),
+    toggleKey: COLOR_GRADE_TOGGLE_KEY_LABEL,
+    passOrder: [...GRADE_PASS_ORDER],
+  });
+
   // Per Three.js software-WebGL guidelines, skip multi-pass EffectComposer on software renderers
   if (isSoftwareGl) {
     return {
@@ -337,6 +429,31 @@ export function createWeatherPostProcessingPipeline(
       applyAmbientOcclusion: (input: AmbientOcclusionInput) => {
         updateAoState(input);
       },
+      applyVolumetricLight: (input: VolumetricLightInput) => {
+        if (typeof input.enabled === 'boolean') softVolEnabled = input.enabled;
+        if (typeof input.intensity === 'number') softVolIntensity = input.intensity;
+      },
+      toggleVolumetricLight: () => {
+        softVolEnabled = !softVolEnabled;
+        return softVolEnabled;
+      },
+      setVolumetricLight: (opts) => {
+        if (typeof opts.enabled === 'boolean') softVolEnabled = opts.enabled;
+        if (typeof opts.intensity === 'number') softVolIntensity = opts.intensity;
+        return makeDisabledVolStats();
+      },
+      toggleColorGradeCompare: () => {
+        gradeCompareActive = !gradeCompareActive;
+        return gradeCompareActive;
+      },
+      setColorGradeCompare: (opts) => {
+        if (typeof opts.active === 'boolean') gradeCompareActive = opts.active;
+        if (typeof opts.split === 'number') gradeCompareSplit = Math.max(0, Math.min(1, opts.split));
+        if (typeof opts.enabled === 'boolean') gradeEnabled = opts.enabled;
+        if (typeof opts.lutIntensity === 'number') gradeLutIntensity = Math.max(0, Math.min(1, opts.lutIntensity));
+        return makeColorGradeStats(false);
+      },
+      getColorGradeStats: () => makeColorGradeStats(false),
       toggleAoDebugView: () => {
         applyAoModeInternal(aoDebugOnly ? 'on' : 'ao_only');
         return aoDebugOnly;
@@ -346,6 +463,7 @@ export function createWeatherPostProcessingPipeline(
         return { ...lastAoStats };
       },
       getGtaoStats: () => ({ ...lastAoStats }),
+      getVolumetricLightStats: makeDisabledVolStats,
       getSunRaymarchStats: () => ({ ...lastSunStats }),
       getBloomStats: () => ({
         activeOnGpu: false,
@@ -442,12 +560,24 @@ export function createWeatherPostProcessingPipeline(
   gtaoCompositePass.uniforms.uDirectSunAttenuation.value = GTAO_DIRECT_SUN_ATTENUATION;
   composer.addPass(gtaoCompositePass);
 
-  // 4. Depth-aware screen-space sun raymarch reading tDiffuse from previous pass & tDepth from GTAO G-buffer
+  // 4. Half-resolution shadow-mapped volumetric light pass (WebGL2 sampler2DShadow).
+  // Replaces the old screen-space radial sunRaymarchPass so rays emerge only from real 3D gaps.
+  const volumetricPass = isWebGL2
+    ? new HalfResVolumetricLightPass(rtW, rtH, camera, rtColorType)
+    : null;
+  if (volumetricPass) {
+    volumetricPass.setDepthTexture(gtaoPass.depthTexture);
+    composer.addPass(volumetricPass);
+  }
+
+  // Legacy screen-space radial raymarch pass kept instantiated for stats/API compatibility but disabled
+  // so no fake center-of-screen rays overlay the real shadow-mapped volumetric shafts.
   const sunRaymarchPass = new ShaderPass(SunRaymarchShader);
   sunRaymarchPass.uniforms.tDepth.value = gtaoPass.depthTexture;
   sunRaymarchPass.uniforms.uCameraNear.value = camera.near;
   sunRaymarchPass.uniforms.uCameraFar.value = camera.far;
   sunRaymarchPass.uniforms.uAspect.value = width / Math.max(1, height);
+  sunRaymarchPass.enabled = false;
   composer.addPass(sunRaymarchPass);
 
   // 5. 7-mip HDR bloom
@@ -472,6 +602,50 @@ export function createWeatherPostProcessingPipeline(
   const outputPass = new OutputPass();
   composer.addPass(outputPass);
 
+  // 9. Offscreen raw OutputPass snapshot (active ONLY when before/after compare slider is open)
+  const copyBeforePass = new ColorGradeCopyBeforePass(rtW, rtH);
+  composer.addPass(copyBeforePass);
+
+  // 10. Post-tone-mapping 3D .cube LUT colour grade at 60% (instant procedural fallback -> async LUTCubeLoader)
+  let currentLutTex: THREE.Data3DTexture = createBalancedGradeLutTexture(COLOR_GRADE_LUT_SIZE);
+  const lutPass = new LUTPass({
+    lut: currentLutTex,
+    intensity: COLOR_GRADE_LUT_INTENSITY,
+  });
+  composer.addPass(lutPass);
+
+  let disposed = false;
+  const lutLoader = new LUTCubeLoader();
+  lutLoader.load(
+    COLOR_GRADE_LUT_URL,
+    (loaded) => {
+      if (disposed) {
+        loaded.texture3D.dispose();
+        return;
+      }
+      const prev = currentLutTex;
+      currentLutTex = loaded.texture3D;
+      lutPass.lut = currentLutTex;
+      gradeLutLoadedFromFile = true;
+      prev.dispose();
+    },
+    undefined,
+    () => {
+      // Keep synchronous matching fallback texture if offline or unavailable
+    }
+  );
+
+  // 11. Post-LUT finishing pass: light vignette, very fine monochrome grain & Before/After split slider
+  const colorGradeFinishPass = new ShaderPass(ColorGradeFinishShader);
+  colorGradeFinishPass.uniforms.tBefore.value = copyBeforePass.target.texture;
+  colorGradeFinishPass.uniforms.uResolution.value.set(rtW, rtH);
+  colorGradeFinishPass.uniforms.uVignette.value = COLOR_GRADE_VIGNETTE_STRENGTH;
+  colorGradeFinishPass.uniforms.uGrain.value = COLOR_GRADE_GRAIN_STRENGTH;
+  colorGradeFinishPass.uniforms.uGradeEnabled.value = 1.0;
+  colorGradeFinishPass.uniforms.uCompareActive.value = 0.0;
+  colorGradeFinishPass.uniforms.uSplitX.value = COLOR_GRADE_DEFAULT_SPLIT;
+  composer.addPass(colorGradeFinishPass);
+
   const syncGtaoMaterialParams = (isIndoors: boolean, radiusM: number, thicknessM: number) => {
     if (lastAppliedIsIndoors === isIndoors) return;
     lastAppliedIsIndoors = isIndoors;
@@ -490,7 +664,8 @@ export function createWeatherPostProcessingPipeline(
 
       weatherGradePass.uniforms.uSaturation.value = blended.saturation;
       weatherGradePass.uniforms.uContrast.value = blended.contrast;
-      weatherGradePass.uniforms.uVignette.value = blended.vignetteStrength;
+      // Vignette is applied strictly once after OutputPass + LUTPass in ColorGradeFinishPass
+      weatherGradePass.uniforms.uVignette.value = 0.0;
       weatherGradePass.uniforms.uTint.value.set(
         blended.colorTint[0],
         blended.colorTint[1],
@@ -499,6 +674,7 @@ export function createWeatherPostProcessingPipeline(
       weatherGradePass.uniforms.uRainMist.value = blended.rainMistIntensity;
       weatherGradePass.uniforms.uLightning.value = blended.lightningFlash;
       weatherGradePass.uniforms.uTime.value = elapsed;
+      colorGradeFinishPass.uniforms.uTime.value = elapsed;
     },
     applySunLight: (input: SunLightRaymarchInput) => {
       const { proj, strength, warmHex } = updateSunState(input);
@@ -533,6 +709,55 @@ export function createWeatherPostProcessingPipeline(
       gtaoCompositePass.uniforms.uAoEnabled.value = aoEnabled ? 1.0 : 0.0;
       gtaoCompositePass.uniforms.uDebugOnlyAo.value = aoDebugOnly ? 1.0 : 0.0;
     },
+    applyVolumetricLight: (input: VolumetricLightInput) => {
+      if (typeof input.enabled === 'boolean') softVolEnabled = input.enabled;
+      if (typeof input.intensity === 'number') softVolIntensity = input.intensity;
+      volumetricPass?.update(input);
+    },
+    toggleVolumetricLight: () => {
+      softVolEnabled = !softVolEnabled;
+      volumetricPass?.setUserEnabled(softVolEnabled);
+      return softVolEnabled;
+    },
+    setVolumetricLight: (opts) => {
+      if (typeof opts.enabled === 'boolean') {
+        softVolEnabled = opts.enabled;
+        volumetricPass?.setUserEnabled(opts.enabled);
+      }
+      if (typeof opts.intensity === 'number') {
+        softVolIntensity = opts.intensity;
+        volumetricPass?.setIntensity(opts.intensity);
+      }
+      return volumetricPass ? volumetricPass.getStats(true) : makeDisabledVolStats();
+    },
+    toggleColorGradeCompare: () => {
+      gradeCompareActive = !gradeCompareActive;
+      copyBeforePass.active = gradeCompareActive;
+      colorGradeFinishPass.uniforms.uCompareActive.value = gradeCompareActive ? 1.0 : 0.0;
+      return gradeCompareActive;
+    },
+    setColorGradeCompare: (opts) => {
+      if (typeof opts.active === 'boolean') {
+        gradeCompareActive = opts.active;
+        copyBeforePass.active = gradeCompareActive;
+        colorGradeFinishPass.uniforms.uCompareActive.value = gradeCompareActive ? 1.0 : 0.0;
+      }
+      if (typeof opts.split === 'number' && Number.isFinite(opts.split)) {
+        gradeCompareSplit = Math.max(0, Math.min(1, opts.split));
+        colorGradeFinishPass.uniforms.uSplitX.value = gradeCompareSplit;
+      }
+      if (typeof opts.enabled === 'boolean') {
+        gradeEnabled = opts.enabled;
+        lutPass.intensity = gradeEnabled ? gradeLutIntensity : 0.0;
+        colorGradeFinishPass.uniforms.uGradeEnabled.value = gradeEnabled ? 1.0 : 0.0;
+      }
+      if (typeof opts.lutIntensity === 'number' && Number.isFinite(opts.lutIntensity)) {
+        gradeLutIntensity = Math.max(0, Math.min(1, opts.lutIntensity));
+        lutPass.intensity = gradeEnabled ? gradeLutIntensity : 0.0;
+      }
+      return makeColorGradeStats(true);
+    },
+    getColorGradeStats: () => makeColorGradeStats(true),
     toggleAoDebugView: () => {
       applyAoModeInternal(aoDebugOnly ? 'on' : 'ao_only');
       gtaoCompositePass.uniforms.uAoEnabled.value = aoEnabled ? 1.0 : 0.0;
@@ -546,7 +771,9 @@ export function createWeatherPostProcessingPipeline(
       return { ...lastAoStats };
     },
     getGtaoStats: () => ({ ...lastAoStats }),
-    getSunRaymarchStats: () => ({ ...lastSunStats }),
+    getVolumetricLightStats: () =>
+      volumetricPass ? volumetricPass.getStats(true) : makeDisabledVolStats(),
+    getSunRaymarchStats: () => ({ ...lastSunStats, activeOnGpu: false }),
     getBloomStats: () => ({
       activeOnGpu: bloomPass.enabled,
       mipCount: bloomPass.mipCount,
@@ -557,33 +784,44 @@ export function createWeatherPostProcessingPipeline(
     }),
     getMotionBlurStats: () => ({ ...lastMotionStats }),
     render: (enablePostProcessing: boolean) => {
-      const sunRaysActive = sunRaymarchPass.uniforms.uStrength.value > 0.002;
       const motionBlurActive = motionBlurPass.uniforms.uShutterScale.value > 0.001;
       const wantAo = aoEnabled || aoDebugOnly;
+      const volActive = Boolean(volumetricPass && volumetricPass.isUserEnabled());
 
       if (aoDebugOnly) {
         // Pure black-and-white AO pass alone through OutputPass
         gtaoPass.enabled = true;
         gtaoCompositePass.enabled = true;
         gtaoCompositePass.uniforms.uDebugOnlyAo.value = 1.0;
+        if (volumetricPass) volumetricPass.enabled = false;
         sunRaymarchPass.enabled = false;
         bloomPass.enabled = false;
         motionBlurPass.enabled = false;
         weatherGradePass.enabled = false;
+        copyBeforePass.active = false;
+        lutPass.enabled = false;
+        colorGradeFinishPass.enabled = false;
         composer.render();
         return;
       }
 
-      if (enablePostProcessing || sunRaysActive || motionBlurActive || wantAo) {
+      if (enablePostProcessing || motionBlurActive || wantAo || volActive || gradeCompareActive) {
         gtaoPass.enabled = wantAo;
         gtaoCompositePass.enabled = wantAo;
         gtaoCompositePass.uniforms.uAoEnabled.value = aoEnabled ? 1.0 : 0.0;
         gtaoCompositePass.uniforms.uDebugOnlyAo.value = 0.0;
-        sunRaymarchPass.enabled = sunRaysActive;
-        // Always run 7-mip HDR bloom alongside sun raymarch so bright super-white sources glow across all 7 sizes
-        bloomPass.enabled = enablePostProcessing || sunRaysActive;
+        if (volumetricPass) volumetricPass.enabled = volActive;
+        sunRaymarchPass.enabled = false;
+        bloomPass.enabled = enablePostProcessing;
         motionBlurPass.enabled = motionBlurActive;
         weatherGradePass.enabled = enablePostProcessing;
+        copyBeforePass.active = gradeCompareActive;
+        lutPass.enabled = enablePostProcessing || gradeCompareActive;
+        lutPass.intensity = gradeEnabled ? gradeLutIntensity : 0.0;
+        colorGradeFinishPass.enabled = enablePostProcessing || gradeCompareActive;
+        colorGradeFinishPass.uniforms.uGradeEnabled.value = gradeEnabled ? 1.0 : 0.0;
+        colorGradeFinishPass.uniforms.uCompareActive.value = gradeCompareActive ? 1.0 : 0.0;
+        colorGradeFinishPass.uniforms.uSplitX.value = gradeCompareSplit;
         composer.render();
       } else {
         renderer.render(scene, camera);
@@ -596,6 +834,11 @@ export function createWeatherPostProcessingPipeline(
       composer.setPixelRatio(pr);
       composer.setSize(w, h);
       bloomPass.setSize(targetW, targetH);
+      volumetricPass?.setSize(targetW, targetH);
+      volumetricPass?.setDepthTexture(gtaoPass.depthTexture);
+      copyBeforePass.setSize(targetW, targetH);
+      colorGradeFinishPass.uniforms.tBefore.value = copyBeforePass.target.texture;
+      colorGradeFinishPass.uniforms.uResolution.value.set(targetW, targetH);
       gtaoCompositePass.uniforms.tGtao.value = gtaoPass.gtaoMap;
       gtaoCompositePass.uniforms.tDepth.value = gtaoPass.depthTexture;
       sunRaymarchPass.uniforms.tDepth.value = gtaoPass.depthTexture;
@@ -603,16 +846,22 @@ export function createWeatherPostProcessingPipeline(
       sunRaymarchPass.uniforms.uAspect.value = w / Math.max(1, h);
     },
     dispose: () => {
+      disposed = true;
       renderPass.dispose?.();
       gtaoPass.gtaoMaterial.dispose();
       gtaoPass.blendMaterial.dispose();
       gtaoPass.dispose();
       gtaoCompositePass.dispose();
+      volumetricPass?.dispose();
       sunRaymarchPass.dispose();
       bloomPass.dispose();
       motionBlurPass.dispose();
       weatherGradePass.dispose();
       outputPass.dispose();
+      copyBeforePass.dispose();
+      lutPass.dispose();
+      currentLutTex.dispose();
+      colorGradeFinishPass.dispose();
       composerTarget.dispose();
       composer.dispose();
     },

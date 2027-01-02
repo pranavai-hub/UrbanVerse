@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Colour Grade Before / After Verification</title>
+    <style>
+      html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #000; font-family: system-ui, sans-serif; }
+      canvas { width: 100%; height: 100%; display: block; }
+      .badge { position: fixed; top: 14px; padding: 5px 10px; border-radius: 8px; background: rgba(10,14,22,0.78); color: #e2e8f0; font-size: 12px; font-weight: 600; border: 1px solid rgba(255,255,255,0.2); backdrop-filter: blur(8px); }
+      #lblL { left: 14px; }
+      #lblR { right: 14px; color: #fde68a; border-color: rgba(251,191,36,0.45); }
+      #bar { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); width: min(90vw, 420px); background: rgba(10,14,22,0.85); border: 1px solid rgba(255,255,255,0.2); border-radius: 12px; padding: 10px 14px; color: #fff; }
+      #bar input { width: 100%; accent-color: #fbbf24; }
+    </style>
+  </head>
+  <body>
+    <canvas id="c"></canvas>
+    <div id="lblL" class="badge">Before · OutputPass</div>
+    <div id="lblR" class="badge">After · LUT 60% + Vignette + Grain</div>
+    <div id="bar">
+      <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;">
+        <span>Colour Grade Split</span>
+        <span id="pct">50%</span>
+      </div>
+      <input id="sl" type="range" min="0" max="100" value="50" />
+    </div>
+    <script type="module" src="./grade-verify-v1.ts"></script>
+  </body>
+</html>

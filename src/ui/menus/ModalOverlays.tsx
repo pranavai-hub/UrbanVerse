@@ -6,6 +6,7 @@ import { UrbanverseWorldMap } from '../map/UrbanverseWorldMap';
 import { LawEnforcementModal } from './LawEnforcementModal';
 import { CharacterCustomisationModal } from './CharacterCustomisationModal';
 import { NpcConversationModal } from './NpcConversationModal';
+import { PenthouseViewModal } from './PenthouseViewModal';
 import { WorldEconomyHubPanel } from './WorldEconomyHubPanel';
 import {
   GARAGE_VEHICLES,
@@ -293,6 +294,10 @@ export const ModalOverlays: React.FC = () => {
     return <UrbanverseWorldMap />;
   }
 
+  if (activeModal === 'penthouse') {
+    return <PenthouseViewModal />;
+  }
+
   const handleGoogleSignIn = async () => {
     setAuthMessage('Connecting to Firebase Authentication...');
     try {
@@ -372,6 +377,14 @@ export const ModalOverlays: React.FC = () => {
               className="w-full py-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-200 border border-amber-500/30 font-display font-semibold text-sm transition-colors cursor-pointer"
             >
               ECONOMY &amp; BANKING
+            </button>
+            <button
+              type="button"
+              data-testid="pause-penthouse-btn"
+              onClick={() => setActiveModal('penthouse')}
+              className="w-full py-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-200 border border-amber-400/25 font-display font-semibold text-sm transition-colors cursor-pointer"
+            >
+              PENTHOUSE VIEW
             </button>
             <button
               type="button"

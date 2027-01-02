@@ -211,7 +211,7 @@ export const VICE_BAY_18_DISTRICTS: ViceBayDistrictSpec[] = [
     centerZ: 0,
     speedLimitKmh: 40,
     accentHex: '#06b6d4',
-    description: 'Vice Bay Sandy Beach, Coastal Ferris Wheel, Wooden Marina Pier, and yacht moorings.',
+    description: 'Home to Vice Bay’s main city attraction — the 120 m Twin-Tower Waterfall over the calm lagoon — plus Sandy Beach, Coastal Ferris Wheel, Wooden Marina Pier, and yacht moorings.',
   },
   // 11. Harbour District (Deep-Water Freight Docks, Gantry Cranes & Customs)
   {
@@ -504,6 +504,51 @@ export interface ViceBayRoadSignSpec {
   label: string;
 }
 
+export interface ViceBayMainAttractionSpec {
+  id: string;
+  name: string;
+  shortLabel: string;
+  subtitle: string;
+  districtId: string;
+  isMainAttraction: true;
+  rank: 1;
+  /** Exact 3D tower site in the east calm lagoon (matches WATERFALL_SITE). */
+  worldX: number;
+  worldZ: number;
+  /** Walkable waterfront promenade viewpoint for GPS routing & fast travel (avoids routing into open water). */
+  overlookX: number;
+  overlookZ: number;
+  heightM: number;
+  towerHeightM: number;
+  description: string;
+}
+
+/**
+ * Vice Bay City's #1 flagship Main City Attraction.
+ * Kept separate from VICE_BAY_METRO_LANDMARKS so the 18 enterable district buildings stay intact.
+ */
+export const VICE_BAY_MAIN_ATTRACTION: ViceBayMainAttractionSpec = {
+  id: 'attr_vb_twin_tower_waterfall',
+  name: 'Vice Bay Twin-Tower Waterfall',
+  shortLabel: 'Waterfall Towers',
+  subtitle: 'Main City Attraction · 120 m',
+  districtId: 'vb_dist_waterfront',
+  isMainAttraction: true,
+  rank: 1,
+  worldX: 112.0,
+  worldZ: -76.0,
+  overlookX: 40.5,
+  overlookZ: -48.0,
+  heightM: 120,
+  towerHeightM: 130,
+  description:
+    'Signature 120 m waterfall plunging between two 130 m sky-reflective glass towers over the calm Vice Bay lagoon, surrounded by rising base mist. Route sets to the coastal promenade overlook.',
+};
+
+export const VICE_BAY_MAIN_ATTRACTIONS: readonly ViceBayMainAttractionSpec[] = [
+  VICE_BAY_MAIN_ATTRACTION,
+];
+
 export const VICE_BAY_ROAD_SIGNS: ViceBayRoadSignSpec[] = [
   { id: 'sign_cbd_n', x: 9.2, z: -28, yaw: 0, kind: 'speed_50', label: '50 KM/H CBD' },
   { id: 'sign_hosp_nw', x: -10.2, z: -46, yaw: Math.PI, kind: 'hospital', label: 'HOSPITAL WEST' },
@@ -511,6 +556,7 @@ export const VICE_BAY_ROAD_SIGNS: ViceBayRoadSignSpec[] = [
   { id: 'sign_stop_c2', x: 9.5, z: 48, yaw: Math.PI, kind: 'civic', label: 'CITY HALL SOUTH' },
   { id: 'sign_harbour_s', x: 9.5, z: 92, yaw: Math.PI, kind: 'harbour', label: 'HARBOUR DOCKS' },
   { id: 'sign_coast_e', x: 35.5, z: 12, yaw: -Math.PI / 2, kind: 'speed_40', label: '40 KM/H WATERFRONT' },
+  { id: 'sign_waterfall_e', x: 35.2, z: -42, yaw: -Math.PI / 2, kind: 'civic', label: 'WATERFALL TOWERS' },
   { id: 'sign_west_r1', x: -51.5, z: -12, yaw: 0, kind: 'speed_50', label: '50 KM/H ROUTE 1' },
   { id: 'sign_ent_s', x: -9.2, z: 122, yaw: 0, kind: 'speed_40', label: '40 KM/H ENTERTAINMENT' },
 ];
