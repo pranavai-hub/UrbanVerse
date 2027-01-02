@@ -1,0 +1,6421 @@
+{
+  "version": 1,
+  "license": "MIT (Microsoft Rocketbox Avatar Library, Copyright (c) 2020 Microsoft Corporation)",
+  "clipsFile": "rocketbox_clips.bin",
+  "clipsTotalBytes": 849024,
+  "models": [
+    {
+      "id": "male_adult_01",
+      "name": "Male Adult 01",
+      "filename": "male_adult_01.glb",
+      "isFemale": false,
+      "bytes": 338740,
+      "textures": {
+        "m002_body": "textures/male_adult_01__m002_body.jpg",
+        "m002_opacity": "textures/male_adult_01__m002_opacity.png",
+        "m002_head": "textures/male_adult_01__m002_head.jpg"
+      }
+    },
+    {
+      "id": "female_adult_01",
+      "name": "Female Adult 01",
+      "filename": "female_adult_01.glb",
+      "isFemale": true,
+      "bytes": 475600,
+      "textures": {
+        "f001_head": "textures/female_adult_01__f001_head.jpg",
+        "f001_body": "textures/female_adult_01__f001_body.jpg",
+        "f001_opacity": "textures/female_adult_01__f001_opacity.png"
+      }
+    },
+    {
+      "id": "male_adult_05",
+      "name": "Male Adult 05",
+      "filename": "male_adult_05.glb",
+      "isFemale": false,
+      "bytes": 351848,
+      "textures": {
+        "m009_body": "textures/male_adult_05__m009_body.jpg",
+        "m009_head": "textures/male_adult_05__m009_head.jpg",
+        "m009_opacity": "textures/male_adult_05__m009_opacity.png"
+      }
+    },
+    {
+      "id": "female_adult_05",
+      "name": "Female Adult 05",
+      "filename": "female_adult_05.glb",
+      "isFemale": true,
+      "bytes": 482440,
+      "textures": {
+        "f005_body": "textures/female_adult_05__f005_body.jpg",
+        "f005_opacity": "textures/female_adult_05__f005_opacity.png",
+        "f005_head": "textures/female_adult_05__f005_head.jpg"
+      }
+    },
+    {
+      "id": "male_adult_08",
+      "name": "Male Adult 08",
+      "filename": "male_adult_08.glb",
+      "isFemale": false,
+      "bytes": 326704,
+      "textures": {
+        "m014_head": "textures/male_adult_08__m014_head.jpg",
+        "m014_body": "textures/male_adult_08__m014_body.jpg",
+        "m014_opacity": "textures/male_adult_08__m014_opacity.png"
+      }
+    },
+    {
+      "id": "female_adult_08",
+      "name": "Female Adult 08",
+      "filename": "female_adult_08.glb",
+      "isFemale": true,
+      "bytes": 461820,
+      "textures": {
+        "f008_opacity": "textures/female_adult_08__f008_opacity.png",
+        "f008_body": "textures/female_adult_08__f008_body.jpg",
+        "f008_head": "textures/female_adult_08__f008_head.jpg"
+      }
+    },
+    {
+      "id": "male_adult_12",
+      "name": "Male Adult 12",
+      "filename": "male_adult_12.glb",
+      "isFemale": false,
+      "bytes": 297636,
+      "textures": {
+        "m007_body": "textures/male_adult_12__m007_body.jpg",
+        "m007_head": "textures/male_adult_12__m007_head.jpg"
+      }
+    },
+    {
+      "id": "female_adult_11",
+      "name": "Female Adult 11",
+      "filename": "female_adult_11.glb",
+      "isFemale": true,
+      "bytes": 531348,
+      "textures": {
+        "f011_head": "textures/female_adult_11__f011_head.jpg",
+        "f011_opacity": "textures/female_adult_11__f011_opacity.png",
+        "f011_body": "textures/female_adult_11__f011_body.jpg"
+      }
+    },
+    {
+      "id": "female_party_01",
+      "name": "Female Party 01",
+      "filename": "female_party_01.glb",
+      "isFemale": true,
+      "bytes": 614584,
+      "textures": {
+        "f010_opacity": "textures/female_party_01__f010_opacity.png",
+        "f010_head": "textures/female_party_01__f010_head.jpg",
+        "f010_body": "textures/female_party_01__f010_body.jpg"
+      }
+    },
+    {
+      "id": "business_male_01",
+      "name": "Business Male 01",
+      "filename": "business_male_01.glb",
+      "isFemale": false,
+      "bytes": 334960,
+      "textures": {
+        "m005_body": "textures/business_male_01__m005_body.jpg",
+        "m005_head": "textures/business_male_01__m005_head.jpg",
+        "m005_opacity": "textures/business_male_01__m005_opacity.png"
+      }
+    },
+    {
+      "id": "business_female_02",
+      "name": "Business Female 02",
+      "filename": "business_female_02.glb",
+      "isFemale": true,
+      "bytes": 494120,
+      "textures": {
+        "f015_opacity": "textures/business_female_02__f015_opacity.png",
+        "f015_body": "textures/business_female_02__f015_body.jpg",
+        "f015_glasses_opacity": "textures/business_female_02__f015_glasses_opacity.png",
+        "f015_head": "textures/business_female_02__f015_head.jpg"
+      }
+    },
+    {
+      "id": "construction_male_01",
+      "name": "Construction Male 01",
+      "filename": "construction_male_01.glb",
+      "isFemale": false,
+      "bytes": 642408,
+      "textures": {
+        "m111_opacity": "textures/construction_male_01__m111_opacity.png",
+        "m111_tools": "textures/construction_male_01__m111_tools.jpg",
+        "m111_helmet": "textures/construction_male_01__m111_helmet.jpg",
+        "m111_head": "textures/construction_male_01__m111_head.jpg",
+        "m111_body": "textures/construction_male_01__m111_body.jpg"
+      }
+    },
+    {
+      "id": "medical_female_01",
+      "name": "Medical Female 01",
+      "filename": "medical_female_01.glb",
+      "isFemale": true,
+      "bytes": 461912,
+      "textures": {
+        "f152_head": "textures/medical_female_01__f152_head.jpg",
+        "f152_opacity": "textures/medical_female_01__f152_opacity.png",
+        "f152_body": "textures/medical_female_01__f152_body.jpg"
+      }
+    },
+    {
+      "id": "police_male_01",
+      "name": "Police Male 01",
+      "filename": "police_male_01.glb",
+      "isFemale": false,
+      "bytes": 497320,
+      "textures": {
+        "m220_pistol": "textures/police_male_01__m220_pistol.jpg",
+        "m220_head": "textures/police_male_01__m220_head.jpg",
+        "m220_equipment": "textures/police_male_01__m220_equipment.jpg",
+        "m220_body": "textures/police_male_01__m220_body.jpg"
+      }
+    },
+    {
+      "id": "fire_male_01",
+      "name": "Fire Male 01",
+      "filename": "fire_male_01.glb",
+      "isFemale": false,
+      "bytes": 502932,
+      "textures": {
+        "m138_body": "textures/fire_male_01__m138_body.jpg",
+        "m138_head": "textures/fire_male_01__m138_head.jpg",
+        "m138_helmet": "textures/fire_male_01__m138_helmet.jpg"
+      }
+    },
+    {
+      "id": "chef_female_01",
+      "name": "Chef Female 01",
+      "filename": "chef_female_01.glb",
+      "isFemale": true,
+      "bytes": 427140,
+      "textures": {
+        "f110_body": "textures/chef_female_01__f110_body.jpg"
+      }
+    }
+  ],
+  "clips": {
+    "mWalk": {
+      "duration": 1.0416666269302368,
+      "tracks": [
+        {
+          "bone": "Bip01",
+          "byteOffset": 0,
+          "byteLength": 128,
+          "sampleCount": 16
+        },
+        {
+          "bone": "Bip01_Footsteps",
+          "byteOffset": 128,
+          "byteLength": 128,
+          "sampleCount": 16
+        },
+        {
+          "bone": "Bip01_Pelvis",
+          "byteOffset": 256,
+          "byteLength": 128,
+          "sampleCount": 16
+        },
+        {
+          "bone": "Bip01_Spine",
+          "byteOffset": 384,
+          "byteLength": 128,
+          "sampleCount": 16
+        },
+        {
+          "bone": "Bip01_Spine1",
+          "byteOffset": 512,
+          "byteLength": 128,
+          "sampleCount": 16
+        },
+        {
+          "bone": "Bip01_Spine2",
+          "byteOffset": 640,
+          "byteLength": 128,
+          "sampleCount": 16
+        },
+        {
+          "bone": "Bip01_Neck",
+          "byteOffset": 768,
+          "byteLength": 128,
+          "sampleCount": 16
+        },
+        {
+          "bone": "Bip01_Head",
+          "byteOffset": 896,
+          "byteLength": 128,
+          "sampleCount": 16
+        },
+        {
+          "bone": "Bip01_RMouthBottom",
+          "byteOffset": 1024,
+          "byteLength": 128,
+          "sampleCount": 16
+        },
+        {
+          "bone": "Bip01_L_Clavicle",
+          "byteOffset": 1152,
+          "byteLength": 128,
+          "sampleCount": 16
+        },
+        {
+          "bone": "Bip01_L_UpperArm",
+          "byteOffset": 1280,
+          "byteLength": 128,
+          "sampleCount": 16
+        },
+        {
+          "bone": "Bip01_L_Forearm",
+          "byteOffset": 1408,
+          "byteLength": 128,
+          "sampleCount": 16
+        },
+        {
+          "bone": "Bip01_L_Hand",
+          "byteOffset": 1536,
+          "byteLength": 128,
+          "sampleCount": 16
+        },
+        {
+          "bone": "Bip01_L_Finger0",
+          "byteOffset": 1664,
+          "byteLength": 128,
+          "sampleCount": 16
+        },
+        {
+          "bone": "Bip01_L_Finger01",
+          "byteOffset": 1792,
+          "byteLength": 128,
+          "sampleCount": 16
+        },
+        {
+          "bone": "Bip01_L_Finger02",
+          "byteOffset": 1920,
+          "byteLength": 128,
+          "sampleCount": 16
+        },
+        {
+          "bone": "Bip01_L_Finger1",
+          "byteOffset": 2048,
+          "byteLength": 128,
+          "sampleCount": 16
+        },
+        {
+          "bone": "Bip01_L_Finger11",
+          "byteOffset": 2176,
+          "byteLength": 128,
+          "sampleCount": 16
+        },
+        {
+          "bone": "Bip01_L_Finger12",
+          "byteOffset": 2304,
+          "byteLength": 128,
+          "sampleCount": 16
+        },
+        {
+          "bone": "Bip01_L_Finger2",
+          "byteOffset": 2432,
+          "byteLength": 128,
+          "sampleCount": 16
+        },
+        {
+          "bone": "Bip01_L_Finger21",
+          "byteOffset": 2560,
+          "byteLength": 128,
+          "sampleCount": 16
+        },
+        {
+          "bone": "Bip01_L_Finger22",
+          "byteOffset": 2688,
+          "byteLength": 128,
+          "sampleCount": 16
+        },
+        {
+          "bone": "Bip01_L_Finger3",
+          "byteOffset": 2816,
+          "byteLength": 128,
+          "sampleCount": 16
+        },
+        {
+          "bone": "Bip01_L_Finger31",
+          "byteOffset": 2944,
+          "byteLength": 128,
+          "sampleCount": 16
+        },
+        {
+          "bone": "Bip01_L_Finger32",
+          "byteOffset": 3072,
+          "byteLength": 128,
+          "sampleCount": 16
+        },
+        {
+          "bone": "Bip01_L_Finger4",
+          "byteOffset": 3200,
+          "byteLength": 128,
+          "sampleCount": 16
+        },
+        {
+          "bone": "Bip01_L_Finger41",
+          "byteOffset": 3328,
+          "byteLength": 128,
+          "sampleCount": 16
+        },
+        {
+          "bone": "Bip01_L_Finger42",
+          "byteOffset": 3456,
+          "byteLength": 128,
+          "sampleCount": 16
+        },
+        {
+          "bone": "Bip01_R_Clavicle",
+          "byteOffset": 3584,
+          "byteLength": 128,
+          "sampleCount": 16
+        },
+        {
+          "bone": "Bip01_R_UpperArm",
+          "byteOffset": 3712,
+          "byteLength": 128,
+          "sampleCount": 16
+        },
+        {
+          "bone": "Bip01_R_Forearm",
+          "byteOffset": 3840,
+          "byteLength": 128,
+          "sampleCount": 16
+        },
+        {
+          "bone": "Bip01_R_Hand",
+          "byteOffset": 3968,
+          "byteLength": 128,
+          "sampleCount": 16
+        },
+        {
+          "bone": "Bip01_R_Finger0",
+          "byteOffset": 4096,
+          "byteLength": 128,
+          "sampleCount": 16
+        },
+        {
+          "bone": "Bip01_R_Finger01",
+          "byteOffset": 4224,
+          "byteLength": 128,
+          "sampleCount": 16
+        },
+        {
+          "bone": "Bip01_R_Finger02",
+          "byteOffset": 4352,
+          "byteLength": 128,
+          "sampleCount": 16
+        },
+        {
+          "bone": "Bip01_R_Finger1",
+          "byteOffset": 4480,
+          "byteLength": 128,
+          "sampleCount": 16
+        },
+        {
+          "bone": "Bip01_R_Finger11",
+          "byteOffset": 4608,
+          "byteLength": 128,
+          "sampleCount": 16
+        },
+        {
+          "bone": "Bip01_R_Finger12",
+          "byteOffset": 4736,
+          "byteLength": 128,
+          "sampleCount": 16
+        },
+        {
+          "bone": "Bip01_R_Finger2",
+          "byteOffset": 4864,
+          "byteLength": 128,
+          "sampleCount": 16
+        },
+        {
+          "bone": "Bip01_R_Finger21",
+          "byteOffset": 4992,
+          "byteLength": 128,
+          "sampleCount": 16
+        },
+        {
+          "bone": "Bip01_R_Finger22",
+          "byteOffset": 5120,
+          "byteLength": 128,
+          "sampleCount": 16
+        },
+        {
+          "bone": "Bip01_R_Finger3",
+          "byteOffset": 5248,
+          "byteLength": 128,
+          "sampleCount": 16
+        },
+        {
+          "bone": "Bip01_R_Finger31",
+          "byteOffset": 5376,
+          "byteLength": 128,
+          "sampleCount": 16
+        },
+        {
+          "bone": "Bip01_R_Finger32",
+          "byteOffset": 5504,
+          "byteLength": 128,
+          "sampleCount": 16
+        },
+        {
+          "bone": "Bip01_R_Finger4",
+          "byteOffset": 5632,
+          "byteLength": 128,
+          "sampleCount": 16
+        },
+        {
+          "bone": "Bip01_R_Finger41",
+          "byteOffset": 5760,
+          "byteLength": 128,
+          "sampleCount": 16
+        },
+        {
+          "bone": "Bip01_R_Finger42",
+          "byteOffset": 5888,
+          "byteLength": 128,
+          "sampleCount": 16
+        },
+        {
+          "bone": "Bip01_L_Thigh",
+          "byteOffset": 6016,
+          "byteLength": 128,
+          "sampleCount": 16
+        },
+        {
+          "bone": "Bip01_L_Calf",
+          "byteOffset": 6144,
+          "byteLength": 128,
+          "sampleCount": 16
+        },
+        {
+          "bone": "Bip01_L_Foot",
+          "byteOffset": 6272,
+          "byteLength": 128,
+          "sampleCount": 16
+        },
+        {
+          "bone": "Bip01_L_Toe0",
+          "byteOffset": 6400,
+          "byteLength": 128,
+          "sampleCount": 16
+        },
+        {
+          "bone": "Bip01_R_Thigh",
+          "byteOffset": 6528,
+          "byteLength": 128,
+          "sampleCount": 16
+        },
+        {
+          "bone": "Bip01_R_Calf",
+          "byteOffset": 6656,
+          "byteLength": 128,
+          "sampleCount": 16
+        },
+        {
+          "bone": "Bip01_R_Foot",
+          "byteOffset": 6784,
+          "byteLength": 128,
+          "sampleCount": 16
+        },
+        {
+          "bone": "Bip01_R_Toe0",
+          "byteOffset": 6912,
+          "byteLength": 128,
+          "sampleCount": 16
+        }
+      ]
+    },
+    "mStroll": {
+      "duration": 1.5416666269302368,
+      "tracks": [
+        {
+          "bone": "Bip01",
+          "byteOffset": 7040,
+          "byteLength": 192,
+          "sampleCount": 24
+        },
+        {
+          "bone": "Bip01_Footsteps",
+          "byteOffset": 7232,
+          "byteLength": 192,
+          "sampleCount": 24
+        },
+        {
+          "bone": "Bip01_Pelvis",
+          "byteOffset": 7424,
+          "byteLength": 192,
+          "sampleCount": 24
+        },
+        {
+          "bone": "Bip01_Spine",
+          "byteOffset": 7616,
+          "byteLength": 192,
+          "sampleCount": 24
+        },
+        {
+          "bone": "Bip01_Spine1",
+          "byteOffset": 7808,
+          "byteLength": 192,
+          "sampleCount": 24
+        },
+        {
+          "bone": "Bip01_Spine2",
+          "byteOffset": 8000,
+          "byteLength": 192,
+          "sampleCount": 24
+        },
+        {
+          "bone": "Bip01_Neck",
+          "byteOffset": 8192,
+          "byteLength": 192,
+          "sampleCount": 24
+        },
+        {
+          "bone": "Bip01_Head",
+          "byteOffset": 8384,
+          "byteLength": 192,
+          "sampleCount": 24
+        },
+        {
+          "bone": "Bip01_REye",
+          "byteOffset": 8576,
+          "byteLength": 192,
+          "sampleCount": 24
+        },
+        {
+          "bone": "Bip01_LEye",
+          "byteOffset": 8768,
+          "byteLength": 192,
+          "sampleCount": 24
+        },
+        {
+          "bone": "Bip01_L_Clavicle",
+          "byteOffset": 8960,
+          "byteLength": 192,
+          "sampleCount": 24
+        },
+        {
+          "bone": "Bip01_L_UpperArm",
+          "byteOffset": 9152,
+          "byteLength": 192,
+          "sampleCount": 24
+        },
+        {
+          "bone": "Bip01_L_Forearm",
+          "byteOffset": 9344,
+          "byteLength": 192,
+          "sampleCount": 24
+        },
+        {
+          "bone": "Bip01_L_Hand",
+          "byteOffset": 9536,
+          "byteLength": 192,
+          "sampleCount": 24
+        },
+        {
+          "bone": "Bip01_R_Clavicle",
+          "byteOffset": 9728,
+          "byteLength": 192,
+          "sampleCount": 24
+        },
+        {
+          "bone": "Bip01_R_UpperArm",
+          "byteOffset": 9920,
+          "byteLength": 192,
+          "sampleCount": 24
+        },
+        {
+          "bone": "Bip01_R_Forearm",
+          "byteOffset": 10112,
+          "byteLength": 192,
+          "sampleCount": 24
+        },
+        {
+          "bone": "Bip01_R_Hand",
+          "byteOffset": 10304,
+          "byteLength": 192,
+          "sampleCount": 24
+        },
+        {
+          "bone": "Bip01_R_Finger1",
+          "byteOffset": 10496,
+          "byteLength": 192,
+          "sampleCount": 24
+        },
+        {
+          "bone": "Bip01_R_Finger11",
+          "byteOffset": 10688,
+          "byteLength": 192,
+          "sampleCount": 24
+        },
+        {
+          "bone": "Bip01_R_Finger12",
+          "byteOffset": 10880,
+          "byteLength": 192,
+          "sampleCount": 24
+        },
+        {
+          "bone": "Bip01_R_Finger2",
+          "byteOffset": 11072,
+          "byteLength": 192,
+          "sampleCount": 24
+        },
+        {
+          "bone": "Bip01_R_Finger21",
+          "byteOffset": 11264,
+          "byteLength": 192,
+          "sampleCount": 24
+        },
+        {
+          "bone": "Bip01_R_Finger22",
+          "byteOffset": 11456,
+          "byteLength": 192,
+          "sampleCount": 24
+        },
+        {
+          "bone": "Bip01_R_Finger3",
+          "byteOffset": 11648,
+          "byteLength": 192,
+          "sampleCount": 24
+        },
+        {
+          "bone": "Bip01_R_Finger31",
+          "byteOffset": 11840,
+          "byteLength": 192,
+          "sampleCount": 24
+        },
+        {
+          "bone": "Bip01_R_Finger32",
+          "byteOffset": 12032,
+          "byteLength": 192,
+          "sampleCount": 24
+        },
+        {
+          "bone": "Bip01_R_Finger4",
+          "byteOffset": 12224,
+          "byteLength": 192,
+          "sampleCount": 24
+        },
+        {
+          "bone": "Bip01_R_Finger41",
+          "byteOffset": 12416,
+          "byteLength": 192,
+          "sampleCount": 24
+        },
+        {
+          "bone": "Bip01_R_Finger42",
+          "byteOffset": 12608,
+          "byteLength": 192,
+          "sampleCount": 24
+        },
+        {
+          "bone": "Bip01_L_Thigh",
+          "byteOffset": 12800,
+          "byteLength": 192,
+          "sampleCount": 24
+        },
+        {
+          "bone": "Bip01_L_Calf",
+          "byteOffset": 12992,
+          "byteLength": 192,
+          "sampleCount": 24
+        },
+        {
+          "bone": "Bip01_L_Foot",
+          "byteOffset": 13184,
+          "byteLength": 192,
+          "sampleCount": 24
+        },
+        {
+          "bone": "Bip01_L_Toe0",
+          "byteOffset": 13376,
+          "byteLength": 192,
+          "sampleCount": 24
+        },
+        {
+          "bone": "Bip01_R_Thigh",
+          "byteOffset": 13568,
+          "byteLength": 192,
+          "sampleCount": 24
+        },
+        {
+          "bone": "Bip01_R_Calf",
+          "byteOffset": 13760,
+          "byteLength": 192,
+          "sampleCount": 24
+        },
+        {
+          "bone": "Bip01_R_Foot",
+          "byteOffset": 13952,
+          "byteLength": 192,
+          "sampleCount": 24
+        },
+        {
+          "bone": "Bip01_R_Toe0",
+          "byteOffset": 14144,
+          "byteLength": 192,
+          "sampleCount": 24
+        }
+      ]
+    },
+    "mFast walk": {
+      "duration": 1.0416666269302368,
+      "tracks": [
+        {
+          "bone": "Bip01",
+          "byteOffset": 14336,
+          "byteLength": 128,
+          "sampleCount": 16
+        },
+        {
+          "bone": "Bip01_Footsteps",
+          "byteOffset": 14464,
+          "byteLength": 128,
+          "sampleCount": 16
+        },
+        {
+          "bone": "Bip01_Pelvis",
+          "byteOffset": 14592,
+          "byteLength": 128,
+          "sampleCount": 16
+        },
+        {
+          "bone": "Bip01_Spine",
+          "byteOffset": 14720,
+          "byteLength": 128,
+          "sampleCount": 16
+        },
+        {
+          "bone": "Bip01_Spine1",
+          "byteOffset": 14848,
+          "byteLength": 128,
+          "sampleCount": 16
+        },
+        {
+          "bone": "Bip01_Spine2",
+          "byteOffset": 14976,
+          "byteLength": 128,
+          "sampleCount": 16
+        },
+        {
+          "bone": "Bip01_Neck",
+          "byteOffset": 15104,
+          "byteLength": 128,
+          "sampleCount": 16
+        },
+        {
+          "bone": "Bip01_Head",
+          "byteOffset": 15232,
+          "byteLength": 128,
+          "sampleCount": 16
+        },
+        {
+          "bone": "Bip01_REye",
+          "byteOffset": 15360,
+          "byteLength": 128,
+          "sampleCount": 16
+        },
+        {
+          "bone": "Bip01_LEye",
+          "byteOffset": 15488,
+          "byteLength": 128,
+          "sampleCount": 16
+        },
+        {
+          "bone": "Bip01_LMouthBottom",
+          "byteOffset": 15616,
+          "byteLength": 128,
+          "sampleCount": 16
+        },
+        {
+          "bone": "Bip01_RMouthBottom",
+          "byteOffset": 15744,
+          "byteLength": 128,
+          "sampleCount": 16
+        },
+        {
+          "bone": "Bip01_RUpperlip",
+          "byteOffset": 15872,
+          "byteLength": 128,
+          "sampleCount": 16
+        },
+        {
+          "bone": "Bip01_LUpperlip",
+          "byteOffset": 16000,
+          "byteLength": 128,
+          "sampleCount": 16
+        },
+        {
+          "bone": "Bip01_L_Clavicle",
+          "byteOffset": 16128,
+          "byteLength": 128,
+          "sampleCount": 16
+        },
+        {
+          "bone": "Bip01_L_UpperArm",
+          "byteOffset": 16256,
+          "byteLength": 128,
+          "sampleCount": 16
+        },
+        {
+          "bone": "Bip01_L_Forearm",
+          "byteOffset": 16384,
+          "byteLength": 128,
+          "sampleCount": 16
+        },
+        {
+          "bone": "Bip01_L_Hand",
+          "byteOffset": 16512,
+          "byteLength": 128,
+          "sampleCount": 16
+        },
+        {
+          "bone": "Bip01_R_Clavicle",
+          "byteOffset": 16640,
+          "byteLength": 128,
+          "sampleCount": 16
+        },
+        {
+          "bone": "Bip01_R_UpperArm",
+          "byteOffset": 16768,
+          "byteLength": 128,
+          "sampleCount": 16
+        },
+        {
+          "bone": "Bip01_R_Forearm",
+          "byteOffset": 16896,
+          "byteLength": 128,
+          "sampleCount": 16
+        },
+        {
+          "bone": "Bip01_R_Hand",
+          "byteOffset": 17024,
+          "byteLength": 128,
+          "sampleCount": 16
+        },
+        {
+          "bone": "Bip01_L_Thigh",
+          "byteOffset": 17152,
+          "byteLength": 128,
+          "sampleCount": 16
+        },
+        {
+          "bone": "Bip01_L_Calf",
+          "byteOffset": 17280,
+          "byteLength": 128,
+          "sampleCount": 16
+        },
+        {
+          "bone": "Bip01_L_Foot",
+          "byteOffset": 17408,
+          "byteLength": 128,
+          "sampleCount": 16
+        },
+        {
+          "bone": "Bip01_L_Toe0",
+          "byteOffset": 17536,
+          "byteLength": 128,
+          "sampleCount": 16
+        },
+        {
+          "bone": "Bip01_R_Thigh",
+          "byteOffset": 17664,
+          "byteLength": 128,
+          "sampleCount": 16
+        },
+        {
+          "bone": "Bip01_R_Calf",
+          "byteOffset": 17792,
+          "byteLength": 128,
+          "sampleCount": 16
+        },
+        {
+          "bone": "Bip01_R_Foot",
+          "byteOffset": 17920,
+          "byteLength": 128,
+          "sampleCount": 16
+        },
+        {
+          "bone": "Bip01_R_Toe0",
+          "byteOffset": 18048,
+          "byteLength": 128,
+          "sampleCount": 16
+        }
+      ]
+    },
+    "mCool walk": {
+      "duration": 1.25,
+      "tracks": [
+        {
+          "bone": "Bip01",
+          "byteOffset": 18176,
+          "byteLength": 152,
+          "sampleCount": 19
+        },
+        {
+          "bone": "Bip01_Footsteps",
+          "byteOffset": 18328,
+          "byteLength": 152,
+          "sampleCount": 19
+        },
+        {
+          "bone": "Bip01_Pelvis",
+          "byteOffset": 18480,
+          "byteLength": 152,
+          "sampleCount": 19
+        },
+        {
+          "bone": "Bip01_Spine",
+          "byteOffset": 18632,
+          "byteLength": 152,
+          "sampleCount": 19
+        },
+        {
+          "bone": "Bip01_Spine1",
+          "byteOffset": 18784,
+          "byteLength": 152,
+          "sampleCount": 19
+        },
+        {
+          "bone": "Bip01_Spine2",
+          "byteOffset": 18936,
+          "byteLength": 152,
+          "sampleCount": 19
+        },
+        {
+          "bone": "Bip01_Neck",
+          "byteOffset": 19088,
+          "byteLength": 152,
+          "sampleCount": 19
+        },
+        {
+          "bone": "Bip01_Head",
+          "byteOffset": 19240,
+          "byteLength": 152,
+          "sampleCount": 19
+        },
+        {
+          "bone": "Bip01_REye",
+          "byteOffset": 19392,
+          "byteLength": 152,
+          "sampleCount": 19
+        },
+        {
+          "bone": "Bip01_LEye",
+          "byteOffset": 19544,
+          "byteLength": 152,
+          "sampleCount": 19
+        },
+        {
+          "bone": "Bip01_L_Clavicle",
+          "byteOffset": 19696,
+          "byteLength": 152,
+          "sampleCount": 19
+        },
+        {
+          "bone": "Bip01_L_UpperArm",
+          "byteOffset": 19848,
+          "byteLength": 152,
+          "sampleCount": 19
+        },
+        {
+          "bone": "Bip01_L_Forearm",
+          "byteOffset": 20000,
+          "byteLength": 152,
+          "sampleCount": 19
+        },
+        {
+          "bone": "Bip01_L_Hand",
+          "byteOffset": 20152,
+          "byteLength": 152,
+          "sampleCount": 19
+        },
+        {
+          "bone": "Bip01_R_Clavicle",
+          "byteOffset": 20304,
+          "byteLength": 152,
+          "sampleCount": 19
+        },
+        {
+          "bone": "Bip01_R_UpperArm",
+          "byteOffset": 20456,
+          "byteLength": 152,
+          "sampleCount": 19
+        },
+        {
+          "bone": "Bip01_R_Forearm",
+          "byteOffset": 20608,
+          "byteLength": 152,
+          "sampleCount": 19
+        },
+        {
+          "bone": "Bip01_R_Hand",
+          "byteOffset": 20760,
+          "byteLength": 152,
+          "sampleCount": 19
+        },
+        {
+          "bone": "Bip01_L_Thigh",
+          "byteOffset": 20912,
+          "byteLength": 152,
+          "sampleCount": 19
+        },
+        {
+          "bone": "Bip01_L_Calf",
+          "byteOffset": 21064,
+          "byteLength": 152,
+          "sampleCount": 19
+        },
+        {
+          "bone": "Bip01_L_Foot",
+          "byteOffset": 21216,
+          "byteLength": 152,
+          "sampleCount": 19
+        },
+        {
+          "bone": "Bip01_L_Toe0",
+          "byteOffset": 21368,
+          "byteLength": 152,
+          "sampleCount": 19
+        },
+        {
+          "bone": "Bip01_R_Thigh",
+          "byteOffset": 21520,
+          "byteLength": 152,
+          "sampleCount": 19
+        },
+        {
+          "bone": "Bip01_R_Calf",
+          "byteOffset": 21672,
+          "byteLength": 152,
+          "sampleCount": 19
+        },
+        {
+          "bone": "Bip01_R_Foot",
+          "byteOffset": 21824,
+          "byteLength": 152,
+          "sampleCount": 19
+        },
+        {
+          "bone": "Bip01_R_Toe0",
+          "byteOffset": 21976,
+          "byteLength": 152,
+          "sampleCount": 19
+        }
+      ]
+    },
+    "mRun": {
+      "duration": 0.75,
+      "tracks": [
+        {
+          "bone": "Bip01",
+          "byteOffset": 22128,
+          "byteLength": 96,
+          "sampleCount": 12
+        },
+        {
+          "bone": "Bip01_Footsteps",
+          "byteOffset": 22224,
+          "byteLength": 96,
+          "sampleCount": 12
+        },
+        {
+          "bone": "Bip01_Pelvis",
+          "byteOffset": 22320,
+          "byteLength": 96,
+          "sampleCount": 12
+        },
+        {
+          "bone": "Bip01_Spine",
+          "byteOffset": 22416,
+          "byteLength": 96,
+          "sampleCount": 12
+        },
+        {
+          "bone": "Bip01_Spine1",
+          "byteOffset": 22512,
+          "byteLength": 96,
+          "sampleCount": 12
+        },
+        {
+          "bone": "Bip01_Spine2",
+          "byteOffset": 22608,
+          "byteLength": 96,
+          "sampleCount": 12
+        },
+        {
+          "bone": "Bip01_Neck",
+          "byteOffset": 22704,
+          "byteLength": 96,
+          "sampleCount": 12
+        },
+        {
+          "bone": "Bip01_Head",
+          "byteOffset": 22800,
+          "byteLength": 96,
+          "sampleCount": 12
+        },
+        {
+          "bone": "Bip01_REye",
+          "byteOffset": 22896,
+          "byteLength": 96,
+          "sampleCount": 12
+        },
+        {
+          "bone": "Bip01_LEye",
+          "byteOffset": 22992,
+          "byteLength": 96,
+          "sampleCount": 12
+        },
+        {
+          "bone": "Bip01_MJaw",
+          "byteOffset": 23088,
+          "byteLength": 96,
+          "sampleCount": 12
+        },
+        {
+          "bone": "Bip01_LMouthBottom",
+          "byteOffset": 23184,
+          "byteLength": 96,
+          "sampleCount": 12
+        },
+        {
+          "bone": "Bip01_RMouthBottom",
+          "byteOffset": 23280,
+          "byteLength": 96,
+          "sampleCount": 12
+        },
+        {
+          "bone": "Bip01_RUpperlip",
+          "byteOffset": 23376,
+          "byteLength": 96,
+          "sampleCount": 12
+        },
+        {
+          "bone": "Bip01_LUpperlip",
+          "byteOffset": 23472,
+          "byteLength": 96,
+          "sampleCount": 12
+        },
+        {
+          "bone": "Bip01_L_Clavicle",
+          "byteOffset": 23568,
+          "byteLength": 96,
+          "sampleCount": 12
+        },
+        {
+          "bone": "Bip01_L_UpperArm",
+          "byteOffset": 23664,
+          "byteLength": 96,
+          "sampleCount": 12
+        },
+        {
+          "bone": "Bip01_L_Forearm",
+          "byteOffset": 23760,
+          "byteLength": 96,
+          "sampleCount": 12
+        },
+        {
+          "bone": "Bip01_L_Hand",
+          "byteOffset": 23856,
+          "byteLength": 96,
+          "sampleCount": 12
+        },
+        {
+          "bone": "Bip01_R_Clavicle",
+          "byteOffset": 23952,
+          "byteLength": 96,
+          "sampleCount": 12
+        },
+        {
+          "bone": "Bip01_R_UpperArm",
+          "byteOffset": 24048,
+          "byteLength": 96,
+          "sampleCount": 12
+        },
+        {
+          "bone": "Bip01_R_Forearm",
+          "byteOffset": 24144,
+          "byteLength": 96,
+          "sampleCount": 12
+        },
+        {
+          "bone": "Bip01_R_Hand",
+          "byteOffset": 24240,
+          "byteLength": 96,
+          "sampleCount": 12
+        },
+        {
+          "bone": "Bip01_L_Thigh",
+          "byteOffset": 24336,
+          "byteLength": 96,
+          "sampleCount": 12
+        },
+        {
+          "bone": "Bip01_L_Calf",
+          "byteOffset": 24432,
+          "byteLength": 96,
+          "sampleCount": 12
+        },
+        {
+          "bone": "Bip01_L_Foot",
+          "byteOffset": 24528,
+          "byteLength": 96,
+          "sampleCount": 12
+        },
+        {
+          "bone": "Bip01_L_Toe0",
+          "byteOffset": 24624,
+          "byteLength": 96,
+          "sampleCount": 12
+        },
+        {
+          "bone": "Bip01_R_Thigh",
+          "byteOffset": 24720,
+          "byteLength": 96,
+          "sampleCount": 12
+        },
+        {
+          "bone": "Bip01_R_Calf",
+          "byteOffset": 24816,
+          "byteLength": 96,
+          "sampleCount": 12
+        },
+        {
+          "bone": "Bip01_R_Foot",
+          "byteOffset": 24912,
+          "byteLength": 96,
+          "sampleCount": 12
+        },
+        {
+          "bone": "Bip01_R_Toe0",
+          "byteOffset": 25008,
+          "byteLength": 96,
+          "sampleCount": 12
+        }
+      ]
+    },
+    "mSprint": {
+      "duration": 0.5833333134651184,
+      "tracks": [
+        {
+          "bone": "Bip01",
+          "byteOffset": 25104,
+          "byteLength": 72,
+          "sampleCount": 9
+        },
+        {
+          "bone": "Bip01_Footsteps",
+          "byteOffset": 25176,
+          "byteLength": 72,
+          "sampleCount": 9
+        },
+        {
+          "bone": "Bip01_Pelvis",
+          "byteOffset": 25248,
+          "byteLength": 72,
+          "sampleCount": 9
+        },
+        {
+          "bone": "Bip01_Spine",
+          "byteOffset": 25320,
+          "byteLength": 72,
+          "sampleCount": 9
+        },
+        {
+          "bone": "Bip01_Spine1",
+          "byteOffset": 25392,
+          "byteLength": 72,
+          "sampleCount": 9
+        },
+        {
+          "bone": "Bip01_Spine2",
+          "byteOffset": 25464,
+          "byteLength": 72,
+          "sampleCount": 9
+        },
+        {
+          "bone": "Bip01_Neck",
+          "byteOffset": 25536,
+          "byteLength": 72,
+          "sampleCount": 9
+        },
+        {
+          "bone": "Bip01_Head",
+          "byteOffset": 25608,
+          "byteLength": 72,
+          "sampleCount": 9
+        },
+        {
+          "bone": "Bip01_MJaw",
+          "byteOffset": 25680,
+          "byteLength": 72,
+          "sampleCount": 9
+        },
+        {
+          "bone": "Bip01_L_Clavicle",
+          "byteOffset": 25752,
+          "byteLength": 72,
+          "sampleCount": 9
+        },
+        {
+          "bone": "Bip01_L_UpperArm",
+          "byteOffset": 25824,
+          "byteLength": 72,
+          "sampleCount": 9
+        },
+        {
+          "bone": "Bip01_L_Forearm",
+          "byteOffset": 25896,
+          "byteLength": 72,
+          "sampleCount": 9
+        },
+        {
+          "bone": "Bip01_L_Hand",
+          "byteOffset": 25968,
+          "byteLength": 72,
+          "sampleCount": 9
+        },
+        {
+          "bone": "Bip01_L_Finger0",
+          "byteOffset": 26040,
+          "byteLength": 72,
+          "sampleCount": 9
+        },
+        {
+          "bone": "Bip01_L_Finger01",
+          "byteOffset": 26112,
+          "byteLength": 72,
+          "sampleCount": 9
+        },
+        {
+          "bone": "Bip01_L_Finger02",
+          "byteOffset": 26184,
+          "byteLength": 72,
+          "sampleCount": 9
+        },
+        {
+          "bone": "Bip01_L_Finger1",
+          "byteOffset": 26256,
+          "byteLength": 72,
+          "sampleCount": 9
+        },
+        {
+          "bone": "Bip01_L_Finger11",
+          "byteOffset": 26328,
+          "byteLength": 72,
+          "sampleCount": 9
+        },
+        {
+          "bone": "Bip01_L_Finger12",
+          "byteOffset": 26400,
+          "byteLength": 72,
+          "sampleCount": 9
+        },
+        {
+          "bone": "Bip01_L_Finger2",
+          "byteOffset": 26472,
+          "byteLength": 72,
+          "sampleCount": 9
+        },
+        {
+          "bone": "Bip01_L_Finger21",
+          "byteOffset": 26544,
+          "byteLength": 72,
+          "sampleCount": 9
+        },
+        {
+          "bone": "Bip01_L_Finger22",
+          "byteOffset": 26616,
+          "byteLength": 72,
+          "sampleCount": 9
+        },
+        {
+          "bone": "Bip01_L_Finger3",
+          "byteOffset": 26688,
+          "byteLength": 72,
+          "sampleCount": 9
+        },
+        {
+          "bone": "Bip01_L_Finger31",
+          "byteOffset": 26760,
+          "byteLength": 72,
+          "sampleCount": 9
+        },
+        {
+          "bone": "Bip01_L_Finger32",
+          "byteOffset": 26832,
+          "byteLength": 72,
+          "sampleCount": 9
+        },
+        {
+          "bone": "Bip01_L_Finger4",
+          "byteOffset": 26904,
+          "byteLength": 72,
+          "sampleCount": 9
+        },
+        {
+          "bone": "Bip01_L_Finger41",
+          "byteOffset": 26976,
+          "byteLength": 72,
+          "sampleCount": 9
+        },
+        {
+          "bone": "Bip01_L_Finger42",
+          "byteOffset": 27048,
+          "byteLength": 72,
+          "sampleCount": 9
+        },
+        {
+          "bone": "Bip01_R_Clavicle",
+          "byteOffset": 27120,
+          "byteLength": 72,
+          "sampleCount": 9
+        },
+        {
+          "bone": "Bip01_R_UpperArm",
+          "byteOffset": 27192,
+          "byteLength": 72,
+          "sampleCount": 9
+        },
+        {
+          "bone": "Bip01_R_Forearm",
+          "byteOffset": 27264,
+          "byteLength": 72,
+          "sampleCount": 9
+        },
+        {
+          "bone": "Bip01_R_Hand",
+          "byteOffset": 27336,
+          "byteLength": 72,
+          "sampleCount": 9
+        },
+        {
+          "bone": "Bip01_R_Finger0",
+          "byteOffset": 27408,
+          "byteLength": 72,
+          "sampleCount": 9
+        },
+        {
+          "bone": "Bip01_R_Finger01",
+          "byteOffset": 27480,
+          "byteLength": 72,
+          "sampleCount": 9
+        },
+        {
+          "bone": "Bip01_R_Finger02",
+          "byteOffset": 27552,
+          "byteLength": 72,
+          "sampleCount": 9
+        },
+        {
+          "bone": "Bip01_R_Finger1",
+          "byteOffset": 27624,
+          "byteLength": 72,
+          "sampleCount": 9
+        },
+        {
+          "bone": "Bip01_R_Finger11",
+          "byteOffset": 27696,
+          "byteLength": 72,
+          "sampleCount": 9
+        },
+        {
+          "bone": "Bip01_R_Finger12",
+          "byteOffset": 27768,
+          "byteLength": 72,
+          "sampleCount": 9
+        },
+        {
+          "bone": "Bip01_R_Finger2",
+          "byteOffset": 27840,
+          "byteLength": 72,
+          "sampleCount": 9
+        },
+        {
+          "bone": "Bip01_R_Finger21",
+          "byteOffset": 27912,
+          "byteLength": 72,
+          "sampleCount": 9
+        },
+        {
+          "bone": "Bip01_R_Finger22",
+          "byteOffset": 27984,
+          "byteLength": 72,
+          "sampleCount": 9
+        },
+        {
+          "bone": "Bip01_R_Finger3",
+          "byteOffset": 28056,
+          "byteLength": 72,
+          "sampleCount": 9
+        },
+        {
+          "bone": "Bip01_R_Finger31",
+          "byteOffset": 28128,
+          "byteLength": 72,
+          "sampleCount": 9
+        },
+        {
+          "bone": "Bip01_R_Finger32",
+          "byteOffset": 28200,
+          "byteLength": 72,
+          "sampleCount": 9
+        },
+        {
+          "bone": "Bip01_R_Finger4",
+          "byteOffset": 28272,
+          "byteLength": 72,
+          "sampleCount": 9
+        },
+        {
+          "bone": "Bip01_R_Finger41",
+          "byteOffset": 28344,
+          "byteLength": 72,
+          "sampleCount": 9
+        },
+        {
+          "bone": "Bip01_R_Finger42",
+          "byteOffset": 28416,
+          "byteLength": 72,
+          "sampleCount": 9
+        },
+        {
+          "bone": "Bip01_L_Thigh",
+          "byteOffset": 28488,
+          "byteLength": 72,
+          "sampleCount": 9
+        },
+        {
+          "bone": "Bip01_L_Calf",
+          "byteOffset": 28560,
+          "byteLength": 72,
+          "sampleCount": 9
+        },
+        {
+          "bone": "Bip01_L_Foot",
+          "byteOffset": 28632,
+          "byteLength": 72,
+          "sampleCount": 9
+        },
+        {
+          "bone": "Bip01_L_Toe0",
+          "byteOffset": 28704,
+          "byteLength": 72,
+          "sampleCount": 9
+        },
+        {
+          "bone": "Bip01_R_Thigh",
+          "byteOffset": 28776,
+          "byteLength": 72,
+          "sampleCount": 9
+        },
+        {
+          "bone": "Bip01_R_Calf",
+          "byteOffset": 28848,
+          "byteLength": 72,
+          "sampleCount": 9
+        },
+        {
+          "bone": "Bip01_R_Foot",
+          "byteOffset": 28920,
+          "byteLength": 72,
+          "sampleCount": 9
+        },
+        {
+          "bone": "Bip01_R_Toe0",
+          "byteOffset": 28992,
+          "byteLength": 72,
+          "sampleCount": 9
+        }
+      ]
+    },
+    "mStand": {
+      "duration": 11.666666984558105,
+      "tracks": [
+        {
+          "bone": "Bip01",
+          "byteOffset": 29064,
+          "byteLength": 1408,
+          "sampleCount": 176
+        },
+        {
+          "bone": "Bip01_Footsteps",
+          "byteOffset": 30472,
+          "byteLength": 1408,
+          "sampleCount": 176
+        },
+        {
+          "bone": "Bip01_Pelvis",
+          "byteOffset": 31880,
+          "byteLength": 1408,
+          "sampleCount": 176
+        },
+        {
+          "bone": "Bip01_Spine",
+          "byteOffset": 33288,
+          "byteLength": 1408,
+          "sampleCount": 176
+        },
+        {
+          "bone": "Bip01_Spine1",
+          "byteOffset": 34696,
+          "byteLength": 1408,
+          "sampleCount": 176
+        },
+        {
+          "bone": "Bip01_Spine2",
+          "byteOffset": 36104,
+          "byteLength": 1408,
+          "sampleCount": 176
+        },
+        {
+          "bone": "Bip01_Neck",
+          "byteOffset": 37512,
+          "byteLength": 1408,
+          "sampleCount": 176
+        },
+        {
+          "bone": "Bip01_Head",
+          "byteOffset": 38920,
+          "byteLength": 1408,
+          "sampleCount": 176
+        },
+        {
+          "bone": "Bip01_REye",
+          "byteOffset": 40328,
+          "byteLength": 1408,
+          "sampleCount": 176
+        },
+        {
+          "bone": "Bip01_LEye",
+          "byteOffset": 41736,
+          "byteLength": 1408,
+          "sampleCount": 176
+        },
+        {
+          "bone": "Bip01_MJaw",
+          "byteOffset": 43144,
+          "byteLength": 1408,
+          "sampleCount": 176
+        },
+        {
+          "bone": "Bip01_LMouthBottom",
+          "byteOffset": 44552,
+          "byteLength": 1408,
+          "sampleCount": 176
+        },
+        {
+          "bone": "Bip01_RMouthBottom",
+          "byteOffset": 45960,
+          "byteLength": 1408,
+          "sampleCount": 176
+        },
+        {
+          "bone": "Bip01_RUpperlip",
+          "byteOffset": 47368,
+          "byteLength": 1408,
+          "sampleCount": 176
+        },
+        {
+          "bone": "Bip01_LUpperlip",
+          "byteOffset": 48776,
+          "byteLength": 1408,
+          "sampleCount": 176
+        },
+        {
+          "bone": "Bip01_L_Clavicle",
+          "byteOffset": 50184,
+          "byteLength": 1408,
+          "sampleCount": 176
+        },
+        {
+          "bone": "Bip01_L_UpperArm",
+          "byteOffset": 51592,
+          "byteLength": 1408,
+          "sampleCount": 176
+        },
+        {
+          "bone": "Bip01_L_Forearm",
+          "byteOffset": 53000,
+          "byteLength": 1408,
+          "sampleCount": 176
+        },
+        {
+          "bone": "Bip01_L_Hand",
+          "byteOffset": 54408,
+          "byteLength": 1408,
+          "sampleCount": 176
+        },
+        {
+          "bone": "Bip01_L_Finger0",
+          "byteOffset": 55816,
+          "byteLength": 1408,
+          "sampleCount": 176
+        },
+        {
+          "bone": "Bip01_L_Finger01",
+          "byteOffset": 57224,
+          "byteLength": 1408,
+          "sampleCount": 176
+        },
+        {
+          "bone": "Bip01_L_Finger02",
+          "byteOffset": 58632,
+          "byteLength": 1408,
+          "sampleCount": 176
+        },
+        {
+          "bone": "Bip01_L_Finger1",
+          "byteOffset": 60040,
+          "byteLength": 1408,
+          "sampleCount": 176
+        },
+        {
+          "bone": "Bip01_L_Finger11",
+          "byteOffset": 61448,
+          "byteLength": 1408,
+          "sampleCount": 176
+        },
+        {
+          "bone": "Bip01_L_Finger12",
+          "byteOffset": 62856,
+          "byteLength": 1408,
+          "sampleCount": 176
+        },
+        {
+          "bone": "Bip01_L_Finger2",
+          "byteOffset": 64264,
+          "byteLength": 1408,
+          "sampleCount": 176
+        },
+        {
+          "bone": "Bip01_L_Finger21",
+          "byteOffset": 65672,
+          "byteLength": 1408,
+          "sampleCount": 176
+        },
+        {
+          "bone": "Bip01_L_Finger22",
+          "byteOffset": 67080,
+          "byteLength": 1408,
+          "sampleCount": 176
+        },
+        {
+          "bone": "Bip01_L_Finger3",
+          "byteOffset": 68488,
+          "byteLength": 1408,
+          "sampleCount": 176
+        },
+        {
+          "bone": "Bip01_L_Finger31",
+          "byteOffset": 69896,
+          "byteLength": 1408,
+          "sampleCount": 176
+        },
+        {
+          "bone": "Bip01_L_Finger32",
+          "byteOffset": 71304,
+          "byteLength": 1408,
+          "sampleCount": 176
+        },
+        {
+          "bone": "Bip01_L_Finger4",
+          "byteOffset": 72712,
+          "byteLength": 1408,
+          "sampleCount": 176
+        },
+        {
+          "bone": "Bip01_L_Finger41",
+          "byteOffset": 74120,
+          "byteLength": 1408,
+          "sampleCount": 176
+        },
+        {
+          "bone": "Bip01_L_Finger42",
+          "byteOffset": 75528,
+          "byteLength": 1408,
+          "sampleCount": 176
+        },
+        {
+          "bone": "Bip01_R_Clavicle",
+          "byteOffset": 76936,
+          "byteLength": 1408,
+          "sampleCount": 176
+        },
+        {
+          "bone": "Bip01_R_UpperArm",
+          "byteOffset": 78344,
+          "byteLength": 1408,
+          "sampleCount": 176
+        },
+        {
+          "bone": "Bip01_R_Forearm",
+          "byteOffset": 79752,
+          "byteLength": 1408,
+          "sampleCount": 176
+        },
+        {
+          "bone": "Bip01_R_Hand",
+          "byteOffset": 81160,
+          "byteLength": 1408,
+          "sampleCount": 176
+        },
+        {
+          "bone": "Bip01_R_Finger0",
+          "byteOffset": 82568,
+          "byteLength": 1408,
+          "sampleCount": 176
+        },
+        {
+          "bone": "Bip01_R_Finger01",
+          "byteOffset": 83976,
+          "byteLength": 1408,
+          "sampleCount": 176
+        },
+        {
+          "bone": "Bip01_R_Finger02",
+          "byteOffset": 85384,
+          "byteLength": 1408,
+          "sampleCount": 176
+        },
+        {
+          "bone": "Bip01_R_Finger1",
+          "byteOffset": 86792,
+          "byteLength": 1408,
+          "sampleCount": 176
+        },
+        {
+          "bone": "Bip01_R_Finger11",
+          "byteOffset": 88200,
+          "byteLength": 1408,
+          "sampleCount": 176
+        },
+        {
+          "bone": "Bip01_R_Finger12",
+          "byteOffset": 89608,
+          "byteLength": 1408,
+          "sampleCount": 176
+        },
+        {
+          "bone": "Bip01_R_Finger2",
+          "byteOffset": 91016,
+          "byteLength": 1408,
+          "sampleCount": 176
+        },
+        {
+          "bone": "Bip01_R_Finger21",
+          "byteOffset": 92424,
+          "byteLength": 1408,
+          "sampleCount": 176
+        },
+        {
+          "bone": "Bip01_R_Finger22",
+          "byteOffset": 93832,
+          "byteLength": 1408,
+          "sampleCount": 176
+        },
+        {
+          "bone": "Bip01_R_Finger3",
+          "byteOffset": 95240,
+          "byteLength": 1408,
+          "sampleCount": 176
+        },
+        {
+          "bone": "Bip01_R_Finger31",
+          "byteOffset": 96648,
+          "byteLength": 1408,
+          "sampleCount": 176
+        },
+        {
+          "bone": "Bip01_R_Finger32",
+          "byteOffset": 98056,
+          "byteLength": 1408,
+          "sampleCount": 176
+        },
+        {
+          "bone": "Bip01_R_Finger4",
+          "byteOffset": 99464,
+          "byteLength": 1408,
+          "sampleCount": 176
+        },
+        {
+          "bone": "Bip01_R_Finger41",
+          "byteOffset": 100872,
+          "byteLength": 1408,
+          "sampleCount": 176
+        },
+        {
+          "bone": "Bip01_R_Finger42",
+          "byteOffset": 102280,
+          "byteLength": 1408,
+          "sampleCount": 176
+        },
+        {
+          "bone": "Bip01_L_Thigh",
+          "byteOffset": 103688,
+          "byteLength": 1408,
+          "sampleCount": 176
+        },
+        {
+          "bone": "Bip01_L_Calf",
+          "byteOffset": 105096,
+          "byteLength": 1408,
+          "sampleCount": 176
+        },
+        {
+          "bone": "Bip01_L_Foot",
+          "byteOffset": 106504,
+          "byteLength": 1408,
+          "sampleCount": 176
+        },
+        {
+          "bone": "Bip01_R_Thigh",
+          "byteOffset": 107912,
+          "byteLength": 1408,
+          "sampleCount": 176
+        },
+        {
+          "bone": "Bip01_R_Calf",
+          "byteOffset": 109320,
+          "byteLength": 1408,
+          "sampleCount": 176
+        },
+        {
+          "bone": "Bip01_R_Foot",
+          "byteOffset": 110728,
+          "byteLength": 1408,
+          "sampleCount": 176
+        }
+      ]
+    },
+    "mLook around": {
+      "duration": 4.625,
+      "tracks": [
+        {
+          "bone": "Bip01",
+          "byteOffset": 112136,
+          "byteLength": 560,
+          "sampleCount": 70
+        },
+        {
+          "bone": "Bip01_Footsteps",
+          "byteOffset": 112696,
+          "byteLength": 560,
+          "sampleCount": 70
+        },
+        {
+          "bone": "Bip01_Pelvis",
+          "byteOffset": 113256,
+          "byteLength": 560,
+          "sampleCount": 70
+        },
+        {
+          "bone": "Bip01_Spine",
+          "byteOffset": 113816,
+          "byteLength": 560,
+          "sampleCount": 70
+        },
+        {
+          "bone": "Bip01_Spine1",
+          "byteOffset": 114376,
+          "byteLength": 560,
+          "sampleCount": 70
+        },
+        {
+          "bone": "Bip01_Spine2",
+          "byteOffset": 114936,
+          "byteLength": 560,
+          "sampleCount": 70
+        },
+        {
+          "bone": "Bip01_Neck",
+          "byteOffset": 115496,
+          "byteLength": 560,
+          "sampleCount": 70
+        },
+        {
+          "bone": "Bip01_Head",
+          "byteOffset": 116056,
+          "byteLength": 560,
+          "sampleCount": 70
+        },
+        {
+          "bone": "Bip01_REye",
+          "byteOffset": 116616,
+          "byteLength": 560,
+          "sampleCount": 70
+        },
+        {
+          "bone": "Bip01_LEye",
+          "byteOffset": 117176,
+          "byteLength": 560,
+          "sampleCount": 70
+        },
+        {
+          "bone": "Bip01_MJaw",
+          "byteOffset": 117736,
+          "byteLength": 560,
+          "sampleCount": 70
+        },
+        {
+          "bone": "Bip01_MBottomLip",
+          "byteOffset": 118296,
+          "byteLength": 560,
+          "sampleCount": 70
+        },
+        {
+          "bone": "Bip01_MTongue",
+          "byteOffset": 118856,
+          "byteLength": 560,
+          "sampleCount": 70
+        },
+        {
+          "bone": "Bip01_LMouthBottom",
+          "byteOffset": 119416,
+          "byteLength": 560,
+          "sampleCount": 70
+        },
+        {
+          "bone": "Bip01_RMouthBottom",
+          "byteOffset": 119976,
+          "byteLength": 560,
+          "sampleCount": 70
+        },
+        {
+          "bone": "Bip01_MUpperLip",
+          "byteOffset": 120536,
+          "byteLength": 560,
+          "sampleCount": 70
+        },
+        {
+          "bone": "Bip01_RUpperlip",
+          "byteOffset": 121096,
+          "byteLength": 560,
+          "sampleCount": 70
+        },
+        {
+          "bone": "Bip01_LUpperlip",
+          "byteOffset": 121656,
+          "byteLength": 560,
+          "sampleCount": 70
+        },
+        {
+          "bone": "Bip01_L_Clavicle",
+          "byteOffset": 122216,
+          "byteLength": 560,
+          "sampleCount": 70
+        },
+        {
+          "bone": "Bip01_L_UpperArm",
+          "byteOffset": 122776,
+          "byteLength": 560,
+          "sampleCount": 70
+        },
+        {
+          "bone": "Bip01_L_Forearm",
+          "byteOffset": 123336,
+          "byteLength": 560,
+          "sampleCount": 70
+        },
+        {
+          "bone": "Bip01_L_Hand",
+          "byteOffset": 123896,
+          "byteLength": 560,
+          "sampleCount": 70
+        },
+        {
+          "bone": "Bip01_L_Finger1",
+          "byteOffset": 124456,
+          "byteLength": 560,
+          "sampleCount": 70
+        },
+        {
+          "bone": "Bip01_L_Finger11",
+          "byteOffset": 125016,
+          "byteLength": 560,
+          "sampleCount": 70
+        },
+        {
+          "bone": "Bip01_L_Finger12",
+          "byteOffset": 125576,
+          "byteLength": 560,
+          "sampleCount": 70
+        },
+        {
+          "bone": "Bip01_L_Finger2",
+          "byteOffset": 126136,
+          "byteLength": 560,
+          "sampleCount": 70
+        },
+        {
+          "bone": "Bip01_L_Finger21",
+          "byteOffset": 126696,
+          "byteLength": 560,
+          "sampleCount": 70
+        },
+        {
+          "bone": "Bip01_L_Finger22",
+          "byteOffset": 127256,
+          "byteLength": 560,
+          "sampleCount": 70
+        },
+        {
+          "bone": "Bip01_L_Finger3",
+          "byteOffset": 127816,
+          "byteLength": 560,
+          "sampleCount": 70
+        },
+        {
+          "bone": "Bip01_L_Finger31",
+          "byteOffset": 128376,
+          "byteLength": 560,
+          "sampleCount": 70
+        },
+        {
+          "bone": "Bip01_L_Finger32",
+          "byteOffset": 128936,
+          "byteLength": 560,
+          "sampleCount": 70
+        },
+        {
+          "bone": "Bip01_L_Finger4",
+          "byteOffset": 129496,
+          "byteLength": 560,
+          "sampleCount": 70
+        },
+        {
+          "bone": "Bip01_L_Finger41",
+          "byteOffset": 130056,
+          "byteLength": 560,
+          "sampleCount": 70
+        },
+        {
+          "bone": "Bip01_L_Finger42",
+          "byteOffset": 130616,
+          "byteLength": 560,
+          "sampleCount": 70
+        },
+        {
+          "bone": "Bip01_R_Clavicle",
+          "byteOffset": 131176,
+          "byteLength": 560,
+          "sampleCount": 70
+        },
+        {
+          "bone": "Bip01_R_UpperArm",
+          "byteOffset": 131736,
+          "byteLength": 560,
+          "sampleCount": 70
+        },
+        {
+          "bone": "Bip01_R_Forearm",
+          "byteOffset": 132296,
+          "byteLength": 560,
+          "sampleCount": 70
+        },
+        {
+          "bone": "Bip01_R_Hand",
+          "byteOffset": 132856,
+          "byteLength": 560,
+          "sampleCount": 70
+        },
+        {
+          "bone": "Bip01_R_Finger0",
+          "byteOffset": 133416,
+          "byteLength": 560,
+          "sampleCount": 70
+        },
+        {
+          "bone": "Bip01_R_Finger01",
+          "byteOffset": 133976,
+          "byteLength": 560,
+          "sampleCount": 70
+        },
+        {
+          "bone": "Bip01_R_Finger02",
+          "byteOffset": 134536,
+          "byteLength": 560,
+          "sampleCount": 70
+        },
+        {
+          "bone": "Bip01_R_Finger1",
+          "byteOffset": 135096,
+          "byteLength": 560,
+          "sampleCount": 70
+        },
+        {
+          "bone": "Bip01_R_Finger11",
+          "byteOffset": 135656,
+          "byteLength": 560,
+          "sampleCount": 70
+        },
+        {
+          "bone": "Bip01_R_Finger12",
+          "byteOffset": 136216,
+          "byteLength": 560,
+          "sampleCount": 70
+        },
+        {
+          "bone": "Bip01_R_Finger2",
+          "byteOffset": 136776,
+          "byteLength": 560,
+          "sampleCount": 70
+        },
+        {
+          "bone": "Bip01_R_Finger21",
+          "byteOffset": 137336,
+          "byteLength": 560,
+          "sampleCount": 70
+        },
+        {
+          "bone": "Bip01_R_Finger22",
+          "byteOffset": 137896,
+          "byteLength": 560,
+          "sampleCount": 70
+        },
+        {
+          "bone": "Bip01_R_Finger3",
+          "byteOffset": 138456,
+          "byteLength": 560,
+          "sampleCount": 70
+        },
+        {
+          "bone": "Bip01_R_Finger31",
+          "byteOffset": 139016,
+          "byteLength": 560,
+          "sampleCount": 70
+        },
+        {
+          "bone": "Bip01_R_Finger32",
+          "byteOffset": 139576,
+          "byteLength": 560,
+          "sampleCount": 70
+        },
+        {
+          "bone": "Bip01_R_Finger4",
+          "byteOffset": 140136,
+          "byteLength": 560,
+          "sampleCount": 70
+        },
+        {
+          "bone": "Bip01_R_Finger41",
+          "byteOffset": 140696,
+          "byteLength": 560,
+          "sampleCount": 70
+        },
+        {
+          "bone": "Bip01_R_Finger42",
+          "byteOffset": 141256,
+          "byteLength": 560,
+          "sampleCount": 70
+        },
+        {
+          "bone": "Bip01_L_Thigh",
+          "byteOffset": 141816,
+          "byteLength": 560,
+          "sampleCount": 70
+        },
+        {
+          "bone": "Bip01_L_Calf",
+          "byteOffset": 142376,
+          "byteLength": 560,
+          "sampleCount": 70
+        },
+        {
+          "bone": "Bip01_L_Foot",
+          "byteOffset": 142936,
+          "byteLength": 560,
+          "sampleCount": 70
+        },
+        {
+          "bone": "Bip01_R_Thigh",
+          "byteOffset": 143496,
+          "byteLength": 560,
+          "sampleCount": 70
+        },
+        {
+          "bone": "Bip01_R_Calf",
+          "byteOffset": 144056,
+          "byteLength": 560,
+          "sampleCount": 70
+        },
+        {
+          "bone": "Bip01_R_Foot",
+          "byteOffset": 144616,
+          "byteLength": 560,
+          "sampleCount": 70
+        },
+        {
+          "bone": "Bip01_R_Toe0",
+          "byteOffset": 145176,
+          "byteLength": 560,
+          "sampleCount": 70
+        }
+      ]
+    },
+    "mWave": {
+      "duration": 2.8333332538604736,
+      "tracks": [
+        {
+          "bone": "Bip01",
+          "byteOffset": 145736,
+          "byteLength": 344,
+          "sampleCount": 43
+        },
+        {
+          "bone": "Bip01_Footsteps",
+          "byteOffset": 146080,
+          "byteLength": 344,
+          "sampleCount": 43
+        },
+        {
+          "bone": "Bip01_Pelvis",
+          "byteOffset": 146424,
+          "byteLength": 344,
+          "sampleCount": 43
+        },
+        {
+          "bone": "Bip01_Spine",
+          "byteOffset": 146768,
+          "byteLength": 344,
+          "sampleCount": 43
+        },
+        {
+          "bone": "Bip01_Spine1",
+          "byteOffset": 147112,
+          "byteLength": 344,
+          "sampleCount": 43
+        },
+        {
+          "bone": "Bip01_Spine2",
+          "byteOffset": 147456,
+          "byteLength": 344,
+          "sampleCount": 43
+        },
+        {
+          "bone": "Bip01_Neck",
+          "byteOffset": 147800,
+          "byteLength": 344,
+          "sampleCount": 43
+        },
+        {
+          "bone": "Bip01_Head",
+          "byteOffset": 148144,
+          "byteLength": 344,
+          "sampleCount": 43
+        },
+        {
+          "bone": "Bip01_REye",
+          "byteOffset": 148488,
+          "byteLength": 344,
+          "sampleCount": 43
+        },
+        {
+          "bone": "Bip01_LEye",
+          "byteOffset": 148832,
+          "byteLength": 344,
+          "sampleCount": 43
+        },
+        {
+          "bone": "Bip01_MJaw",
+          "byteOffset": 149176,
+          "byteLength": 344,
+          "sampleCount": 43
+        },
+        {
+          "bone": "Bip01_MTongue",
+          "byteOffset": 149520,
+          "byteLength": 344,
+          "sampleCount": 43
+        },
+        {
+          "bone": "Bip01_LMouthBottom",
+          "byteOffset": 149864,
+          "byteLength": 344,
+          "sampleCount": 43
+        },
+        {
+          "bone": "Bip01_RMouthBottom",
+          "byteOffset": 150208,
+          "byteLength": 344,
+          "sampleCount": 43
+        },
+        {
+          "bone": "Bip01_RUpperlip",
+          "byteOffset": 150552,
+          "byteLength": 344,
+          "sampleCount": 43
+        },
+        {
+          "bone": "Bip01_LUpperlip",
+          "byteOffset": 150896,
+          "byteLength": 344,
+          "sampleCount": 43
+        },
+        {
+          "bone": "Bip01_L_Clavicle",
+          "byteOffset": 151240,
+          "byteLength": 344,
+          "sampleCount": 43
+        },
+        {
+          "bone": "Bip01_L_UpperArm",
+          "byteOffset": 151584,
+          "byteLength": 344,
+          "sampleCount": 43
+        },
+        {
+          "bone": "Bip01_L_Forearm",
+          "byteOffset": 151928,
+          "byteLength": 344,
+          "sampleCount": 43
+        },
+        {
+          "bone": "Bip01_L_Hand",
+          "byteOffset": 152272,
+          "byteLength": 344,
+          "sampleCount": 43
+        },
+        {
+          "bone": "Bip01_L_Finger0",
+          "byteOffset": 152616,
+          "byteLength": 344,
+          "sampleCount": 43
+        },
+        {
+          "bone": "Bip01_L_Finger01",
+          "byteOffset": 152960,
+          "byteLength": 344,
+          "sampleCount": 43
+        },
+        {
+          "bone": "Bip01_L_Finger02",
+          "byteOffset": 153304,
+          "byteLength": 344,
+          "sampleCount": 43
+        },
+        {
+          "bone": "Bip01_L_Finger1",
+          "byteOffset": 153648,
+          "byteLength": 344,
+          "sampleCount": 43
+        },
+        {
+          "bone": "Bip01_L_Finger11",
+          "byteOffset": 153992,
+          "byteLength": 344,
+          "sampleCount": 43
+        },
+        {
+          "bone": "Bip01_L_Finger12",
+          "byteOffset": 154336,
+          "byteLength": 344,
+          "sampleCount": 43
+        },
+        {
+          "bone": "Bip01_L_Finger2",
+          "byteOffset": 154680,
+          "byteLength": 344,
+          "sampleCount": 43
+        },
+        {
+          "bone": "Bip01_L_Finger21",
+          "byteOffset": 155024,
+          "byteLength": 344,
+          "sampleCount": 43
+        },
+        {
+          "bone": "Bip01_L_Finger22",
+          "byteOffset": 155368,
+          "byteLength": 344,
+          "sampleCount": 43
+        },
+        {
+          "bone": "Bip01_L_Finger3",
+          "byteOffset": 155712,
+          "byteLength": 344,
+          "sampleCount": 43
+        },
+        {
+          "bone": "Bip01_L_Finger31",
+          "byteOffset": 156056,
+          "byteLength": 344,
+          "sampleCount": 43
+        },
+        {
+          "bone": "Bip01_L_Finger32",
+          "byteOffset": 156400,
+          "byteLength": 344,
+          "sampleCount": 43
+        },
+        {
+          "bone": "Bip01_L_Finger4",
+          "byteOffset": 156744,
+          "byteLength": 344,
+          "sampleCount": 43
+        },
+        {
+          "bone": "Bip01_L_Finger41",
+          "byteOffset": 157088,
+          "byteLength": 344,
+          "sampleCount": 43
+        },
+        {
+          "bone": "Bip01_L_Finger42",
+          "byteOffset": 157432,
+          "byteLength": 344,
+          "sampleCount": 43
+        },
+        {
+          "bone": "Bip01_R_Clavicle",
+          "byteOffset": 157776,
+          "byteLength": 344,
+          "sampleCount": 43
+        },
+        {
+          "bone": "Bip01_R_UpperArm",
+          "byteOffset": 158120,
+          "byteLength": 344,
+          "sampleCount": 43
+        },
+        {
+          "bone": "Bip01_R_Forearm",
+          "byteOffset": 158464,
+          "byteLength": 344,
+          "sampleCount": 43
+        },
+        {
+          "bone": "Bip01_R_Hand",
+          "byteOffset": 158808,
+          "byteLength": 344,
+          "sampleCount": 43
+        },
+        {
+          "bone": "Bip01_R_Finger0",
+          "byteOffset": 159152,
+          "byteLength": 344,
+          "sampleCount": 43
+        },
+        {
+          "bone": "Bip01_R_Finger01",
+          "byteOffset": 159496,
+          "byteLength": 344,
+          "sampleCount": 43
+        },
+        {
+          "bone": "Bip01_R_Finger02",
+          "byteOffset": 159840,
+          "byteLength": 344,
+          "sampleCount": 43
+        },
+        {
+          "bone": "Bip01_R_Finger1",
+          "byteOffset": 160184,
+          "byteLength": 344,
+          "sampleCount": 43
+        },
+        {
+          "bone": "Bip01_R_Finger11",
+          "byteOffset": 160528,
+          "byteLength": 344,
+          "sampleCount": 43
+        },
+        {
+          "bone": "Bip01_R_Finger12",
+          "byteOffset": 160872,
+          "byteLength": 344,
+          "sampleCount": 43
+        },
+        {
+          "bone": "Bip01_R_Finger2",
+          "byteOffset": 161216,
+          "byteLength": 344,
+          "sampleCount": 43
+        },
+        {
+          "bone": "Bip01_R_Finger21",
+          "byteOffset": 161560,
+          "byteLength": 344,
+          "sampleCount": 43
+        },
+        {
+          "bone": "Bip01_R_Finger22",
+          "byteOffset": 161904,
+          "byteLength": 344,
+          "sampleCount": 43
+        },
+        {
+          "bone": "Bip01_R_Finger3",
+          "byteOffset": 162248,
+          "byteLength": 344,
+          "sampleCount": 43
+        },
+        {
+          "bone": "Bip01_R_Finger31",
+          "byteOffset": 162592,
+          "byteLength": 344,
+          "sampleCount": 43
+        },
+        {
+          "bone": "Bip01_R_Finger32",
+          "byteOffset": 162936,
+          "byteLength": 344,
+          "sampleCount": 43
+        },
+        {
+          "bone": "Bip01_R_Finger4",
+          "byteOffset": 163280,
+          "byteLength": 344,
+          "sampleCount": 43
+        },
+        {
+          "bone": "Bip01_R_Finger41",
+          "byteOffset": 163624,
+          "byteLength": 344,
+          "sampleCount": 43
+        },
+        {
+          "bone": "Bip01_R_Finger42",
+          "byteOffset": 163968,
+          "byteLength": 344,
+          "sampleCount": 43
+        },
+        {
+          "bone": "Bip01_L_Thigh",
+          "byteOffset": 164312,
+          "byteLength": 344,
+          "sampleCount": 43
+        },
+        {
+          "bone": "Bip01_L_Calf",
+          "byteOffset": 164656,
+          "byteLength": 344,
+          "sampleCount": 43
+        },
+        {
+          "bone": "Bip01_L_Foot",
+          "byteOffset": 165000,
+          "byteLength": 344,
+          "sampleCount": 43
+        },
+        {
+          "bone": "Bip01_L_Toe0",
+          "byteOffset": 165344,
+          "byteLength": 344,
+          "sampleCount": 43
+        },
+        {
+          "bone": "Bip01_R_Thigh",
+          "byteOffset": 165688,
+          "byteLength": 344,
+          "sampleCount": 43
+        },
+        {
+          "bone": "Bip01_R_Calf",
+          "byteOffset": 166032,
+          "byteLength": 344,
+          "sampleCount": 43
+        },
+        {
+          "bone": "Bip01_R_Foot",
+          "byteOffset": 166376,
+          "byteLength": 344,
+          "sampleCount": 43
+        },
+        {
+          "bone": "Bip01_R_Toe0",
+          "byteOffset": 166720,
+          "byteLength": 344,
+          "sampleCount": 43
+        }
+      ]
+    },
+    "mCheer": {
+      "duration": 24.625,
+      "tracks": [
+        {
+          "bone": "Bip01",
+          "byteOffset": 167064,
+          "byteLength": 2960,
+          "sampleCount": 370
+        },
+        {
+          "bone": "Bip01_Footsteps",
+          "byteOffset": 170024,
+          "byteLength": 2960,
+          "sampleCount": 370
+        },
+        {
+          "bone": "Bip01_Pelvis",
+          "byteOffset": 172984,
+          "byteLength": 2960,
+          "sampleCount": 370
+        },
+        {
+          "bone": "Bip01_Spine",
+          "byteOffset": 175944,
+          "byteLength": 2960,
+          "sampleCount": 370
+        },
+        {
+          "bone": "Bip01_Spine1",
+          "byteOffset": 178904,
+          "byteLength": 2960,
+          "sampleCount": 370
+        },
+        {
+          "bone": "Bip01_Spine2",
+          "byteOffset": 181864,
+          "byteLength": 2960,
+          "sampleCount": 370
+        },
+        {
+          "bone": "Bip01_Neck",
+          "byteOffset": 184824,
+          "byteLength": 2960,
+          "sampleCount": 370
+        },
+        {
+          "bone": "Bip01_Head",
+          "byteOffset": 187784,
+          "byteLength": 2960,
+          "sampleCount": 370
+        },
+        {
+          "bone": "Bip01_REye",
+          "byteOffset": 190744,
+          "byteLength": 2960,
+          "sampleCount": 370
+        },
+        {
+          "bone": "Bip01_LEye",
+          "byteOffset": 193704,
+          "byteLength": 2960,
+          "sampleCount": 370
+        },
+        {
+          "bone": "Bip01_MJaw",
+          "byteOffset": 196664,
+          "byteLength": 2960,
+          "sampleCount": 370
+        },
+        {
+          "bone": "Bip01_MBottomLip",
+          "byteOffset": 199624,
+          "byteLength": 2960,
+          "sampleCount": 370
+        },
+        {
+          "bone": "Bip01_MTongue",
+          "byteOffset": 202584,
+          "byteLength": 2960,
+          "sampleCount": 370
+        },
+        {
+          "bone": "Bip01_LMouthBottom",
+          "byteOffset": 205544,
+          "byteLength": 2960,
+          "sampleCount": 370
+        },
+        {
+          "bone": "Bip01_RMouthBottom",
+          "byteOffset": 208504,
+          "byteLength": 2960,
+          "sampleCount": 370
+        },
+        {
+          "bone": "Bip01_MUpperLip",
+          "byteOffset": 211464,
+          "byteLength": 2960,
+          "sampleCount": 370
+        },
+        {
+          "bone": "Bip01_RUpperlip",
+          "byteOffset": 214424,
+          "byteLength": 2960,
+          "sampleCount": 370
+        },
+        {
+          "bone": "Bip01_LUpperlip",
+          "byteOffset": 217384,
+          "byteLength": 2960,
+          "sampleCount": 370
+        },
+        {
+          "bone": "Bip01_RMouthCorner",
+          "byteOffset": 220344,
+          "byteLength": 2960,
+          "sampleCount": 370
+        },
+        {
+          "bone": "Bip01_LMouthCorner",
+          "byteOffset": 223304,
+          "byteLength": 2960,
+          "sampleCount": 370
+        },
+        {
+          "bone": "Bip01_L_Clavicle",
+          "byteOffset": 226264,
+          "byteLength": 2960,
+          "sampleCount": 370
+        },
+        {
+          "bone": "Bip01_L_UpperArm",
+          "byteOffset": 229224,
+          "byteLength": 2960,
+          "sampleCount": 370
+        },
+        {
+          "bone": "Bip01_L_Forearm",
+          "byteOffset": 232184,
+          "byteLength": 2960,
+          "sampleCount": 370
+        },
+        {
+          "bone": "Bip01_L_Hand",
+          "byteOffset": 235144,
+          "byteLength": 2960,
+          "sampleCount": 370
+        },
+        {
+          "bone": "Bip01_L_Finger0",
+          "byteOffset": 238104,
+          "byteLength": 2960,
+          "sampleCount": 370
+        },
+        {
+          "bone": "Bip01_L_Finger01",
+          "byteOffset": 241064,
+          "byteLength": 2960,
+          "sampleCount": 370
+        },
+        {
+          "bone": "Bip01_L_Finger02",
+          "byteOffset": 244024,
+          "byteLength": 2960,
+          "sampleCount": 370
+        },
+        {
+          "bone": "Bip01_L_Finger1",
+          "byteOffset": 246984,
+          "byteLength": 2960,
+          "sampleCount": 370
+        },
+        {
+          "bone": "Bip01_L_Finger11",
+          "byteOffset": 249944,
+          "byteLength": 2960,
+          "sampleCount": 370
+        },
+        {
+          "bone": "Bip01_L_Finger12",
+          "byteOffset": 252904,
+          "byteLength": 2960,
+          "sampleCount": 370
+        },
+        {
+          "bone": "Bip01_L_Finger2",
+          "byteOffset": 255864,
+          "byteLength": 2960,
+          "sampleCount": 370
+        },
+        {
+          "bone": "Bip01_L_Finger21",
+          "byteOffset": 258824,
+          "byteLength": 2960,
+          "sampleCount": 370
+        },
+        {
+          "bone": "Bip01_L_Finger22",
+          "byteOffset": 261784,
+          "byteLength": 2960,
+          "sampleCount": 370
+        },
+        {
+          "bone": "Bip01_L_Finger3",
+          "byteOffset": 264744,
+          "byteLength": 2960,
+          "sampleCount": 370
+        },
+        {
+          "bone": "Bip01_L_Finger31",
+          "byteOffset": 267704,
+          "byteLength": 2960,
+          "sampleCount": 370
+        },
+        {
+          "bone": "Bip01_L_Finger32",
+          "byteOffset": 270664,
+          "byteLength": 2960,
+          "sampleCount": 370
+        },
+        {
+          "bone": "Bip01_L_Finger4",
+          "byteOffset": 273624,
+          "byteLength": 2960,
+          "sampleCount": 370
+        },
+        {
+          "bone": "Bip01_L_Finger41",
+          "byteOffset": 276584,
+          "byteLength": 2960,
+          "sampleCount": 370
+        },
+        {
+          "bone": "Bip01_L_Finger42",
+          "byteOffset": 279544,
+          "byteLength": 2960,
+          "sampleCount": 370
+        },
+        {
+          "bone": "Bip01_R_Clavicle",
+          "byteOffset": 282504,
+          "byteLength": 2960,
+          "sampleCount": 370
+        },
+        {
+          "bone": "Bip01_R_UpperArm",
+          "byteOffset": 285464,
+          "byteLength": 2960,
+          "sampleCount": 370
+        },
+        {
+          "bone": "Bip01_R_Forearm",
+          "byteOffset": 288424,
+          "byteLength": 2960,
+          "sampleCount": 370
+        },
+        {
+          "bone": "Bip01_R_Hand",
+          "byteOffset": 291384,
+          "byteLength": 2960,
+          "sampleCount": 370
+        },
+        {
+          "bone": "Bip01_R_Finger0",
+          "byteOffset": 294344,
+          "byteLength": 2960,
+          "sampleCount": 370
+        },
+        {
+          "bone": "Bip01_R_Finger01",
+          "byteOffset": 297304,
+          "byteLength": 2960,
+          "sampleCount": 370
+        },
+        {
+          "bone": "Bip01_R_Finger02",
+          "byteOffset": 300264,
+          "byteLength": 2960,
+          "sampleCount": 370
+        },
+        {
+          "bone": "Bip01_R_Finger1",
+          "byteOffset": 303224,
+          "byteLength": 2960,
+          "sampleCount": 370
+        },
+        {
+          "bone": "Bip01_R_Finger11",
+          "byteOffset": 306184,
+          "byteLength": 2960,
+          "sampleCount": 370
+        },
+        {
+          "bone": "Bip01_R_Finger12",
+          "byteOffset": 309144,
+          "byteLength": 2960,
+          "sampleCount": 370
+        },
+        {
+          "bone": "Bip01_R_Finger2",
+          "byteOffset": 312104,
+          "byteLength": 2960,
+          "sampleCount": 370
+        },
+        {
+          "bone": "Bip01_R_Finger21",
+          "byteOffset": 315064,
+          "byteLength": 2960,
+          "sampleCount": 370
+        },
+        {
+          "bone": "Bip01_R_Finger22",
+          "byteOffset": 318024,
+          "byteLength": 2960,
+          "sampleCount": 370
+        },
+        {
+          "bone": "Bip01_R_Finger3",
+          "byteOffset": 320984,
+          "byteLength": 2960,
+          "sampleCount": 370
+        },
+        {
+          "bone": "Bip01_R_Finger31",
+          "byteOffset": 323944,
+          "byteLength": 2960,
+          "sampleCount": 370
+        },
+        {
+          "bone": "Bip01_R_Finger32",
+          "byteOffset": 326904,
+          "byteLength": 2960,
+          "sampleCount": 370
+        },
+        {
+          "bone": "Bip01_R_Finger4",
+          "byteOffset": 329864,
+          "byteLength": 2960,
+          "sampleCount": 370
+        },
+        {
+          "bone": "Bip01_R_Finger41",
+          "byteOffset": 332824,
+          "byteLength": 2960,
+          "sampleCount": 370
+        },
+        {
+          "bone": "Bip01_R_Finger42",
+          "byteOffset": 335784,
+          "byteLength": 2960,
+          "sampleCount": 370
+        },
+        {
+          "bone": "Bip01_L_Thigh",
+          "byteOffset": 338744,
+          "byteLength": 2960,
+          "sampleCount": 370
+        },
+        {
+          "bone": "Bip01_L_Calf",
+          "byteOffset": 341704,
+          "byteLength": 2960,
+          "sampleCount": 370
+        },
+        {
+          "bone": "Bip01_L_Foot",
+          "byteOffset": 344664,
+          "byteLength": 2960,
+          "sampleCount": 370
+        },
+        {
+          "bone": "Bip01_R_Thigh",
+          "byteOffset": 347624,
+          "byteLength": 2960,
+          "sampleCount": 370
+        },
+        {
+          "bone": "Bip01_R_Calf",
+          "byteOffset": 350584,
+          "byteLength": 2960,
+          "sampleCount": 370
+        },
+        {
+          "bone": "Bip01_R_Foot",
+          "byteOffset": 353544,
+          "byteLength": 2960,
+          "sampleCount": 370
+        }
+      ]
+    },
+    "mClap": {
+      "duration": 7,
+      "tracks": [
+        {
+          "bone": "Bip01",
+          "byteOffset": 356504,
+          "byteLength": 848,
+          "sampleCount": 106
+        },
+        {
+          "bone": "Bip01_Footsteps",
+          "byteOffset": 357352,
+          "byteLength": 848,
+          "sampleCount": 106
+        },
+        {
+          "bone": "Bip01_Pelvis",
+          "byteOffset": 358200,
+          "byteLength": 848,
+          "sampleCount": 106
+        },
+        {
+          "bone": "Bip01_Spine",
+          "byteOffset": 359048,
+          "byteLength": 848,
+          "sampleCount": 106
+        },
+        {
+          "bone": "Bip01_Spine1",
+          "byteOffset": 359896,
+          "byteLength": 848,
+          "sampleCount": 106
+        },
+        {
+          "bone": "Bip01_Spine2",
+          "byteOffset": 360744,
+          "byteLength": 848,
+          "sampleCount": 106
+        },
+        {
+          "bone": "Bip01_Neck",
+          "byteOffset": 361592,
+          "byteLength": 848,
+          "sampleCount": 106
+        },
+        {
+          "bone": "Bip01_Head",
+          "byteOffset": 362440,
+          "byteLength": 848,
+          "sampleCount": 106
+        },
+        {
+          "bone": "Bip01_REye",
+          "byteOffset": 363288,
+          "byteLength": 848,
+          "sampleCount": 106
+        },
+        {
+          "bone": "Bip01_LEye",
+          "byteOffset": 364136,
+          "byteLength": 848,
+          "sampleCount": 106
+        },
+        {
+          "bone": "Bip01_MJaw",
+          "byteOffset": 364984,
+          "byteLength": 848,
+          "sampleCount": 106
+        },
+        {
+          "bone": "Bip01_LMouthBottom",
+          "byteOffset": 365832,
+          "byteLength": 848,
+          "sampleCount": 106
+        },
+        {
+          "bone": "Bip01_RMouthBottom",
+          "byteOffset": 366680,
+          "byteLength": 848,
+          "sampleCount": 106
+        },
+        {
+          "bone": "Bip01_RUpperlip",
+          "byteOffset": 367528,
+          "byteLength": 848,
+          "sampleCount": 106
+        },
+        {
+          "bone": "Bip01_LUpperlip",
+          "byteOffset": 368376,
+          "byteLength": 848,
+          "sampleCount": 106
+        },
+        {
+          "bone": "Bip01_L_Clavicle",
+          "byteOffset": 369224,
+          "byteLength": 848,
+          "sampleCount": 106
+        },
+        {
+          "bone": "Bip01_L_UpperArm",
+          "byteOffset": 370072,
+          "byteLength": 848,
+          "sampleCount": 106
+        },
+        {
+          "bone": "Bip01_L_Forearm",
+          "byteOffset": 370920,
+          "byteLength": 848,
+          "sampleCount": 106
+        },
+        {
+          "bone": "Bip01_L_Hand",
+          "byteOffset": 371768,
+          "byteLength": 848,
+          "sampleCount": 106
+        },
+        {
+          "bone": "Bip01_L_Finger0",
+          "byteOffset": 372616,
+          "byteLength": 848,
+          "sampleCount": 106
+        },
+        {
+          "bone": "Bip01_L_Finger01",
+          "byteOffset": 373464,
+          "byteLength": 848,
+          "sampleCount": 106
+        },
+        {
+          "bone": "Bip01_L_Finger02",
+          "byteOffset": 374312,
+          "byteLength": 848,
+          "sampleCount": 106
+        },
+        {
+          "bone": "Bip01_L_Finger1",
+          "byteOffset": 375160,
+          "byteLength": 848,
+          "sampleCount": 106
+        },
+        {
+          "bone": "Bip01_L_Finger11",
+          "byteOffset": 376008,
+          "byteLength": 848,
+          "sampleCount": 106
+        },
+        {
+          "bone": "Bip01_L_Finger12",
+          "byteOffset": 376856,
+          "byteLength": 848,
+          "sampleCount": 106
+        },
+        {
+          "bone": "Bip01_L_Finger2",
+          "byteOffset": 377704,
+          "byteLength": 848,
+          "sampleCount": 106
+        },
+        {
+          "bone": "Bip01_L_Finger21",
+          "byteOffset": 378552,
+          "byteLength": 848,
+          "sampleCount": 106
+        },
+        {
+          "bone": "Bip01_L_Finger22",
+          "byteOffset": 379400,
+          "byteLength": 848,
+          "sampleCount": 106
+        },
+        {
+          "bone": "Bip01_L_Finger3",
+          "byteOffset": 380248,
+          "byteLength": 848,
+          "sampleCount": 106
+        },
+        {
+          "bone": "Bip01_L_Finger31",
+          "byteOffset": 381096,
+          "byteLength": 848,
+          "sampleCount": 106
+        },
+        {
+          "bone": "Bip01_L_Finger32",
+          "byteOffset": 381944,
+          "byteLength": 848,
+          "sampleCount": 106
+        },
+        {
+          "bone": "Bip01_L_Finger4",
+          "byteOffset": 382792,
+          "byteLength": 848,
+          "sampleCount": 106
+        },
+        {
+          "bone": "Bip01_L_Finger41",
+          "byteOffset": 383640,
+          "byteLength": 848,
+          "sampleCount": 106
+        },
+        {
+          "bone": "Bip01_L_Finger42",
+          "byteOffset": 384488,
+          "byteLength": 848,
+          "sampleCount": 106
+        },
+        {
+          "bone": "Bip01_R_Clavicle",
+          "byteOffset": 385336,
+          "byteLength": 848,
+          "sampleCount": 106
+        },
+        {
+          "bone": "Bip01_R_UpperArm",
+          "byteOffset": 386184,
+          "byteLength": 848,
+          "sampleCount": 106
+        },
+        {
+          "bone": "Bip01_R_Forearm",
+          "byteOffset": 387032,
+          "byteLength": 848,
+          "sampleCount": 106
+        },
+        {
+          "bone": "Bip01_R_Hand",
+          "byteOffset": 387880,
+          "byteLength": 848,
+          "sampleCount": 106
+        },
+        {
+          "bone": "Bip01_R_Finger0",
+          "byteOffset": 388728,
+          "byteLength": 848,
+          "sampleCount": 106
+        },
+        {
+          "bone": "Bip01_R_Finger01",
+          "byteOffset": 389576,
+          "byteLength": 848,
+          "sampleCount": 106
+        },
+        {
+          "bone": "Bip01_R_Finger02",
+          "byteOffset": 390424,
+          "byteLength": 848,
+          "sampleCount": 106
+        },
+        {
+          "bone": "Bip01_R_Finger1",
+          "byteOffset": 391272,
+          "byteLength": 848,
+          "sampleCount": 106
+        },
+        {
+          "bone": "Bip01_R_Finger11",
+          "byteOffset": 392120,
+          "byteLength": 848,
+          "sampleCount": 106
+        },
+        {
+          "bone": "Bip01_R_Finger12",
+          "byteOffset": 392968,
+          "byteLength": 848,
+          "sampleCount": 106
+        },
+        {
+          "bone": "Bip01_R_Finger2",
+          "byteOffset": 393816,
+          "byteLength": 848,
+          "sampleCount": 106
+        },
+        {
+          "bone": "Bip01_R_Finger21",
+          "byteOffset": 394664,
+          "byteLength": 848,
+          "sampleCount": 106
+        },
+        {
+          "bone": "Bip01_R_Finger22",
+          "byteOffset": 395512,
+          "byteLength": 848,
+          "sampleCount": 106
+        },
+        {
+          "bone": "Bip01_R_Finger3",
+          "byteOffset": 396360,
+          "byteLength": 848,
+          "sampleCount": 106
+        },
+        {
+          "bone": "Bip01_R_Finger31",
+          "byteOffset": 397208,
+          "byteLength": 848,
+          "sampleCount": 106
+        },
+        {
+          "bone": "Bip01_R_Finger32",
+          "byteOffset": 398056,
+          "byteLength": 848,
+          "sampleCount": 106
+        },
+        {
+          "bone": "Bip01_R_Finger4",
+          "byteOffset": 398904,
+          "byteLength": 848,
+          "sampleCount": 106
+        },
+        {
+          "bone": "Bip01_R_Finger41",
+          "byteOffset": 399752,
+          "byteLength": 848,
+          "sampleCount": 106
+        },
+        {
+          "bone": "Bip01_R_Finger42",
+          "byteOffset": 400600,
+          "byteLength": 848,
+          "sampleCount": 106
+        },
+        {
+          "bone": "Bip01_L_Thigh",
+          "byteOffset": 401448,
+          "byteLength": 848,
+          "sampleCount": 106
+        },
+        {
+          "bone": "Bip01_L_Calf",
+          "byteOffset": 402296,
+          "byteLength": 848,
+          "sampleCount": 106
+        },
+        {
+          "bone": "Bip01_L_Foot",
+          "byteOffset": 403144,
+          "byteLength": 848,
+          "sampleCount": 106
+        },
+        {
+          "bone": "Bip01_R_Thigh",
+          "byteOffset": 403992,
+          "byteLength": 848,
+          "sampleCount": 106
+        },
+        {
+          "bone": "Bip01_R_Calf",
+          "byteOffset": 404840,
+          "byteLength": 848,
+          "sampleCount": 106
+        },
+        {
+          "bone": "Bip01_R_Foot",
+          "byteOffset": 405688,
+          "byteLength": 848,
+          "sampleCount": 106
+        }
+      ]
+    },
+    "fWalk": {
+      "duration": 1.2083333730697632,
+      "tracks": [
+        {
+          "bone": "Bip01",
+          "byteOffset": 406536,
+          "byteLength": 152,
+          "sampleCount": 19
+        },
+        {
+          "bone": "Bip01_Footsteps",
+          "byteOffset": 406688,
+          "byteLength": 152,
+          "sampleCount": 19
+        },
+        {
+          "bone": "Bip01_Pelvis",
+          "byteOffset": 406840,
+          "byteLength": 152,
+          "sampleCount": 19
+        },
+        {
+          "bone": "Bip01_Spine",
+          "byteOffset": 406992,
+          "byteLength": 152,
+          "sampleCount": 19
+        },
+        {
+          "bone": "Bip01_Spine1",
+          "byteOffset": 407144,
+          "byteLength": 152,
+          "sampleCount": 19
+        },
+        {
+          "bone": "Bip01_Spine2",
+          "byteOffset": 407296,
+          "byteLength": 152,
+          "sampleCount": 19
+        },
+        {
+          "bone": "Bip01_Neck",
+          "byteOffset": 407448,
+          "byteLength": 152,
+          "sampleCount": 19
+        },
+        {
+          "bone": "Bip01_Head",
+          "byteOffset": 407600,
+          "byteLength": 152,
+          "sampleCount": 19
+        },
+        {
+          "bone": "Bip01_REye",
+          "byteOffset": 407752,
+          "byteLength": 152,
+          "sampleCount": 19
+        },
+        {
+          "bone": "Bip01_LEye",
+          "byteOffset": 407904,
+          "byteLength": 152,
+          "sampleCount": 19
+        },
+        {
+          "bone": "Bip01_MJaw",
+          "byteOffset": 408056,
+          "byteLength": 152,
+          "sampleCount": 19
+        },
+        {
+          "bone": "Bip01_RMouthBottom",
+          "byteOffset": 408208,
+          "byteLength": 152,
+          "sampleCount": 19
+        },
+        {
+          "bone": "Bip01_RUpperlip",
+          "byteOffset": 408360,
+          "byteLength": 152,
+          "sampleCount": 19
+        },
+        {
+          "bone": "Bip01_LUpperlip",
+          "byteOffset": 408512,
+          "byteLength": 152,
+          "sampleCount": 19
+        },
+        {
+          "bone": "Bip01_L_Clavicle",
+          "byteOffset": 408664,
+          "byteLength": 152,
+          "sampleCount": 19
+        },
+        {
+          "bone": "Bip01_L_UpperArm",
+          "byteOffset": 408816,
+          "byteLength": 152,
+          "sampleCount": 19
+        },
+        {
+          "bone": "Bip01_L_Forearm",
+          "byteOffset": 408968,
+          "byteLength": 152,
+          "sampleCount": 19
+        },
+        {
+          "bone": "Bip01_L_Hand",
+          "byteOffset": 409120,
+          "byteLength": 152,
+          "sampleCount": 19
+        },
+        {
+          "bone": "Bip01_L_Finger0",
+          "byteOffset": 409272,
+          "byteLength": 152,
+          "sampleCount": 19
+        },
+        {
+          "bone": "Bip01_L_Finger1",
+          "byteOffset": 409424,
+          "byteLength": 152,
+          "sampleCount": 19
+        },
+        {
+          "bone": "Bip01_L_Finger2",
+          "byteOffset": 409576,
+          "byteLength": 152,
+          "sampleCount": 19
+        },
+        {
+          "bone": "Bip01_L_Finger22",
+          "byteOffset": 409728,
+          "byteLength": 152,
+          "sampleCount": 19
+        },
+        {
+          "bone": "Bip01_L_Finger3",
+          "byteOffset": 409880,
+          "byteLength": 152,
+          "sampleCount": 19
+        },
+        {
+          "bone": "Bip01_L_Finger31",
+          "byteOffset": 410032,
+          "byteLength": 152,
+          "sampleCount": 19
+        },
+        {
+          "bone": "Bip01_L_Finger32",
+          "byteOffset": 410184,
+          "byteLength": 152,
+          "sampleCount": 19
+        },
+        {
+          "bone": "Bip01_L_Finger4",
+          "byteOffset": 410336,
+          "byteLength": 152,
+          "sampleCount": 19
+        },
+        {
+          "bone": "Bip01_L_Finger41",
+          "byteOffset": 410488,
+          "byteLength": 152,
+          "sampleCount": 19
+        },
+        {
+          "bone": "Bip01_L_Finger42",
+          "byteOffset": 410640,
+          "byteLength": 152,
+          "sampleCount": 19
+        },
+        {
+          "bone": "Bip01_R_Clavicle",
+          "byteOffset": 410792,
+          "byteLength": 152,
+          "sampleCount": 19
+        },
+        {
+          "bone": "Bip01_R_UpperArm",
+          "byteOffset": 410944,
+          "byteLength": 152,
+          "sampleCount": 19
+        },
+        {
+          "bone": "Bip01_R_Forearm",
+          "byteOffset": 411096,
+          "byteLength": 152,
+          "sampleCount": 19
+        },
+        {
+          "bone": "Bip01_R_Hand",
+          "byteOffset": 411248,
+          "byteLength": 152,
+          "sampleCount": 19
+        },
+        {
+          "bone": "Bip01_R_Finger0",
+          "byteOffset": 411400,
+          "byteLength": 152,
+          "sampleCount": 19
+        },
+        {
+          "bone": "Bip01_R_Finger1",
+          "byteOffset": 411552,
+          "byteLength": 152,
+          "sampleCount": 19
+        },
+        {
+          "bone": "Bip01_R_Finger2",
+          "byteOffset": 411704,
+          "byteLength": 152,
+          "sampleCount": 19
+        },
+        {
+          "bone": "Bip01_R_Finger22",
+          "byteOffset": 411856,
+          "byteLength": 152,
+          "sampleCount": 19
+        },
+        {
+          "bone": "Bip01_R_Finger3",
+          "byteOffset": 412008,
+          "byteLength": 152,
+          "sampleCount": 19
+        },
+        {
+          "bone": "Bip01_R_Finger31",
+          "byteOffset": 412160,
+          "byteLength": 152,
+          "sampleCount": 19
+        },
+        {
+          "bone": "Bip01_R_Finger32",
+          "byteOffset": 412312,
+          "byteLength": 152,
+          "sampleCount": 19
+        },
+        {
+          "bone": "Bip01_R_Finger4",
+          "byteOffset": 412464,
+          "byteLength": 152,
+          "sampleCount": 19
+        },
+        {
+          "bone": "Bip01_R_Finger41",
+          "byteOffset": 412616,
+          "byteLength": 152,
+          "sampleCount": 19
+        },
+        {
+          "bone": "Bip01_R_Finger42",
+          "byteOffset": 412768,
+          "byteLength": 152,
+          "sampleCount": 19
+        },
+        {
+          "bone": "Bip01_L_Thigh",
+          "byteOffset": 412920,
+          "byteLength": 152,
+          "sampleCount": 19
+        },
+        {
+          "bone": "Bip01_L_Calf",
+          "byteOffset": 413072,
+          "byteLength": 152,
+          "sampleCount": 19
+        },
+        {
+          "bone": "Bip01_L_Foot",
+          "byteOffset": 413224,
+          "byteLength": 152,
+          "sampleCount": 19
+        },
+        {
+          "bone": "Bip01_L_Toe0",
+          "byteOffset": 413376,
+          "byteLength": 152,
+          "sampleCount": 19
+        },
+        {
+          "bone": "Bip01_R_Thigh",
+          "byteOffset": 413528,
+          "byteLength": 152,
+          "sampleCount": 19
+        },
+        {
+          "bone": "Bip01_R_Calf",
+          "byteOffset": 413680,
+          "byteLength": 152,
+          "sampleCount": 19
+        },
+        {
+          "bone": "Bip01_R_Foot",
+          "byteOffset": 413832,
+          "byteLength": 152,
+          "sampleCount": 19
+        },
+        {
+          "bone": "Bip01_R_Toe0",
+          "byteOffset": 413984,
+          "byteLength": 152,
+          "sampleCount": 19
+        }
+      ]
+    },
+    "fStroll": {
+      "duration": 1.375,
+      "tracks": [
+        {
+          "bone": "Bip01",
+          "byteOffset": 414136,
+          "byteLength": 168,
+          "sampleCount": 21
+        },
+        {
+          "bone": "Bip01_Footsteps",
+          "byteOffset": 414304,
+          "byteLength": 168,
+          "sampleCount": 21
+        },
+        {
+          "bone": "Bip01_Pelvis",
+          "byteOffset": 414472,
+          "byteLength": 168,
+          "sampleCount": 21
+        },
+        {
+          "bone": "Bip01_Spine",
+          "byteOffset": 414640,
+          "byteLength": 168,
+          "sampleCount": 21
+        },
+        {
+          "bone": "Bip01_Spine1",
+          "byteOffset": 414808,
+          "byteLength": 168,
+          "sampleCount": 21
+        },
+        {
+          "bone": "Bip01_Spine2",
+          "byteOffset": 414976,
+          "byteLength": 168,
+          "sampleCount": 21
+        },
+        {
+          "bone": "Bip01_Neck",
+          "byteOffset": 415144,
+          "byteLength": 168,
+          "sampleCount": 21
+        },
+        {
+          "bone": "Bip01_Head",
+          "byteOffset": 415312,
+          "byteLength": 168,
+          "sampleCount": 21
+        },
+        {
+          "bone": "Bip01_REye",
+          "byteOffset": 415480,
+          "byteLength": 168,
+          "sampleCount": 21
+        },
+        {
+          "bone": "Bip01_LEye",
+          "byteOffset": 415648,
+          "byteLength": 168,
+          "sampleCount": 21
+        },
+        {
+          "bone": "Bip01_L_Clavicle",
+          "byteOffset": 415816,
+          "byteLength": 168,
+          "sampleCount": 21
+        },
+        {
+          "bone": "Bip01_L_UpperArm",
+          "byteOffset": 415984,
+          "byteLength": 168,
+          "sampleCount": 21
+        },
+        {
+          "bone": "Bip01_L_Forearm",
+          "byteOffset": 416152,
+          "byteLength": 168,
+          "sampleCount": 21
+        },
+        {
+          "bone": "Bip01_L_Hand",
+          "byteOffset": 416320,
+          "byteLength": 168,
+          "sampleCount": 21
+        },
+        {
+          "bone": "Bip01_R_Clavicle",
+          "byteOffset": 416488,
+          "byteLength": 168,
+          "sampleCount": 21
+        },
+        {
+          "bone": "Bip01_R_UpperArm",
+          "byteOffset": 416656,
+          "byteLength": 168,
+          "sampleCount": 21
+        },
+        {
+          "bone": "Bip01_R_Forearm",
+          "byteOffset": 416824,
+          "byteLength": 168,
+          "sampleCount": 21
+        },
+        {
+          "bone": "Bip01_R_Hand",
+          "byteOffset": 416992,
+          "byteLength": 168,
+          "sampleCount": 21
+        },
+        {
+          "bone": "Bip01_L_Thigh",
+          "byteOffset": 417160,
+          "byteLength": 168,
+          "sampleCount": 21
+        },
+        {
+          "bone": "Bip01_L_Calf",
+          "byteOffset": 417328,
+          "byteLength": 168,
+          "sampleCount": 21
+        },
+        {
+          "bone": "Bip01_L_Foot",
+          "byteOffset": 417496,
+          "byteLength": 168,
+          "sampleCount": 21
+        },
+        {
+          "bone": "Bip01_L_Toe0",
+          "byteOffset": 417664,
+          "byteLength": 168,
+          "sampleCount": 21
+        },
+        {
+          "bone": "Bip01_R_Thigh",
+          "byteOffset": 417832,
+          "byteLength": 168,
+          "sampleCount": 21
+        },
+        {
+          "bone": "Bip01_R_Calf",
+          "byteOffset": 418000,
+          "byteLength": 168,
+          "sampleCount": 21
+        },
+        {
+          "bone": "Bip01_R_Foot",
+          "byteOffset": 418168,
+          "byteLength": 168,
+          "sampleCount": 21
+        },
+        {
+          "bone": "Bip01_R_Toe0",
+          "byteOffset": 418336,
+          "byteLength": 168,
+          "sampleCount": 21
+        }
+      ]
+    },
+    "fFast walk": {
+      "duration": 1,
+      "tracks": [
+        {
+          "bone": "Bip01",
+          "byteOffset": 418504,
+          "byteLength": 128,
+          "sampleCount": 16
+        },
+        {
+          "bone": "Bip01_Footsteps",
+          "byteOffset": 418632,
+          "byteLength": 128,
+          "sampleCount": 16
+        },
+        {
+          "bone": "Bip01_Pelvis",
+          "byteOffset": 418760,
+          "byteLength": 128,
+          "sampleCount": 16
+        },
+        {
+          "bone": "Bip01_Spine",
+          "byteOffset": 418888,
+          "byteLength": 128,
+          "sampleCount": 16
+        },
+        {
+          "bone": "Bip01_Spine1",
+          "byteOffset": 419016,
+          "byteLength": 128,
+          "sampleCount": 16
+        },
+        {
+          "bone": "Bip01_Spine2",
+          "byteOffset": 419144,
+          "byteLength": 128,
+          "sampleCount": 16
+        },
+        {
+          "bone": "Bip01_Neck",
+          "byteOffset": 419272,
+          "byteLength": 128,
+          "sampleCount": 16
+        },
+        {
+          "bone": "Bip01_Head",
+          "byteOffset": 419400,
+          "byteLength": 128,
+          "sampleCount": 16
+        },
+        {
+          "bone": "Bip01_REye",
+          "byteOffset": 419528,
+          "byteLength": 128,
+          "sampleCount": 16
+        },
+        {
+          "bone": "Bip01_LEye",
+          "byteOffset": 419656,
+          "byteLength": 128,
+          "sampleCount": 16
+        },
+        {
+          "bone": "Bip01_LMouthBottom",
+          "byteOffset": 419784,
+          "byteLength": 128,
+          "sampleCount": 16
+        },
+        {
+          "bone": "Bip01_RMouthBottom",
+          "byteOffset": 419912,
+          "byteLength": 128,
+          "sampleCount": 16
+        },
+        {
+          "bone": "Bip01_RUpperlip",
+          "byteOffset": 420040,
+          "byteLength": 128,
+          "sampleCount": 16
+        },
+        {
+          "bone": "Bip01_LUpperlip",
+          "byteOffset": 420168,
+          "byteLength": 128,
+          "sampleCount": 16
+        },
+        {
+          "bone": "Bip01_L_Clavicle",
+          "byteOffset": 420296,
+          "byteLength": 128,
+          "sampleCount": 16
+        },
+        {
+          "bone": "Bip01_L_UpperArm",
+          "byteOffset": 420424,
+          "byteLength": 128,
+          "sampleCount": 16
+        },
+        {
+          "bone": "Bip01_L_Forearm",
+          "byteOffset": 420552,
+          "byteLength": 128,
+          "sampleCount": 16
+        },
+        {
+          "bone": "Bip01_L_Hand",
+          "byteOffset": 420680,
+          "byteLength": 128,
+          "sampleCount": 16
+        },
+        {
+          "bone": "Bip01_R_Clavicle",
+          "byteOffset": 420808,
+          "byteLength": 128,
+          "sampleCount": 16
+        },
+        {
+          "bone": "Bip01_R_UpperArm",
+          "byteOffset": 420936,
+          "byteLength": 128,
+          "sampleCount": 16
+        },
+        {
+          "bone": "Bip01_R_Forearm",
+          "byteOffset": 421064,
+          "byteLength": 128,
+          "sampleCount": 16
+        },
+        {
+          "bone": "Bip01_R_Hand",
+          "byteOffset": 421192,
+          "byteLength": 128,
+          "sampleCount": 16
+        },
+        {
+          "bone": "Bip01_L_Thigh",
+          "byteOffset": 421320,
+          "byteLength": 128,
+          "sampleCount": 16
+        },
+        {
+          "bone": "Bip01_L_Calf",
+          "byteOffset": 421448,
+          "byteLength": 128,
+          "sampleCount": 16
+        },
+        {
+          "bone": "Bip01_L_Foot",
+          "byteOffset": 421576,
+          "byteLength": 128,
+          "sampleCount": 16
+        },
+        {
+          "bone": "Bip01_L_Toe0",
+          "byteOffset": 421704,
+          "byteLength": 128,
+          "sampleCount": 16
+        },
+        {
+          "bone": "Bip01_R_Thigh",
+          "byteOffset": 421832,
+          "byteLength": 128,
+          "sampleCount": 16
+        },
+        {
+          "bone": "Bip01_R_Calf",
+          "byteOffset": 421960,
+          "byteLength": 128,
+          "sampleCount": 16
+        },
+        {
+          "bone": "Bip01_R_Foot",
+          "byteOffset": 422088,
+          "byteLength": 128,
+          "sampleCount": 16
+        },
+        {
+          "bone": "Bip01_R_Toe0",
+          "byteOffset": 422216,
+          "byteLength": 128,
+          "sampleCount": 16
+        }
+      ]
+    },
+    "fCool walk": {
+      "duration": 1.3333333730697632,
+      "tracks": [
+        {
+          "bone": "Bip01",
+          "byteOffset": 422344,
+          "byteLength": 168,
+          "sampleCount": 21
+        },
+        {
+          "bone": "Bip01_Footsteps",
+          "byteOffset": 422512,
+          "byteLength": 168,
+          "sampleCount": 21
+        },
+        {
+          "bone": "Bip01_Pelvis",
+          "byteOffset": 422680,
+          "byteLength": 168,
+          "sampleCount": 21
+        },
+        {
+          "bone": "Bip01_Spine",
+          "byteOffset": 422848,
+          "byteLength": 168,
+          "sampleCount": 21
+        },
+        {
+          "bone": "Bip01_Spine1",
+          "byteOffset": 423016,
+          "byteLength": 168,
+          "sampleCount": 21
+        },
+        {
+          "bone": "Bip01_Spine2",
+          "byteOffset": 423184,
+          "byteLength": 168,
+          "sampleCount": 21
+        },
+        {
+          "bone": "Bip01_Neck",
+          "byteOffset": 423352,
+          "byteLength": 168,
+          "sampleCount": 21
+        },
+        {
+          "bone": "Bip01_Head",
+          "byteOffset": 423520,
+          "byteLength": 168,
+          "sampleCount": 21
+        },
+        {
+          "bone": "Bip01_LMouthBottom",
+          "byteOffset": 423688,
+          "byteLength": 168,
+          "sampleCount": 21
+        },
+        {
+          "bone": "Bip01_L_Clavicle",
+          "byteOffset": 423856,
+          "byteLength": 168,
+          "sampleCount": 21
+        },
+        {
+          "bone": "Bip01_L_UpperArm",
+          "byteOffset": 424024,
+          "byteLength": 168,
+          "sampleCount": 21
+        },
+        {
+          "bone": "Bip01_L_Forearm",
+          "byteOffset": 424192,
+          "byteLength": 168,
+          "sampleCount": 21
+        },
+        {
+          "bone": "Bip01_L_Hand",
+          "byteOffset": 424360,
+          "byteLength": 168,
+          "sampleCount": 21
+        },
+        {
+          "bone": "Bip01_R_Clavicle",
+          "byteOffset": 424528,
+          "byteLength": 168,
+          "sampleCount": 21
+        },
+        {
+          "bone": "Bip01_R_UpperArm",
+          "byteOffset": 424696,
+          "byteLength": 168,
+          "sampleCount": 21
+        },
+        {
+          "bone": "Bip01_R_Forearm",
+          "byteOffset": 424864,
+          "byteLength": 168,
+          "sampleCount": 21
+        },
+        {
+          "bone": "Bip01_R_Hand",
+          "byteOffset": 425032,
+          "byteLength": 168,
+          "sampleCount": 21
+        },
+        {
+          "bone": "Bip01_L_Thigh",
+          "byteOffset": 425200,
+          "byteLength": 168,
+          "sampleCount": 21
+        },
+        {
+          "bone": "Bip01_L_Calf",
+          "byteOffset": 425368,
+          "byteLength": 168,
+          "sampleCount": 21
+        },
+        {
+          "bone": "Bip01_L_Foot",
+          "byteOffset": 425536,
+          "byteLength": 168,
+          "sampleCount": 21
+        },
+        {
+          "bone": "Bip01_L_Toe0",
+          "byteOffset": 425704,
+          "byteLength": 168,
+          "sampleCount": 21
+        },
+        {
+          "bone": "Bip01_R_Thigh",
+          "byteOffset": 425872,
+          "byteLength": 168,
+          "sampleCount": 21
+        },
+        {
+          "bone": "Bip01_R_Calf",
+          "byteOffset": 426040,
+          "byteLength": 168,
+          "sampleCount": 21
+        },
+        {
+          "bone": "Bip01_R_Foot",
+          "byteOffset": 426208,
+          "byteLength": 168,
+          "sampleCount": 21
+        },
+        {
+          "bone": "Bip01_R_Toe0",
+          "byteOffset": 426376,
+          "byteLength": 168,
+          "sampleCount": 21
+        }
+      ]
+    },
+    "fRun": {
+      "duration": 0.8333333134651184,
+      "tracks": [
+        {
+          "bone": "Bip01",
+          "byteOffset": 426544,
+          "byteLength": 104,
+          "sampleCount": 13
+        },
+        {
+          "bone": "Bip01_Footsteps",
+          "byteOffset": 426648,
+          "byteLength": 104,
+          "sampleCount": 13
+        },
+        {
+          "bone": "Bip01_Pelvis",
+          "byteOffset": 426752,
+          "byteLength": 104,
+          "sampleCount": 13
+        },
+        {
+          "bone": "Bip01_Spine",
+          "byteOffset": 426856,
+          "byteLength": 104,
+          "sampleCount": 13
+        },
+        {
+          "bone": "Bip01_Spine1",
+          "byteOffset": 426960,
+          "byteLength": 104,
+          "sampleCount": 13
+        },
+        {
+          "bone": "Bip01_Spine2",
+          "byteOffset": 427064,
+          "byteLength": 104,
+          "sampleCount": 13
+        },
+        {
+          "bone": "Bip01_Neck",
+          "byteOffset": 427168,
+          "byteLength": 104,
+          "sampleCount": 13
+        },
+        {
+          "bone": "Bip01_Head",
+          "byteOffset": 427272,
+          "byteLength": 104,
+          "sampleCount": 13
+        },
+        {
+          "bone": "Bip01_REye",
+          "byteOffset": 427376,
+          "byteLength": 104,
+          "sampleCount": 13
+        },
+        {
+          "bone": "Bip01_LEye",
+          "byteOffset": 427480,
+          "byteLength": 104,
+          "sampleCount": 13
+        },
+        {
+          "bone": "Bip01_MJaw",
+          "byteOffset": 427584,
+          "byteLength": 104,
+          "sampleCount": 13
+        },
+        {
+          "bone": "Bip01_L_Clavicle",
+          "byteOffset": 427688,
+          "byteLength": 104,
+          "sampleCount": 13
+        },
+        {
+          "bone": "Bip01_L_UpperArm",
+          "byteOffset": 427792,
+          "byteLength": 104,
+          "sampleCount": 13
+        },
+        {
+          "bone": "Bip01_L_Forearm",
+          "byteOffset": 427896,
+          "byteLength": 104,
+          "sampleCount": 13
+        },
+        {
+          "bone": "Bip01_L_Hand",
+          "byteOffset": 428000,
+          "byteLength": 104,
+          "sampleCount": 13
+        },
+        {
+          "bone": "Bip01_R_Clavicle",
+          "byteOffset": 428104,
+          "byteLength": 104,
+          "sampleCount": 13
+        },
+        {
+          "bone": "Bip01_R_UpperArm",
+          "byteOffset": 428208,
+          "byteLength": 104,
+          "sampleCount": 13
+        },
+        {
+          "bone": "Bip01_R_Forearm",
+          "byteOffset": 428312,
+          "byteLength": 104,
+          "sampleCount": 13
+        },
+        {
+          "bone": "Bip01_R_Hand",
+          "byteOffset": 428416,
+          "byteLength": 104,
+          "sampleCount": 13
+        },
+        {
+          "bone": "Bip01_L_Thigh",
+          "byteOffset": 428520,
+          "byteLength": 104,
+          "sampleCount": 13
+        },
+        {
+          "bone": "Bip01_L_Calf",
+          "byteOffset": 428624,
+          "byteLength": 104,
+          "sampleCount": 13
+        },
+        {
+          "bone": "Bip01_L_Foot",
+          "byteOffset": 428728,
+          "byteLength": 104,
+          "sampleCount": 13
+        },
+        {
+          "bone": "Bip01_L_Toe0",
+          "byteOffset": 428832,
+          "byteLength": 104,
+          "sampleCount": 13
+        },
+        {
+          "bone": "Bip01_R_Thigh",
+          "byteOffset": 428936,
+          "byteLength": 104,
+          "sampleCount": 13
+        },
+        {
+          "bone": "Bip01_R_Calf",
+          "byteOffset": 429040,
+          "byteLength": 104,
+          "sampleCount": 13
+        },
+        {
+          "bone": "Bip01_R_Foot",
+          "byteOffset": 429144,
+          "byteLength": 104,
+          "sampleCount": 13
+        },
+        {
+          "bone": "Bip01_R_Toe0",
+          "byteOffset": 429248,
+          "byteLength": 104,
+          "sampleCount": 13
+        }
+      ]
+    },
+    "fSprint": {
+      "duration": 0.6666666865348816,
+      "tracks": [
+        {
+          "bone": "Bip01",
+          "byteOffset": 429352,
+          "byteLength": 88,
+          "sampleCount": 11
+        },
+        {
+          "bone": "Bip01_Footsteps",
+          "byteOffset": 429440,
+          "byteLength": 88,
+          "sampleCount": 11
+        },
+        {
+          "bone": "Bip01_Pelvis",
+          "byteOffset": 429528,
+          "byteLength": 88,
+          "sampleCount": 11
+        },
+        {
+          "bone": "Bip01_Spine",
+          "byteOffset": 429616,
+          "byteLength": 88,
+          "sampleCount": 11
+        },
+        {
+          "bone": "Bip01_Spine1",
+          "byteOffset": 429704,
+          "byteLength": 88,
+          "sampleCount": 11
+        },
+        {
+          "bone": "Bip01_Spine2",
+          "byteOffset": 429792,
+          "byteLength": 88,
+          "sampleCount": 11
+        },
+        {
+          "bone": "Bip01_Neck",
+          "byteOffset": 429880,
+          "byteLength": 88,
+          "sampleCount": 11
+        },
+        {
+          "bone": "Bip01_Head",
+          "byteOffset": 429968,
+          "byteLength": 88,
+          "sampleCount": 11
+        },
+        {
+          "bone": "Bip01_L_Clavicle",
+          "byteOffset": 430056,
+          "byteLength": 88,
+          "sampleCount": 11
+        },
+        {
+          "bone": "Bip01_L_UpperArm",
+          "byteOffset": 430144,
+          "byteLength": 88,
+          "sampleCount": 11
+        },
+        {
+          "bone": "Bip01_L_Forearm",
+          "byteOffset": 430232,
+          "byteLength": 88,
+          "sampleCount": 11
+        },
+        {
+          "bone": "Bip01_L_Hand",
+          "byteOffset": 430320,
+          "byteLength": 88,
+          "sampleCount": 11
+        },
+        {
+          "bone": "Bip01_R_Clavicle",
+          "byteOffset": 430408,
+          "byteLength": 88,
+          "sampleCount": 11
+        },
+        {
+          "bone": "Bip01_R_UpperArm",
+          "byteOffset": 430496,
+          "byteLength": 88,
+          "sampleCount": 11
+        },
+        {
+          "bone": "Bip01_R_Forearm",
+          "byteOffset": 430584,
+          "byteLength": 88,
+          "sampleCount": 11
+        },
+        {
+          "bone": "Bip01_R_Hand",
+          "byteOffset": 430672,
+          "byteLength": 88,
+          "sampleCount": 11
+        },
+        {
+          "bone": "Bip01_L_Thigh",
+          "byteOffset": 430760,
+          "byteLength": 88,
+          "sampleCount": 11
+        },
+        {
+          "bone": "Bip01_L_Calf",
+          "byteOffset": 430848,
+          "byteLength": 88,
+          "sampleCount": 11
+        },
+        {
+          "bone": "Bip01_L_Foot",
+          "byteOffset": 430936,
+          "byteLength": 88,
+          "sampleCount": 11
+        },
+        {
+          "bone": "Bip01_L_Toe0",
+          "byteOffset": 431024,
+          "byteLength": 88,
+          "sampleCount": 11
+        },
+        {
+          "bone": "Bip01_R_Thigh",
+          "byteOffset": 431112,
+          "byteLength": 88,
+          "sampleCount": 11
+        },
+        {
+          "bone": "Bip01_R_Calf",
+          "byteOffset": 431200,
+          "byteLength": 88,
+          "sampleCount": 11
+        },
+        {
+          "bone": "Bip01_R_Foot",
+          "byteOffset": 431288,
+          "byteLength": 88,
+          "sampleCount": 11
+        },
+        {
+          "bone": "Bip01_R_Toe0",
+          "byteOffset": 431376,
+          "byteLength": 88,
+          "sampleCount": 11
+        }
+      ]
+    },
+    "fStand": {
+      "duration": 15.5,
+      "tracks": [
+        {
+          "bone": "Bip01",
+          "byteOffset": 431464,
+          "byteLength": 1864,
+          "sampleCount": 233
+        },
+        {
+          "bone": "Bip01_Footsteps",
+          "byteOffset": 433328,
+          "byteLength": 1864,
+          "sampleCount": 233
+        },
+        {
+          "bone": "Bip01_Pelvis",
+          "byteOffset": 435192,
+          "byteLength": 1864,
+          "sampleCount": 233
+        },
+        {
+          "bone": "Bip01_Spine",
+          "byteOffset": 437056,
+          "byteLength": 1864,
+          "sampleCount": 233
+        },
+        {
+          "bone": "Bip01_Spine1",
+          "byteOffset": 438920,
+          "byteLength": 1864,
+          "sampleCount": 233
+        },
+        {
+          "bone": "Bip01_Spine2",
+          "byteOffset": 440784,
+          "byteLength": 1864,
+          "sampleCount": 233
+        },
+        {
+          "bone": "Bip01_Neck",
+          "byteOffset": 442648,
+          "byteLength": 1864,
+          "sampleCount": 233
+        },
+        {
+          "bone": "Bip01_Head",
+          "byteOffset": 444512,
+          "byteLength": 1864,
+          "sampleCount": 233
+        },
+        {
+          "bone": "Bip01_REye",
+          "byteOffset": 446376,
+          "byteLength": 1864,
+          "sampleCount": 233
+        },
+        {
+          "bone": "Bip01_LEye",
+          "byteOffset": 448240,
+          "byteLength": 1864,
+          "sampleCount": 233
+        },
+        {
+          "bone": "Bip01_MJaw",
+          "byteOffset": 450104,
+          "byteLength": 1864,
+          "sampleCount": 233
+        },
+        {
+          "bone": "Bip01_MBottomLip",
+          "byteOffset": 451968,
+          "byteLength": 1864,
+          "sampleCount": 233
+        },
+        {
+          "bone": "Bip01_LMouthBottom",
+          "byteOffset": 453832,
+          "byteLength": 1864,
+          "sampleCount": 233
+        },
+        {
+          "bone": "Bip01_RMouthBottom",
+          "byteOffset": 455696,
+          "byteLength": 1864,
+          "sampleCount": 233
+        },
+        {
+          "bone": "Bip01_MUpperLip",
+          "byteOffset": 457560,
+          "byteLength": 1864,
+          "sampleCount": 233
+        },
+        {
+          "bone": "Bip01_RUpperlip",
+          "byteOffset": 459424,
+          "byteLength": 1864,
+          "sampleCount": 233
+        },
+        {
+          "bone": "Bip01_LUpperlip",
+          "byteOffset": 461288,
+          "byteLength": 1864,
+          "sampleCount": 233
+        },
+        {
+          "bone": "Bip01_L_Clavicle",
+          "byteOffset": 463152,
+          "byteLength": 1864,
+          "sampleCount": 233
+        },
+        {
+          "bone": "Bip01_L_UpperArm",
+          "byteOffset": 465016,
+          "byteLength": 1864,
+          "sampleCount": 233
+        },
+        {
+          "bone": "Bip01_L_Forearm",
+          "byteOffset": 466880,
+          "byteLength": 1864,
+          "sampleCount": 233
+        },
+        {
+          "bone": "Bip01_L_Hand",
+          "byteOffset": 468744,
+          "byteLength": 1864,
+          "sampleCount": 233
+        },
+        {
+          "bone": "Bip01_L_Finger0",
+          "byteOffset": 470608,
+          "byteLength": 1864,
+          "sampleCount": 233
+        },
+        {
+          "bone": "Bip01_L_Finger01",
+          "byteOffset": 472472,
+          "byteLength": 1864,
+          "sampleCount": 233
+        },
+        {
+          "bone": "Bip01_L_Finger02",
+          "byteOffset": 474336,
+          "byteLength": 1864,
+          "sampleCount": 233
+        },
+        {
+          "bone": "Bip01_L_Finger1",
+          "byteOffset": 476200,
+          "byteLength": 1864,
+          "sampleCount": 233
+        },
+        {
+          "bone": "Bip01_L_Finger11",
+          "byteOffset": 478064,
+          "byteLength": 1864,
+          "sampleCount": 233
+        },
+        {
+          "bone": "Bip01_L_Finger12",
+          "byteOffset": 479928,
+          "byteLength": 1864,
+          "sampleCount": 233
+        },
+        {
+          "bone": "Bip01_L_Finger2",
+          "byteOffset": 481792,
+          "byteLength": 1864,
+          "sampleCount": 233
+        },
+        {
+          "bone": "Bip01_L_Finger21",
+          "byteOffset": 483656,
+          "byteLength": 1864,
+          "sampleCount": 233
+        },
+        {
+          "bone": "Bip01_L_Finger22",
+          "byteOffset": 485520,
+          "byteLength": 1864,
+          "sampleCount": 233
+        },
+        {
+          "bone": "Bip01_L_Finger3",
+          "byteOffset": 487384,
+          "byteLength": 1864,
+          "sampleCount": 233
+        },
+        {
+          "bone": "Bip01_L_Finger31",
+          "byteOffset": 489248,
+          "byteLength": 1864,
+          "sampleCount": 233
+        },
+        {
+          "bone": "Bip01_L_Finger32",
+          "byteOffset": 491112,
+          "byteLength": 1864,
+          "sampleCount": 233
+        },
+        {
+          "bone": "Bip01_L_Finger4",
+          "byteOffset": 492976,
+          "byteLength": 1864,
+          "sampleCount": 233
+        },
+        {
+          "bone": "Bip01_L_Finger41",
+          "byteOffset": 494840,
+          "byteLength": 1864,
+          "sampleCount": 233
+        },
+        {
+          "bone": "Bip01_L_Finger42",
+          "byteOffset": 496704,
+          "byteLength": 1864,
+          "sampleCount": 233
+        },
+        {
+          "bone": "Bip01_R_Clavicle",
+          "byteOffset": 498568,
+          "byteLength": 1864,
+          "sampleCount": 233
+        },
+        {
+          "bone": "Bip01_R_UpperArm",
+          "byteOffset": 500432,
+          "byteLength": 1864,
+          "sampleCount": 233
+        },
+        {
+          "bone": "Bip01_R_Forearm",
+          "byteOffset": 502296,
+          "byteLength": 1864,
+          "sampleCount": 233
+        },
+        {
+          "bone": "Bip01_R_Hand",
+          "byteOffset": 504160,
+          "byteLength": 1864,
+          "sampleCount": 233
+        },
+        {
+          "bone": "Bip01_R_Finger0",
+          "byteOffset": 506024,
+          "byteLength": 1864,
+          "sampleCount": 233
+        },
+        {
+          "bone": "Bip01_R_Finger01",
+          "byteOffset": 507888,
+          "byteLength": 1864,
+          "sampleCount": 233
+        },
+        {
+          "bone": "Bip01_R_Finger02",
+          "byteOffset": 509752,
+          "byteLength": 1864,
+          "sampleCount": 233
+        },
+        {
+          "bone": "Bip01_R_Finger1",
+          "byteOffset": 511616,
+          "byteLength": 1864,
+          "sampleCount": 233
+        },
+        {
+          "bone": "Bip01_R_Finger11",
+          "byteOffset": 513480,
+          "byteLength": 1864,
+          "sampleCount": 233
+        },
+        {
+          "bone": "Bip01_R_Finger12",
+          "byteOffset": 515344,
+          "byteLength": 1864,
+          "sampleCount": 233
+        },
+        {
+          "bone": "Bip01_R_Finger2",
+          "byteOffset": 517208,
+          "byteLength": 1864,
+          "sampleCount": 233
+        },
+        {
+          "bone": "Bip01_R_Finger21",
+          "byteOffset": 519072,
+          "byteLength": 1864,
+          "sampleCount": 233
+        },
+        {
+          "bone": "Bip01_R_Finger22",
+          "byteOffset": 520936,
+          "byteLength": 1864,
+          "sampleCount": 233
+        },
+        {
+          "bone": "Bip01_R_Finger3",
+          "byteOffset": 522800,
+          "byteLength": 1864,
+          "sampleCount": 233
+        },
+        {
+          "bone": "Bip01_R_Finger31",
+          "byteOffset": 524664,
+          "byteLength": 1864,
+          "sampleCount": 233
+        },
+        {
+          "bone": "Bip01_R_Finger32",
+          "byteOffset": 526528,
+          "byteLength": 1864,
+          "sampleCount": 233
+        },
+        {
+          "bone": "Bip01_R_Finger4",
+          "byteOffset": 528392,
+          "byteLength": 1864,
+          "sampleCount": 233
+        },
+        {
+          "bone": "Bip01_R_Finger41",
+          "byteOffset": 530256,
+          "byteLength": 1864,
+          "sampleCount": 233
+        },
+        {
+          "bone": "Bip01_R_Finger42",
+          "byteOffset": 532120,
+          "byteLength": 1864,
+          "sampleCount": 233
+        },
+        {
+          "bone": "Bip01_L_Thigh",
+          "byteOffset": 533984,
+          "byteLength": 1864,
+          "sampleCount": 233
+        },
+        {
+          "bone": "Bip01_L_Calf",
+          "byteOffset": 535848,
+          "byteLength": 1864,
+          "sampleCount": 233
+        },
+        {
+          "bone": "Bip01_L_Foot",
+          "byteOffset": 537712,
+          "byteLength": 1864,
+          "sampleCount": 233
+        },
+        {
+          "bone": "Bip01_L_Toe0",
+          "byteOffset": 539576,
+          "byteLength": 1864,
+          "sampleCount": 233
+        },
+        {
+          "bone": "Bip01_R_Thigh",
+          "byteOffset": 541440,
+          "byteLength": 1864,
+          "sampleCount": 233
+        },
+        {
+          "bone": "Bip01_R_Calf",
+          "byteOffset": 543304,
+          "byteLength": 1864,
+          "sampleCount": 233
+        },
+        {
+          "bone": "Bip01_R_Foot",
+          "byteOffset": 545168,
+          "byteLength": 1864,
+          "sampleCount": 233
+        }
+      ]
+    },
+    "fLook around": {
+      "duration": 4.458333492279053,
+      "tracks": [
+        {
+          "bone": "Bip01",
+          "byteOffset": 547032,
+          "byteLength": 536,
+          "sampleCount": 67
+        },
+        {
+          "bone": "Bip01_Footsteps",
+          "byteOffset": 547568,
+          "byteLength": 536,
+          "sampleCount": 67
+        },
+        {
+          "bone": "Bip01_Pelvis",
+          "byteOffset": 548104,
+          "byteLength": 536,
+          "sampleCount": 67
+        },
+        {
+          "bone": "Bip01_Spine",
+          "byteOffset": 548640,
+          "byteLength": 536,
+          "sampleCount": 67
+        },
+        {
+          "bone": "Bip01_Spine1",
+          "byteOffset": 549176,
+          "byteLength": 536,
+          "sampleCount": 67
+        },
+        {
+          "bone": "Bip01_Spine2",
+          "byteOffset": 549712,
+          "byteLength": 536,
+          "sampleCount": 67
+        },
+        {
+          "bone": "Bip01_Neck",
+          "byteOffset": 550248,
+          "byteLength": 536,
+          "sampleCount": 67
+        },
+        {
+          "bone": "Bip01_Head",
+          "byteOffset": 550784,
+          "byteLength": 536,
+          "sampleCount": 67
+        },
+        {
+          "bone": "Bip01_REye",
+          "byteOffset": 551320,
+          "byteLength": 536,
+          "sampleCount": 67
+        },
+        {
+          "bone": "Bip01_LEye",
+          "byteOffset": 551856,
+          "byteLength": 536,
+          "sampleCount": 67
+        },
+        {
+          "bone": "Bip01_MJaw",
+          "byteOffset": 552392,
+          "byteLength": 536,
+          "sampleCount": 67
+        },
+        {
+          "bone": "Bip01_MBottomLip",
+          "byteOffset": 552928,
+          "byteLength": 536,
+          "sampleCount": 67
+        },
+        {
+          "bone": "Bip01_MTongue",
+          "byteOffset": 553464,
+          "byteLength": 536,
+          "sampleCount": 67
+        },
+        {
+          "bone": "Bip01_LMouthBottom",
+          "byteOffset": 554000,
+          "byteLength": 536,
+          "sampleCount": 67
+        },
+        {
+          "bone": "Bip01_RMouthBottom",
+          "byteOffset": 554536,
+          "byteLength": 536,
+          "sampleCount": 67
+        },
+        {
+          "bone": "Bip01_MUpperLip",
+          "byteOffset": 555072,
+          "byteLength": 536,
+          "sampleCount": 67
+        },
+        {
+          "bone": "Bip01_RUpperlip",
+          "byteOffset": 555608,
+          "byteLength": 536,
+          "sampleCount": 67
+        },
+        {
+          "bone": "Bip01_LUpperlip",
+          "byteOffset": 556144,
+          "byteLength": 536,
+          "sampleCount": 67
+        },
+        {
+          "bone": "Bip01_L_Clavicle",
+          "byteOffset": 556680,
+          "byteLength": 536,
+          "sampleCount": 67
+        },
+        {
+          "bone": "Bip01_L_UpperArm",
+          "byteOffset": 557216,
+          "byteLength": 536,
+          "sampleCount": 67
+        },
+        {
+          "bone": "Bip01_L_Forearm",
+          "byteOffset": 557752,
+          "byteLength": 536,
+          "sampleCount": 67
+        },
+        {
+          "bone": "Bip01_L_Hand",
+          "byteOffset": 558288,
+          "byteLength": 536,
+          "sampleCount": 67
+        },
+        {
+          "bone": "Bip01_L_Finger0",
+          "byteOffset": 558824,
+          "byteLength": 536,
+          "sampleCount": 67
+        },
+        {
+          "bone": "Bip01_L_Finger01",
+          "byteOffset": 559360,
+          "byteLength": 536,
+          "sampleCount": 67
+        },
+        {
+          "bone": "Bip01_L_Finger02",
+          "byteOffset": 559896,
+          "byteLength": 536,
+          "sampleCount": 67
+        },
+        {
+          "bone": "Bip01_L_Finger1",
+          "byteOffset": 560432,
+          "byteLength": 536,
+          "sampleCount": 67
+        },
+        {
+          "bone": "Bip01_L_Finger11",
+          "byteOffset": 560968,
+          "byteLength": 536,
+          "sampleCount": 67
+        },
+        {
+          "bone": "Bip01_L_Finger12",
+          "byteOffset": 561504,
+          "byteLength": 536,
+          "sampleCount": 67
+        },
+        {
+          "bone": "Bip01_L_Finger2",
+          "byteOffset": 562040,
+          "byteLength": 536,
+          "sampleCount": 67
+        },
+        {
+          "bone": "Bip01_L_Finger21",
+          "byteOffset": 562576,
+          "byteLength": 536,
+          "sampleCount": 67
+        },
+        {
+          "bone": "Bip01_L_Finger22",
+          "byteOffset": 563112,
+          "byteLength": 536,
+          "sampleCount": 67
+        },
+        {
+          "bone": "Bip01_L_Finger3",
+          "byteOffset": 563648,
+          "byteLength": 536,
+          "sampleCount": 67
+        },
+        {
+          "bone": "Bip01_L_Finger31",
+          "byteOffset": 564184,
+          "byteLength": 536,
+          "sampleCount": 67
+        },
+        {
+          "bone": "Bip01_L_Finger32",
+          "byteOffset": 564720,
+          "byteLength": 536,
+          "sampleCount": 67
+        },
+        {
+          "bone": "Bip01_L_Finger4",
+          "byteOffset": 565256,
+          "byteLength": 536,
+          "sampleCount": 67
+        },
+        {
+          "bone": "Bip01_L_Finger41",
+          "byteOffset": 565792,
+          "byteLength": 536,
+          "sampleCount": 67
+        },
+        {
+          "bone": "Bip01_L_Finger42",
+          "byteOffset": 566328,
+          "byteLength": 536,
+          "sampleCount": 67
+        },
+        {
+          "bone": "Bip01_R_Clavicle",
+          "byteOffset": 566864,
+          "byteLength": 536,
+          "sampleCount": 67
+        },
+        {
+          "bone": "Bip01_R_UpperArm",
+          "byteOffset": 567400,
+          "byteLength": 536,
+          "sampleCount": 67
+        },
+        {
+          "bone": "Bip01_R_Forearm",
+          "byteOffset": 567936,
+          "byteLength": 536,
+          "sampleCount": 67
+        },
+        {
+          "bone": "Bip01_R_Hand",
+          "byteOffset": 568472,
+          "byteLength": 536,
+          "sampleCount": 67
+        },
+        {
+          "bone": "Bip01_R_Finger0",
+          "byteOffset": 569008,
+          "byteLength": 536,
+          "sampleCount": 67
+        },
+        {
+          "bone": "Bip01_R_Finger01",
+          "byteOffset": 569544,
+          "byteLength": 536,
+          "sampleCount": 67
+        },
+        {
+          "bone": "Bip01_R_Finger1",
+          "byteOffset": 570080,
+          "byteLength": 536,
+          "sampleCount": 67
+        },
+        {
+          "bone": "Bip01_R_Finger11",
+          "byteOffset": 570616,
+          "byteLength": 536,
+          "sampleCount": 67
+        },
+        {
+          "bone": "Bip01_R_Finger12",
+          "byteOffset": 571152,
+          "byteLength": 536,
+          "sampleCount": 67
+        },
+        {
+          "bone": "Bip01_R_Finger2",
+          "byteOffset": 571688,
+          "byteLength": 536,
+          "sampleCount": 67
+        },
+        {
+          "bone": "Bip01_R_Finger21",
+          "byteOffset": 572224,
+          "byteLength": 536,
+          "sampleCount": 67
+        },
+        {
+          "bone": "Bip01_R_Finger22",
+          "byteOffset": 572760,
+          "byteLength": 536,
+          "sampleCount": 67
+        },
+        {
+          "bone": "Bip01_R_Finger3",
+          "byteOffset": 573296,
+          "byteLength": 536,
+          "sampleCount": 67
+        },
+        {
+          "bone": "Bip01_R_Finger31",
+          "byteOffset": 573832,
+          "byteLength": 536,
+          "sampleCount": 67
+        },
+        {
+          "bone": "Bip01_R_Finger32",
+          "byteOffset": 574368,
+          "byteLength": 536,
+          "sampleCount": 67
+        },
+        {
+          "bone": "Bip01_R_Finger4",
+          "byteOffset": 574904,
+          "byteLength": 536,
+          "sampleCount": 67
+        },
+        {
+          "bone": "Bip01_R_Finger41",
+          "byteOffset": 575440,
+          "byteLength": 536,
+          "sampleCount": 67
+        },
+        {
+          "bone": "Bip01_R_Finger42",
+          "byteOffset": 575976,
+          "byteLength": 536,
+          "sampleCount": 67
+        },
+        {
+          "bone": "Bip01_L_Thigh",
+          "byteOffset": 576512,
+          "byteLength": 536,
+          "sampleCount": 67
+        },
+        {
+          "bone": "Bip01_L_Calf",
+          "byteOffset": 577048,
+          "byteLength": 536,
+          "sampleCount": 67
+        },
+        {
+          "bone": "Bip01_L_Foot",
+          "byteOffset": 577584,
+          "byteLength": 536,
+          "sampleCount": 67
+        },
+        {
+          "bone": "Bip01_L_Toe0",
+          "byteOffset": 578120,
+          "byteLength": 536,
+          "sampleCount": 67
+        },
+        {
+          "bone": "Bip01_R_Thigh",
+          "byteOffset": 578656,
+          "byteLength": 536,
+          "sampleCount": 67
+        },
+        {
+          "bone": "Bip01_R_Calf",
+          "byteOffset": 579192,
+          "byteLength": 536,
+          "sampleCount": 67
+        },
+        {
+          "bone": "Bip01_R_Foot",
+          "byteOffset": 579728,
+          "byteLength": 536,
+          "sampleCount": 67
+        }
+      ]
+    },
+    "fWave": {
+      "duration": 5.5,
+      "tracks": [
+        {
+          "bone": "Bip01",
+          "byteOffset": 580264,
+          "byteLength": 664,
+          "sampleCount": 83
+        },
+        {
+          "bone": "Bip01_Footsteps",
+          "byteOffset": 580928,
+          "byteLength": 664,
+          "sampleCount": 83
+        },
+        {
+          "bone": "Bip01_Pelvis",
+          "byteOffset": 581592,
+          "byteLength": 664,
+          "sampleCount": 83
+        },
+        {
+          "bone": "Bip01_Spine",
+          "byteOffset": 582256,
+          "byteLength": 664,
+          "sampleCount": 83
+        },
+        {
+          "bone": "Bip01_Spine1",
+          "byteOffset": 582920,
+          "byteLength": 664,
+          "sampleCount": 83
+        },
+        {
+          "bone": "Bip01_Spine2",
+          "byteOffset": 583584,
+          "byteLength": 664,
+          "sampleCount": 83
+        },
+        {
+          "bone": "Bip01_Neck",
+          "byteOffset": 584248,
+          "byteLength": 664,
+          "sampleCount": 83
+        },
+        {
+          "bone": "Bip01_Head",
+          "byteOffset": 584912,
+          "byteLength": 664,
+          "sampleCount": 83
+        },
+        {
+          "bone": "Bip01_REye",
+          "byteOffset": 585576,
+          "byteLength": 664,
+          "sampleCount": 83
+        },
+        {
+          "bone": "Bip01_LEye",
+          "byteOffset": 586240,
+          "byteLength": 664,
+          "sampleCount": 83
+        },
+        {
+          "bone": "Bip01_MJaw",
+          "byteOffset": 586904,
+          "byteLength": 664,
+          "sampleCount": 83
+        },
+        {
+          "bone": "Bip01_MTongue",
+          "byteOffset": 587568,
+          "byteLength": 664,
+          "sampleCount": 83
+        },
+        {
+          "bone": "Bip01_LMouthBottom",
+          "byteOffset": 588232,
+          "byteLength": 664,
+          "sampleCount": 83
+        },
+        {
+          "bone": "Bip01_RMouthBottom",
+          "byteOffset": 588896,
+          "byteLength": 664,
+          "sampleCount": 83
+        },
+        {
+          "bone": "Bip01_RUpperlip",
+          "byteOffset": 589560,
+          "byteLength": 664,
+          "sampleCount": 83
+        },
+        {
+          "bone": "Bip01_LUpperlip",
+          "byteOffset": 590224,
+          "byteLength": 664,
+          "sampleCount": 83
+        },
+        {
+          "bone": "Bip01_L_Clavicle",
+          "byteOffset": 590888,
+          "byteLength": 664,
+          "sampleCount": 83
+        },
+        {
+          "bone": "Bip01_L_UpperArm",
+          "byteOffset": 591552,
+          "byteLength": 664,
+          "sampleCount": 83
+        },
+        {
+          "bone": "Bip01_L_Forearm",
+          "byteOffset": 592216,
+          "byteLength": 664,
+          "sampleCount": 83
+        },
+        {
+          "bone": "Bip01_L_Hand",
+          "byteOffset": 592880,
+          "byteLength": 664,
+          "sampleCount": 83
+        },
+        {
+          "bone": "Bip01_R_Clavicle",
+          "byteOffset": 593544,
+          "byteLength": 664,
+          "sampleCount": 83
+        },
+        {
+          "bone": "Bip01_R_UpperArm",
+          "byteOffset": 594208,
+          "byteLength": 664,
+          "sampleCount": 83
+        },
+        {
+          "bone": "Bip01_R_Forearm",
+          "byteOffset": 594872,
+          "byteLength": 664,
+          "sampleCount": 83
+        },
+        {
+          "bone": "Bip01_R_Hand",
+          "byteOffset": 595536,
+          "byteLength": 664,
+          "sampleCount": 83
+        },
+        {
+          "bone": "Bip01_R_Finger0",
+          "byteOffset": 596200,
+          "byteLength": 664,
+          "sampleCount": 83
+        },
+        {
+          "bone": "Bip01_R_Finger01",
+          "byteOffset": 596864,
+          "byteLength": 664,
+          "sampleCount": 83
+        },
+        {
+          "bone": "Bip01_R_Finger02",
+          "byteOffset": 597528,
+          "byteLength": 664,
+          "sampleCount": 83
+        },
+        {
+          "bone": "Bip01_R_Finger1",
+          "byteOffset": 598192,
+          "byteLength": 664,
+          "sampleCount": 83
+        },
+        {
+          "bone": "Bip01_R_Finger11",
+          "byteOffset": 598856,
+          "byteLength": 664,
+          "sampleCount": 83
+        },
+        {
+          "bone": "Bip01_R_Finger12",
+          "byteOffset": 599520,
+          "byteLength": 664,
+          "sampleCount": 83
+        },
+        {
+          "bone": "Bip01_R_Finger2",
+          "byteOffset": 600184,
+          "byteLength": 664,
+          "sampleCount": 83
+        },
+        {
+          "bone": "Bip01_R_Finger21",
+          "byteOffset": 600848,
+          "byteLength": 664,
+          "sampleCount": 83
+        },
+        {
+          "bone": "Bip01_R_Finger22",
+          "byteOffset": 601512,
+          "byteLength": 664,
+          "sampleCount": 83
+        },
+        {
+          "bone": "Bip01_R_Finger3",
+          "byteOffset": 602176,
+          "byteLength": 664,
+          "sampleCount": 83
+        },
+        {
+          "bone": "Bip01_R_Finger31",
+          "byteOffset": 602840,
+          "byteLength": 664,
+          "sampleCount": 83
+        },
+        {
+          "bone": "Bip01_R_Finger32",
+          "byteOffset": 603504,
+          "byteLength": 664,
+          "sampleCount": 83
+        },
+        {
+          "bone": "Bip01_R_Finger4",
+          "byteOffset": 604168,
+          "byteLength": 664,
+          "sampleCount": 83
+        },
+        {
+          "bone": "Bip01_R_Finger41",
+          "byteOffset": 604832,
+          "byteLength": 664,
+          "sampleCount": 83
+        },
+        {
+          "bone": "Bip01_R_Finger42",
+          "byteOffset": 605496,
+          "byteLength": 664,
+          "sampleCount": 83
+        },
+        {
+          "bone": "Bip01_L_Thigh",
+          "byteOffset": 606160,
+          "byteLength": 664,
+          "sampleCount": 83
+        },
+        {
+          "bone": "Bip01_L_Calf",
+          "byteOffset": 606824,
+          "byteLength": 664,
+          "sampleCount": 83
+        },
+        {
+          "bone": "Bip01_L_Foot",
+          "byteOffset": 607488,
+          "byteLength": 664,
+          "sampleCount": 83
+        },
+        {
+          "bone": "Bip01_R_Thigh",
+          "byteOffset": 608152,
+          "byteLength": 664,
+          "sampleCount": 83
+        },
+        {
+          "bone": "Bip01_R_Calf",
+          "byteOffset": 608816,
+          "byteLength": 664,
+          "sampleCount": 83
+        },
+        {
+          "bone": "Bip01_R_Foot",
+          "byteOffset": 609480,
+          "byteLength": 664,
+          "sampleCount": 83
+        },
+        {
+          "bone": "Bip01_R_Toe0",
+          "byteOffset": 610144,
+          "byteLength": 664,
+          "sampleCount": 83
+        }
+      ]
+    },
+    "fCheer": {
+      "duration": 15.291666984558105,
+      "tracks": [
+        {
+          "bone": "Bip01",
+          "byteOffset": 610808,
+          "byteLength": 1840,
+          "sampleCount": 230
+        },
+        {
+          "bone": "Bip01_Footsteps",
+          "byteOffset": 612648,
+          "byteLength": 1840,
+          "sampleCount": 230
+        },
+        {
+          "bone": "Bip01_Pelvis",
+          "byteOffset": 614488,
+          "byteLength": 1840,
+          "sampleCount": 230
+        },
+        {
+          "bone": "Bip01_Spine",
+          "byteOffset": 616328,
+          "byteLength": 1840,
+          "sampleCount": 230
+        },
+        {
+          "bone": "Bip01_Spine1",
+          "byteOffset": 618168,
+          "byteLength": 1840,
+          "sampleCount": 230
+        },
+        {
+          "bone": "Bip01_Spine2",
+          "byteOffset": 620008,
+          "byteLength": 1840,
+          "sampleCount": 230
+        },
+        {
+          "bone": "Bip01_Neck",
+          "byteOffset": 621848,
+          "byteLength": 1840,
+          "sampleCount": 230
+        },
+        {
+          "bone": "Bip01_Head",
+          "byteOffset": 623688,
+          "byteLength": 1840,
+          "sampleCount": 230
+        },
+        {
+          "bone": "Bip01_REye",
+          "byteOffset": 625528,
+          "byteLength": 1840,
+          "sampleCount": 230
+        },
+        {
+          "bone": "Bip01_LEye",
+          "byteOffset": 627368,
+          "byteLength": 1840,
+          "sampleCount": 230
+        },
+        {
+          "bone": "Bip01_MJaw",
+          "byteOffset": 629208,
+          "byteLength": 1840,
+          "sampleCount": 230
+        },
+        {
+          "bone": "Bip01_MBottomLip",
+          "byteOffset": 631048,
+          "byteLength": 1840,
+          "sampleCount": 230
+        },
+        {
+          "bone": "Bip01_MTongue",
+          "byteOffset": 632888,
+          "byteLength": 1840,
+          "sampleCount": 230
+        },
+        {
+          "bone": "Bip01_LMouthBottom",
+          "byteOffset": 634728,
+          "byteLength": 1840,
+          "sampleCount": 230
+        },
+        {
+          "bone": "Bip01_RMouthBottom",
+          "byteOffset": 636568,
+          "byteLength": 1840,
+          "sampleCount": 230
+        },
+        {
+          "bone": "Bip01_MUpperLip",
+          "byteOffset": 638408,
+          "byteLength": 1840,
+          "sampleCount": 230
+        },
+        {
+          "bone": "Bip01_RUpperlip",
+          "byteOffset": 640248,
+          "byteLength": 1840,
+          "sampleCount": 230
+        },
+        {
+          "bone": "Bip01_LUpperlip",
+          "byteOffset": 642088,
+          "byteLength": 1840,
+          "sampleCount": 230
+        },
+        {
+          "bone": "Bip01_RMouthCorner",
+          "byteOffset": 643928,
+          "byteLength": 1840,
+          "sampleCount": 230
+        },
+        {
+          "bone": "Bip01_LMouthCorner",
+          "byteOffset": 645768,
+          "byteLength": 1840,
+          "sampleCount": 230
+        },
+        {
+          "bone": "Bip01_L_Clavicle",
+          "byteOffset": 647608,
+          "byteLength": 1840,
+          "sampleCount": 230
+        },
+        {
+          "bone": "Bip01_L_UpperArm",
+          "byteOffset": 649448,
+          "byteLength": 1840,
+          "sampleCount": 230
+        },
+        {
+          "bone": "Bip01_L_Forearm",
+          "byteOffset": 651288,
+          "byteLength": 1840,
+          "sampleCount": 230
+        },
+        {
+          "bone": "Bip01_L_Hand",
+          "byteOffset": 653128,
+          "byteLength": 1840,
+          "sampleCount": 230
+        },
+        {
+          "bone": "Bip01_L_Finger0",
+          "byteOffset": 654968,
+          "byteLength": 1840,
+          "sampleCount": 230
+        },
+        {
+          "bone": "Bip01_L_Finger01",
+          "byteOffset": 656808,
+          "byteLength": 1840,
+          "sampleCount": 230
+        },
+        {
+          "bone": "Bip01_L_Finger02",
+          "byteOffset": 658648,
+          "byteLength": 1840,
+          "sampleCount": 230
+        },
+        {
+          "bone": "Bip01_L_Finger1",
+          "byteOffset": 660488,
+          "byteLength": 1840,
+          "sampleCount": 230
+        },
+        {
+          "bone": "Bip01_L_Finger11",
+          "byteOffset": 662328,
+          "byteLength": 1840,
+          "sampleCount": 230
+        },
+        {
+          "bone": "Bip01_L_Finger12",
+          "byteOffset": 664168,
+          "byteLength": 1840,
+          "sampleCount": 230
+        },
+        {
+          "bone": "Bip01_L_Finger2",
+          "byteOffset": 666008,
+          "byteLength": 1840,
+          "sampleCount": 230
+        },
+        {
+          "bone": "Bip01_L_Finger21",
+          "byteOffset": 667848,
+          "byteLength": 1840,
+          "sampleCount": 230
+        },
+        {
+          "bone": "Bip01_L_Finger22",
+          "byteOffset": 669688,
+          "byteLength": 1840,
+          "sampleCount": 230
+        },
+        {
+          "bone": "Bip01_L_Finger3",
+          "byteOffset": 671528,
+          "byteLength": 1840,
+          "sampleCount": 230
+        },
+        {
+          "bone": "Bip01_L_Finger31",
+          "byteOffset": 673368,
+          "byteLength": 1840,
+          "sampleCount": 230
+        },
+        {
+          "bone": "Bip01_L_Finger32",
+          "byteOffset": 675208,
+          "byteLength": 1840,
+          "sampleCount": 230
+        },
+        {
+          "bone": "Bip01_L_Finger4",
+          "byteOffset": 677048,
+          "byteLength": 1840,
+          "sampleCount": 230
+        },
+        {
+          "bone": "Bip01_L_Finger41",
+          "byteOffset": 678888,
+          "byteLength": 1840,
+          "sampleCount": 230
+        },
+        {
+          "bone": "Bip01_L_Finger42",
+          "byteOffset": 680728,
+          "byteLength": 1840,
+          "sampleCount": 230
+        },
+        {
+          "bone": "Bip01_R_Clavicle",
+          "byteOffset": 682568,
+          "byteLength": 1840,
+          "sampleCount": 230
+        },
+        {
+          "bone": "Bip01_R_UpperArm",
+          "byteOffset": 684408,
+          "byteLength": 1840,
+          "sampleCount": 230
+        },
+        {
+          "bone": "Bip01_R_Forearm",
+          "byteOffset": 686248,
+          "byteLength": 1840,
+          "sampleCount": 230
+        },
+        {
+          "bone": "Bip01_R_Hand",
+          "byteOffset": 688088,
+          "byteLength": 1840,
+          "sampleCount": 230
+        },
+        {
+          "bone": "Bip01_R_Finger0",
+          "byteOffset": 689928,
+          "byteLength": 1840,
+          "sampleCount": 230
+        },
+        {
+          "bone": "Bip01_R_Finger01",
+          "byteOffset": 691768,
+          "byteLength": 1840,
+          "sampleCount": 230
+        },
+        {
+          "bone": "Bip01_R_Finger02",
+          "byteOffset": 693608,
+          "byteLength": 1840,
+          "sampleCount": 230
+        },
+        {
+          "bone": "Bip01_R_Finger1",
+          "byteOffset": 695448,
+          "byteLength": 1840,
+          "sampleCount": 230
+        },
+        {
+          "bone": "Bip01_R_Finger11",
+          "byteOffset": 697288,
+          "byteLength": 1840,
+          "sampleCount": 230
+        },
+        {
+          "bone": "Bip01_R_Finger12",
+          "byteOffset": 699128,
+          "byteLength": 1840,
+          "sampleCount": 230
+        },
+        {
+          "bone": "Bip01_R_Finger2",
+          "byteOffset": 700968,
+          "byteLength": 1840,
+          "sampleCount": 230
+        },
+        {
+          "bone": "Bip01_R_Finger21",
+          "byteOffset": 702808,
+          "byteLength": 1840,
+          "sampleCount": 230
+        },
+        {
+          "bone": "Bip01_R_Finger22",
+          "byteOffset": 704648,
+          "byteLength": 1840,
+          "sampleCount": 230
+        },
+        {
+          "bone": "Bip01_R_Finger3",
+          "byteOffset": 706488,
+          "byteLength": 1840,
+          "sampleCount": 230
+        },
+        {
+          "bone": "Bip01_R_Finger31",
+          "byteOffset": 708328,
+          "byteLength": 1840,
+          "sampleCount": 230
+        },
+        {
+          "bone": "Bip01_R_Finger32",
+          "byteOffset": 710168,
+          "byteLength": 1840,
+          "sampleCount": 230
+        },
+        {
+          "bone": "Bip01_R_Finger4",
+          "byteOffset": 712008,
+          "byteLength": 1840,
+          "sampleCount": 230
+        },
+        {
+          "bone": "Bip01_R_Finger41",
+          "byteOffset": 713848,
+          "byteLength": 1840,
+          "sampleCount": 230
+        },
+        {
+          "bone": "Bip01_R_Finger42",
+          "byteOffset": 715688,
+          "byteLength": 1840,
+          "sampleCount": 230
+        },
+        {
+          "bone": "Bip01_L_Thigh",
+          "byteOffset": 717528,
+          "byteLength": 1840,
+          "sampleCount": 230
+        },
+        {
+          "bone": "Bip01_L_Calf",
+          "byteOffset": 719368,
+          "byteLength": 1840,
+          "sampleCount": 230
+        },
+        {
+          "bone": "Bip01_L_Foot",
+          "byteOffset": 721208,
+          "byteLength": 1840,
+          "sampleCount": 230
+        },
+        {
+          "bone": "Bip01_R_Thigh",
+          "byteOffset": 723048,
+          "byteLength": 1840,
+          "sampleCount": 230
+        },
+        {
+          "bone": "Bip01_R_Calf",
+          "byteOffset": 724888,
+          "byteLength": 1840,
+          "sampleCount": 230
+        },
+        {
+          "bone": "Bip01_R_Foot",
+          "byteOffset": 726728,
+          "byteLength": 1840,
+          "sampleCount": 230
+        }
+      ]
+    },
+    "fClap": {
+      "duration": 15.916666984558105,
+      "tracks": [
+        {
+          "bone": "Bip01",
+          "byteOffset": 728568,
+          "byteLength": 1912,
+          "sampleCount": 239
+        },
+        {
+          "bone": "Bip01_Footsteps",
+          "byteOffset": 730480,
+          "byteLength": 1912,
+          "sampleCount": 239
+        },
+        {
+          "bone": "Bip01_Pelvis",
+          "byteOffset": 732392,
+          "byteLength": 1912,
+          "sampleCount": 239
+        },
+        {
+          "bone": "Bip01_Spine",
+          "byteOffset": 734304,
+          "byteLength": 1912,
+          "sampleCount": 239
+        },
+        {
+          "bone": "Bip01_Spine1",
+          "byteOffset": 736216,
+          "byteLength": 1912,
+          "sampleCount": 239
+        },
+        {
+          "bone": "Bip01_Spine2",
+          "byteOffset": 738128,
+          "byteLength": 1912,
+          "sampleCount": 239
+        },
+        {
+          "bone": "Bip01_Neck",
+          "byteOffset": 740040,
+          "byteLength": 1912,
+          "sampleCount": 239
+        },
+        {
+          "bone": "Bip01_Head",
+          "byteOffset": 741952,
+          "byteLength": 1912,
+          "sampleCount": 239
+        },
+        {
+          "bone": "Bip01_REye",
+          "byteOffset": 743864,
+          "byteLength": 1912,
+          "sampleCount": 239
+        },
+        {
+          "bone": "Bip01_LEye",
+          "byteOffset": 745776,
+          "byteLength": 1912,
+          "sampleCount": 239
+        },
+        {
+          "bone": "Bip01_MJaw",
+          "byteOffset": 747688,
+          "byteLength": 1912,
+          "sampleCount": 239
+        },
+        {
+          "bone": "Bip01_MBottomLip",
+          "byteOffset": 749600,
+          "byteLength": 1912,
+          "sampleCount": 239
+        },
+        {
+          "bone": "Bip01_MTongue",
+          "byteOffset": 751512,
+          "byteLength": 1912,
+          "sampleCount": 239
+        },
+        {
+          "bone": "Bip01_LMouthBottom",
+          "byteOffset": 753424,
+          "byteLength": 1912,
+          "sampleCount": 239
+        },
+        {
+          "bone": "Bip01_RMouthBottom",
+          "byteOffset": 755336,
+          "byteLength": 1912,
+          "sampleCount": 239
+        },
+        {
+          "bone": "Bip01_MUpperLip",
+          "byteOffset": 757248,
+          "byteLength": 1912,
+          "sampleCount": 239
+        },
+        {
+          "bone": "Bip01_RUpperlip",
+          "byteOffset": 759160,
+          "byteLength": 1912,
+          "sampleCount": 239
+        },
+        {
+          "bone": "Bip01_LUpperlip",
+          "byteOffset": 761072,
+          "byteLength": 1912,
+          "sampleCount": 239
+        },
+        {
+          "bone": "Bip01_L_Clavicle",
+          "byteOffset": 762984,
+          "byteLength": 1912,
+          "sampleCount": 239
+        },
+        {
+          "bone": "Bip01_L_UpperArm",
+          "byteOffset": 764896,
+          "byteLength": 1912,
+          "sampleCount": 239
+        },
+        {
+          "bone": "Bip01_L_Forearm",
+          "byteOffset": 766808,
+          "byteLength": 1912,
+          "sampleCount": 239
+        },
+        {
+          "bone": "Bip01_L_Hand",
+          "byteOffset": 768720,
+          "byteLength": 1912,
+          "sampleCount": 239
+        },
+        {
+          "bone": "Bip01_L_Finger0",
+          "byteOffset": 770632,
+          "byteLength": 1912,
+          "sampleCount": 239
+        },
+        {
+          "bone": "Bip01_L_Finger01",
+          "byteOffset": 772544,
+          "byteLength": 1912,
+          "sampleCount": 239
+        },
+        {
+          "bone": "Bip01_L_Finger02",
+          "byteOffset": 774456,
+          "byteLength": 1912,
+          "sampleCount": 239
+        },
+        {
+          "bone": "Bip01_L_Finger1",
+          "byteOffset": 776368,
+          "byteLength": 1912,
+          "sampleCount": 239
+        },
+        {
+          "bone": "Bip01_L_Finger11",
+          "byteOffset": 778280,
+          "byteLength": 1912,
+          "sampleCount": 239
+        },
+        {
+          "bone": "Bip01_L_Finger12",
+          "byteOffset": 780192,
+          "byteLength": 1912,
+          "sampleCount": 239
+        },
+        {
+          "bone": "Bip01_L_Finger2",
+          "byteOffset": 782104,
+          "byteLength": 1912,
+          "sampleCount": 239
+        },
+        {
+          "bone": "Bip01_L_Finger21",
+          "byteOffset": 784016,
+          "byteLength": 1912,
+          "sampleCount": 239
+        },
+        {
+          "bone": "Bip01_L_Finger22",
+          "byteOffset": 785928,
+          "byteLength": 1912,
+          "sampleCount": 239
+        },
+        {
+          "bone": "Bip01_L_Finger3",
+          "byteOffset": 787840,
+          "byteLength": 1912,
+          "sampleCount": 239
+        },
+        {
+          "bone": "Bip01_L_Finger31",
+          "byteOffset": 789752,
+          "byteLength": 1912,
+          "sampleCount": 239
+        },
+        {
+          "bone": "Bip01_L_Finger32",
+          "byteOffset": 791664,
+          "byteLength": 1912,
+          "sampleCount": 239
+        },
+        {
+          "bone": "Bip01_L_Finger4",
+          "byteOffset": 793576,
+          "byteLength": 1912,
+          "sampleCount": 239
+        },
+        {
+          "bone": "Bip01_L_Finger41",
+          "byteOffset": 795488,
+          "byteLength": 1912,
+          "sampleCount": 239
+        },
+        {
+          "bone": "Bip01_L_Finger42",
+          "byteOffset": 797400,
+          "byteLength": 1912,
+          "sampleCount": 239
+        },
+        {
+          "bone": "Bip01_R_Clavicle",
+          "byteOffset": 799312,
+          "byteLength": 1912,
+          "sampleCount": 239
+        },
+        {
+          "bone": "Bip01_R_UpperArm",
+          "byteOffset": 801224,
+          "byteLength": 1912,
+          "sampleCount": 239
+        },
+        {
+          "bone": "Bip01_R_Forearm",
+          "byteOffset": 803136,
+          "byteLength": 1912,
+          "sampleCount": 239
+        },
+        {
+          "bone": "Bip01_R_Hand",
+          "byteOffset": 805048,
+          "byteLength": 1912,
+          "sampleCount": 239
+        },
+        {
+          "bone": "Bip01_R_Finger0",
+          "byteOffset": 806960,
+          "byteLength": 1912,
+          "sampleCount": 239
+        },
+        {
+          "bone": "Bip01_R_Finger01",
+          "byteOffset": 808872,
+          "byteLength": 1912,
+          "sampleCount": 239
+        },
+        {
+          "bone": "Bip01_R_Finger02",
+          "byteOffset": 810784,
+          "byteLength": 1912,
+          "sampleCount": 239
+        },
+        {
+          "bone": "Bip01_R_Finger1",
+          "byteOffset": 812696,
+          "byteLength": 1912,
+          "sampleCount": 239
+        },
+        {
+          "bone": "Bip01_R_Finger11",
+          "byteOffset": 814608,
+          "byteLength": 1912,
+          "sampleCount": 239
+        },
+        {
+          "bone": "Bip01_R_Finger12",
+          "byteOffset": 816520,
+          "byteLength": 1912,
+          "sampleCount": 239
+        },
+        {
+          "bone": "Bip01_R_Finger2",
+          "byteOffset": 818432,
+          "byteLength": 1912,
+          "sampleCount": 239
+        },
+        {
+          "bone": "Bip01_R_Finger21",
+          "byteOffset": 820344,
+          "byteLength": 1912,
+          "sampleCount": 239
+        },
+        {
+          "bone": "Bip01_R_Finger22",
+          "byteOffset": 822256,
+          "byteLength": 1912,
+          "sampleCount": 239
+        },
+        {
+          "bone": "Bip01_R_Finger3",
+          "byteOffset": 824168,
+          "byteLength": 1912,
+          "sampleCount": 239
+        },
+        {
+          "bone": "Bip01_R_Finger31",
+          "byteOffset": 826080,
+          "byteLength": 1912,
+          "sampleCount": 239
+        },
+        {
+          "bone": "Bip01_R_Finger32",
+          "byteOffset": 827992,
+          "byteLength": 1912,
+          "sampleCount": 239
+        },
+        {
+          "bone": "Bip01_R_Finger4",
+          "byteOffset": 829904,
+          "byteLength": 1912,
+          "sampleCount": 239
+        },
+        {
+          "bone": "Bip01_R_Finger41",
+          "byteOffset": 831816,
+          "byteLength": 1912,
+          "sampleCount": 239
+        },
+        {
+          "bone": "Bip01_R_Finger42",
+          "byteOffset": 833728,
+          "byteLength": 1912,
+          "sampleCount": 239
+        },
+        {
+          "bone": "Bip01_L_Thigh",
+          "byteOffset": 835640,
+          "byteLength": 1912,
+          "sampleCount": 239
+        },
+        {
+          "bone": "Bip01_L_Calf",
+          "byteOffset": 837552,
+          "byteLength": 1912,
+          "sampleCount": 239
+        },
+        {
+          "bone": "Bip01_L_Foot",
+          "byteOffset": 839464,
+          "byteLength": 1912,
+          "sampleCount": 239
+        },
+        {
+          "bone": "Bip01_L_Toe0",
+          "byteOffset": 841376,
+          "byteLength": 1912,
+          "sampleCount": 239
+        },
+        {
+          "bone": "Bip01_R_Thigh",
+          "byteOffset": 843288,
+          "byteLength": 1912,
+          "sampleCount": 239
+        },
+        {
+          "bone": "Bip01_R_Calf",
+          "byteOffset": 845200,
+          "byteLength": 1912,
+          "sampleCount": 239
+        },
+        {
+          "bone": "Bip01_R_Foot",
+          "byteOffset": 847112,
+          "byteLength": 1912,
+          "sampleCount": 239
+        }
+      ]
+    }
+  }
+}

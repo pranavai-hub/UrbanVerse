@@ -14,22 +14,37 @@ import {
   UpperGarmentStyle,
 } from './humanoidGeometry';
 import { STAGE3_CROSSFADE_SEC, STAGE3_LOCOMOTION_SPEEDS } from './humanoidAnimations';
+import {
+  HERO_FEMALE_MODEL,
+  HERO_MALE_MODEL,
+  ROCKETBOX_CLIP_SUFFIX,
+  ROCKETBOX_CROWD_HAIR_PALETTE,
+  ROCKETBOX_SHOE_SOLE_OFFSET_M,
+  RocketboxExtendedAction,
+  RocketboxMaterialOptions,
+  computeRocketboxForwardYawFix,
+  computeRocketboxHeightScale,
+  createRocketboxMaterial,
+  findRocketboxBone,
+  loadRocketboxManifestAndClips,
+  loadRocketboxTextureOnce,
+  pickCrowdRocketboxModel,
+  resolveExtendedGlbAction,
+} from './rocketboxRealAssets';
 
 /**
  * STAGE 3 — PEOPLE, ROCKETBOX AVATAR LOADER & LIVING STREET CROWD
  *
  * External Asset Credit & Licence:
  *   Microsoft Rocketbox Avatar Library
- *   Copyright (c) Microsoft Corporation. MIT License.
+ *   Copyright (c) 2020 Microsoft Corporation. MIT License.
+ *   Full license text: public/assets/models/people/LICENSE-Microsoft-Rocketbox.txt
  *   Source: https://github.com/microsoft/Microsoft-Rocketbox
  *
- * Placement guide when providing converted GLBs:
- *   Put converted FBX->GLB files under: public/assets/models/people/
- *   Example: public/assets/models/people/female_casual_01.glb
- *            public/assets/models/people/male_casual_01.glb
- *   When absent, this module seamlessly falls back to the articulated
- *   45-bone SkinnedMesh procedural human rig with PBR cloth normal maps,
- *   vertex-shaded faces, specular irises, and non-black hair strands.
+ * Real licensed GLB models, photographic textures, and 22 motion-captured clips live under:
+ *   public/assets/models/people/
+ * When a file is absent, this module seamlessly falls back to the articulated
+ * procedural human rig so the game never crashes.
  */
 
 export const STAGE3_TARGET_HEIGHT_FEMALE_M = 1.5;
@@ -37,10 +52,17 @@ export const STAGE3_TARGET_HEIGHT_MALE_M = 1.6;
 /** Toe (y = 0) to Head bone height in humanoidSkeleton.ts at heightScale = 1.0 */
 export const STAGE3_BASE_TOE_TO_HEAD_M = 1.575;
 export const ROCKETBOX_MODELS_BASE_URL = '/assets/models/people/';
-/** Start with one shared humanoid GLB file; clone per person with SkeletonUtils. */
+/** Default shared humanoid GLB filename (compatible with existing callers & tests). */
 export const DEFAULT_PERSON_GLB_FILENAME = 'person_01.glb';
 
 export type GlbPersonAction = 'stand' | 'walk' | 'run' | 'sit' | 'wave';
+export type { RocketboxExtendedAction, RocketboxMaterialOptions };
+export {
+  HERO_MALE_MODEL,
+  HERO_FEMALE_MODEL,
+  pickCrowdRocketboxModel,
+  resolveExtendedGlbAction,
+};
 
 export { STAGE3_CROSSFADE_SEC, STAGE3_LOCOMOTION_SPEEDS };
 
@@ -179,15 +201,19 @@ export function fixHairCardMaterial(mat: THREE.Material): void {
 interface PersonGlbTemplate {
   scene: THREE.Group;
   animations: THREE.AnimationClip[];
+  rocketboxClips: Record<string, THREE.AnimationClip> | null;
+  texturesByMatName: Record<string, THREE.Texture>;
+  isFemaleAsset: boolean;
+  isRocketboxSkeleton: boolean;
   baseHeightM: number;
   baseMinY: number;
 }
 
 export interface GlbPersonAnimator {
   mixer: THREE.AnimationMixer;
-  currentAction: GlbPersonAction;
-  hasClipFor: (action: GlbPersonAction) => boolean;
-  update: (action: GlbPersonAction, dt: number, elapsed: number) => void;
+  currentAction: string;
+  hasClipFor: (action: GlbPersonAction | RocketboxExtendedAction) => boolean;
+  update: (action: GlbPersonAction | RocketboxExtendedAction, dt: number, elapsed: number) => void;
   dispose: () => void;
 }
 
@@ -255,24 +281,50 @@ function findMatchedClip(
   return animations.find((clip) => rx.test(clip.name || '')) ?? null;
 }
 
+interface GlbAnimatorOptions {
+  isFemale?: boolean;
+  rocketboxClips?: Record<string, THREE.AnimationClip> | null;
+  isRocketboxSkeleton?: boolean;
+  groundingGroup?: THREE.Group;
+  rootRef?: THREE.Object3D;
+}
+
 /**
- * Animates a cloned GLB person across stand, walk, run, sit, and wave.
- * Uses embedded GLB AnimationClips with 0.25 s cross-fades when present, and smoothly
- * falls back to rest-pose bone rotations for any missing clip so all 5 states always work.
+ * Animates a cloned GLB person across stand, look_around, stroll, walk, fast_walk, cool_walk,
+ * run, sprint, wave, cheer, clap, sit, and jump.
  */
 export function createGlbPersonAnimator(
   root: THREE.Object3D,
-  animations: THREE.AnimationClip[]
+  animations: THREE.AnimationClip[],
+  opts: GlbAnimatorOptions = {}
 ): GlbPersonAnimator {
   const mixer = new THREE.AnimationMixer(root);
-  const clipActions = new Map<GlbPersonAction, THREE.AnimationAction>();
-  const actionList: GlbPersonAction[] = ['stand', 'walk', 'run', 'sit', 'wave'];
-  for (const act of actionList) {
-    const clip = findMatchedClip(animations, act);
-    if (clip) {
-      const a = mixer.clipAction(clip);
-      a.loop = THREE.LoopRepeat;
-      clipActions.set(act, a);
+  const clipActions = new Map<string, THREE.AnimationAction>();
+  const prefix = opts.isFemale ? 'f' : 'm';
+
+  if (opts.rocketboxClips) {
+    for (const [actKey, suffix] of Object.entries(ROCKETBOX_CLIP_SUFFIX)) {
+      const clip = opts.rocketboxClips[`${prefix}${suffix}`];
+      if (clip) {
+        const a = mixer.clipAction(clip);
+        a.loop = THREE.LoopRepeat;
+        clipActions.set(actKey, a);
+      }
+    }
+    const standClip = clipActions.get('stand');
+    if (standClip) {
+      if (!clipActions.has('sit')) clipActions.set('sit', standClip);
+      if (!clipActions.has('jump')) clipActions.set('jump', standClip);
+    }
+  } else {
+    const actionList: GlbPersonAction[] = ['stand', 'walk', 'run', 'sit', 'wave'];
+    for (const act of actionList) {
+      const clip = findMatchedClip(animations, act);
+      if (clip) {
+        const a = mixer.clipAction(clip);
+        a.loop = THREE.LoopRepeat;
+        clipActions.set(act, a);
+      }
     }
   }
 
@@ -292,9 +344,44 @@ export function createGlbPersonAnimator(
     }
   });
 
+  const rbLThigh = findRocketboxBone(root, 'L_Thigh');
+  const rbRThigh = findRocketboxBone(root, 'R_Thigh');
+  const rbLCalf = findRocketboxBone(root, 'L_Calf');
+  const rbRCalf = findRocketboxBone(root, 'R_Calf');
+  const rbLFoot = findRocketboxBone(root, 'L_Foot');
+  const rbRFoot = findRocketboxBone(root, 'R_Foot');
+  const rbLArm = findRocketboxBone(root, 'L_UpperArm');
+  const rbRArm = findRocketboxBone(root, 'R_UpperArm');
+  const rbLForeArm = findRocketboxBone(root, 'L_Forearm');
+  const rbRForeArm = findRocketboxBone(root, 'R_Forearm');
+  const rbPelvis = findRocketboxBone(root, 'Pelvis');
+  const rbFeetBones: THREE.Object3D[] = [
+    findRocketboxBone(root, 'L_Toe0'),
+    findRocketboxBone(root, 'R_Toe0'),
+    rbLFoot,
+    rbRFoot,
+  ].filter((b): b is THREE.Object3D => b !== null);
+  const rbPelvisRestY = rbPelvis ? rbPelvis.position.y : 0;
+  const hasRbLimbs = Boolean(opts.isRocketboxSkeleton && rbLThigh && rbRThigh && rbLCalf && rbRCalf);
+
+  // Zero-allocation scratch math objects
   const tmpEuler = new THREE.Euler();
   const tmpQuat = new THREE.Quaternion();
   const targetQuat = new THREE.Quaternion();
+  const worldParentQuat = new THREE.Quaternion();
+  const worldParentInv = new THREE.Quaternion();
+  const localDeltaQuat = new THREE.Quaternion();
+  const worldAxisX = new THREE.Vector3(1, 0, 0);
+  const footWorldPos = new THREE.Vector3();
+
+  const bendLocalX = (bone: THREE.Object3D | null, angleRad: number) => {
+    if (!bone || !bone.parent) return;
+    bone.parent.getWorldQuaternion(worldParentQuat);
+    worldParentInv.copy(worldParentQuat).invert();
+    tmpQuat.setFromAxisAngle(worldAxisX, angleRad);
+    localDeltaQuat.copy(worldParentInv).multiply(tmpQuat).multiply(worldParentQuat);
+    bone.quaternion.premultiply(localDeltaQuat);
+  };
 
   const applyBoneOffset = (
     role: BoneRole,
@@ -311,8 +398,23 @@ export function createGlbPersonAnimator(
     entry.bone.quaternion.slerp(targetQuat, blend);
   };
 
-  let currentAction: GlbPersonAction = 'stand';
+  const resolveEffectiveClip = (action: string): THREE.AnimationAction | null => {
+    const exact = clipActions.get(action);
+    if (exact) return exact;
+    if (action === 'fast_walk' || action === 'stroll' || action === 'cool_walk') {
+      return clipActions.get('walk') ?? null;
+    }
+    if (action === 'sprint') return clipActions.get('run') ?? null;
+    if (action === 'look_around' || action === 'cheer' || action === 'clap') {
+      return clipActions.get('stand') ?? null;
+    }
+    return null;
+  };
+
+  let currentAction = 'stand';
   let activeClipAction: THREE.AnimationAction | null = null;
+  let jumpPhaseSec = 0;
+
   const initialClip = clipActions.get('stand');
   if (initialClip) {
     initialClip.play();
@@ -324,44 +426,93 @@ export function createGlbPersonAnimator(
     get currentAction() {
       return currentAction;
     },
-    hasClipFor(action: GlbPersonAction) {
+    hasClipFor(action: GlbPersonAction | RocketboxExtendedAction) {
       return clipActions.has(action);
     },
-    update(action: GlbPersonAction, dt: number, elapsed: number) {
+    update(action: GlbPersonAction | RocketboxExtendedAction, dt: number, elapsed: number) {
       const safeDt = Math.min(Math.max(dt, 0.001), 0.1);
       if (action !== currentAction) {
-        const nextClip = clipActions.get(action) ?? null;
+        const nextClip = resolveEffectiveClip(action);
         if (activeClipAction && activeClipAction !== nextClip) {
           activeClipAction.fadeOut(STAGE3_CROSSFADE_SEC);
         }
         if (nextClip && nextClip !== activeClipAction) {
           nextClip.reset().fadeIn(STAGE3_CROSSFADE_SEC).play();
         }
+        if (action === 'jump') jumpPhaseSec = 0;
         activeClipAction = nextClip;
         currentAction = action;
       }
 
       if (activeClipAction) {
         mixer.update(safeDt);
+
+        let jumpAir = 0;
+        if (hasRbLimbs && action === 'sit') {
+          root.updateMatrixWorld(true);
+          bendLocalX(rbLThigh, -1.42);
+          bendLocalX(rbRThigh, -1.42);
+          bendLocalX(rbLCalf, 1.42);
+          bendLocalX(rbRCalf, 1.42);
+          bendLocalX(rbLArm, -0.35);
+          bendLocalX(rbRArm, -0.35);
+          bendLocalX(rbLForeArm, -0.55);
+          bendLocalX(rbRForeArm, -0.55);
+        } else if (hasRbLimbs && action === 'jump') {
+          jumpPhaseSec = (jumpPhaseSec + safeDt) % 1.4;
+          const j = jumpPhaseSec / 1.4;
+          const air = j > 0.25 && j < 0.78 ? Math.sin(((j - 0.25) / 0.53) * Math.PI) : 0;
+          const tuck = air > 0 ? air * 0.5 : Math.sin(j < 0.25 ? (j / 0.25) * Math.PI : ((j - 0.78) / 0.22) * Math.PI);
+          jumpAir = air;
+          root.updateMatrixWorld(true);
+          bendLocalX(rbLThigh, -tuck * 0.85);
+          bendLocalX(rbRThigh, -tuck * 0.85);
+          bendLocalX(rbLCalf, tuck * 1.45);
+          bendLocalX(rbRCalf, tuck * 1.45);
+          bendLocalX(rbLFoot, -tuck * 0.55);
+          bendLocalX(rbRFoot, -tuck * 0.55);
+          bendLocalX(rbLArm, tuck * 0.5 - air * 2.1);
+          bendLocalX(rbRArm, tuck * 0.5 - air * 2.1);
+        } else if (rbPelvis && opts.isRocketboxSkeleton) {
+          if (
+            Math.abs(rbPelvis.position.y - rbPelvisRestY) > 0.001 &&
+            !activeClipAction.getClip().tracks.some((t) => t.name.includes('Pelvis.position'))
+          ) {
+            rbPelvis.position.y = rbPelvisRestY;
+          }
+        }
+
+        if (opts.groundingGroup && opts.rootRef && rbFeetBones.length > 0) {
+          opts.rootRef.updateMatrixWorld(true);
+          let minWorldY = Infinity;
+          for (let i = 0; i < rbFeetBones.length; i++) {
+            rbFeetBones[i].getWorldPosition(footWorldPos);
+            if (footWorldPos.y < minWorldY) minWorldY = footWorldPos.y;
+          }
+          if (Number.isFinite(minWorldY)) {
+            const localMinFootY = minWorldY - opts.rootRef.position.y;
+            const desiredOffset = ROCKETBOX_SHOE_SOLE_OFFSET_M + jumpAir * 0.4;
+            opts.groundingGroup.position.y += desiredOffset - localMinFootY;
+          }
+        }
         return;
       }
 
-      // Procedural fallback when the GLB lacks a clip for this action
       const blend = 1 - Math.exp(-10 * safeDt);
       const hips = bones.get('hips');
       if (hips) {
         const targetHipsY =
           action === 'sit'
             ? hips.restPosY * 0.62
-            : action === 'run'
+            : action === 'run' || action === 'sprint'
               ? hips.restPosY + Math.abs(Math.sin(elapsed * 9.5)) * 0.045
-              : action === 'walk'
+              : action === 'walk' || action === 'stroll' || action === 'fast_walk' || action === 'cool_walk'
                 ? hips.restPosY + Math.abs(Math.sin(elapsed * 5.6)) * 0.02
                 : hips.restPosY;
         hips.bone.position.y = THREE.MathUtils.lerp(hips.bone.position.y, targetHipsY, blend);
       }
 
-      if (action === 'stand') {
+      if (action === 'stand' || action === 'look_around' || action === 'cheer' || action === 'clap') {
         const breath = Math.sin(elapsed * 1.8) * 0.025;
         applyBoneOffset('spine', breath, 0, 0, blend);
         applyBoneOffset('head', -breath * 0.5, Math.sin(elapsed * 0.7) * 0.06, 0, blend);
@@ -373,8 +524,8 @@ export function createGlbPersonAnimator(
         applyBoneOffset('rightUpLeg', 0, 0, 0, blend);
         applyBoneOffset('leftLeg', 0, 0, 0, blend);
         applyBoneOffset('rightLeg', 0, 0, 0, blend);
-      } else if (action === 'walk') {
-        const swing = Math.sin(elapsed * 5.6);
+      } else if (action === 'walk' || action === 'stroll' || action === 'fast_walk' || action === 'cool_walk') {
+        const swing = Math.sin(elapsed * (action === 'fast_walk' ? 6.8 : action === 'stroll' ? 4.2 : 5.6));
         applyBoneOffset('spine', 0.05, swing * 0.06, 0, blend);
         applyBoneOffset('head', -0.03, 0, 0, blend);
         applyBoneOffset('leftUpLeg', swing * 0.45, 0, 0, blend);
@@ -385,8 +536,8 @@ export function createGlbPersonAnimator(
         applyBoneOffset('rightArm', swing * 0.36, 0, -0.06, blend);
         applyBoneOffset('leftForeArm', -0.22, 0, 0, blend);
         applyBoneOffset('rightForeArm', -0.22, 0, 0, blend);
-      } else if (action === 'run') {
-        const swing = Math.sin(elapsed * 9.5);
+      } else if (action === 'run' || action === 'sprint') {
+        const swing = Math.sin(elapsed * (action === 'sprint' ? 12.0 : 9.5));
         applyBoneOffset('spine', 0.18, swing * 0.12, 0, blend);
         applyBoneOffset('head', -0.1, 0, 0, blend);
         applyBoneOffset('leftUpLeg', swing * 0.85, 0, 0, blend);
@@ -420,12 +571,114 @@ export function createGlbPersonAnimator(
         applyBoneOffset('rightUpLeg', 0, 0, 0, blend);
         applyBoneOffset('leftLeg', 0, 0, 0, blend);
         applyBoneOffset('rightLeg', 0, 0, 0, blend);
+      } else if (action === 'jump') {
+        applyBoneOffset('leftUpLeg', -0.5, 0, 0, blend);
+        applyBoneOffset('rightUpLeg', -0.5, 0, 0, blend);
+        applyBoneOffset('leftLeg', 0.9, 0, 0, blend);
+        applyBoneOffset('rightLeg', 0.9, 0, 0, blend);
+        applyBoneOffset('leftArm', -0.4, 0, 0.85, blend);
+        applyBoneOffset('rightArm', -0.4, 0, -0.85, blend);
       }
     },
     dispose() {
       mixer.stopAllAction();
       mixer.uncacheRoot(root);
     },
+  };
+}
+
+function instantiatePersonTemplate(
+  template: PersonGlbTemplate,
+  isFemale: boolean,
+  upperHex: number,
+  lowerHex: number,
+  matOpts: RocketboxMaterialOptions = {}
+): {
+  wrapper: THREE.Group;
+  modelRoot: THREE.Group;
+  animations: THREE.AnimationClip[];
+  targetHeightM: number;
+  clonedMaterials: THREE.Material[];
+} {
+  const clone = SkeletonUtils.clone(template.scene) as THREE.Group;
+  const wrapper = new THREE.Group();
+  const turn = new THREE.Group();
+  turn.add(clone);
+  wrapper.add(turn);
+
+  const effectiveFemale = template.isRocketboxSkeleton ? template.isFemaleAsset : isFemale;
+  const targetHeightM = effectiveFemale ? STAGE3_TARGET_HEIGHT_FEMALE_M : STAGE3_TARGET_HEIGHT_MALE_M;
+  const clonedMaterials: THREE.Material[] = [];
+
+  if (template.isRocketboxSkeleton) {
+    clone.traverse((obj) => {
+      if (!(obj instanceof THREE.Mesh)) return;
+      obj.frustumCulled = false;
+      const mapMat = (m: THREE.Material): THREE.Material => {
+        const mName = m.name || obj.name || '';
+        const tex =
+          template.texturesByMatName[mName] ??
+          template.texturesByMatName[`${mName}_opacity`] ??
+          null;
+        const mat = createRocketboxMaterial(tex, mName, matOpts);
+        clonedMaterials.push(mat);
+        return mat;
+      };
+      if (Array.isArray(obj.material)) {
+        obj.material = obj.material.map(mapMat);
+        const allOpacity = obj.material.every((m: THREE.Material) => /opacity|hair/i.test(m.name));
+        obj.castShadow = !allOpacity;
+        obj.receiveShadow = !allOpacity;
+      } else if (obj.material) {
+        const isOpacity = /opacity|hair/i.test(obj.material.name || obj.name || '');
+        obj.material = mapMat(obj.material);
+        obj.castShadow = true;
+        obj.receiveShadow = !isOpacity;
+      }
+    });
+
+    const scale = computeRocketboxHeightScale(clone, effectiveFemale);
+    clone.scale.setScalar(scale);
+
+    turn.rotation.y = computeRocketboxForwardYawFix(clone);
+    wrapper.updateMatrixWorld(true);
+    const feet = ['L_Toe0', 'R_Toe0', 'L_Foot', 'R_Foot']
+      .map((s) => findRocketboxBone(clone, s))
+      .filter((b): b is THREE.Object3D => b !== null);
+    if (feet.length > 0) {
+      let minY = Infinity;
+      const tmp = new THREE.Vector3();
+      for (const f of feet) {
+        f.getWorldPosition(tmp);
+        if (tmp.y < minY) minY = tmp.y;
+      }
+      if (Number.isFinite(minY)) {
+        wrapper.position.y = ROCKETBOX_SHOE_SOLE_OFFSET_M - minY;
+      }
+    }
+  } else {
+    const fullTarget = targetHeightM + 0.11;
+    if (template.baseHeightM > 0.2) {
+      const s = fullTarget / template.baseHeightM;
+      clone.scale.multiplyScalar(s);
+      clone.position.y -= template.baseMinY * s;
+    }
+    const clothingMats = cloneClothingMaterialsForInstance(clone);
+    clonedMaterials.push(...clothingMats);
+    recolorClothingOnly(clone, upperHex, lowerHex);
+    clone.traverse((obj) => {
+      if (!(obj instanceof THREE.Mesh)) return;
+      obj.castShadow = true;
+      obj.receiveShadow = true;
+    });
+  }
+
+  return {
+    wrapper,
+    modelRoot: clone,
+    animations: template.animations,
+    targetHeightM,
+    clonedMaterials,
   };
 }
 
@@ -455,42 +708,6 @@ function cloneClothingMaterialsForInstance(root: THREE.Object3D): THREE.Material
   return cloned;
 }
 
-function instantiatePersonTemplate(
-  template: PersonGlbTemplate,
-  isFemale: boolean,
-  upperHex: number,
-  lowerHex: number
-): {
-  scene: THREE.Group;
-  animations: THREE.AnimationClip[];
-  targetHeightM: number;
-  clonedMaterials: THREE.Material[];
-} {
-  const clone = SkeletonUtils.clone(template.scene) as THREE.Group;
-  const targetHeightM = isFemale ? STAGE3_TARGET_HEIGHT_FEMALE_M : STAGE3_TARGET_HEIGHT_MALE_M;
-  const fullTarget = targetHeightM + 0.11;
-  if (template.baseHeightM > 0.2) {
-    const s = fullTarget / template.baseHeightM;
-    clone.scale.multiplyScalar(s);
-    clone.position.y -= template.baseMinY * s;
-  }
-
-  const clonedMaterials = cloneClothingMaterialsForInstance(clone);
-  recolorClothingOnly(clone, upperHex, lowerHex);
-  clone.traverse((obj) => {
-    if (!(obj instanceof THREE.Mesh)) return;
-    obj.castShadow = true;
-    obj.receiveShadow = true;
-  });
-
-  return {
-    scene: clone,
-    animations: template.animations,
-    targetHeightM,
-    clonedMaterials,
-  };
-}
-
 function loadPersonTemplateOnce(filename: string): Promise<PersonGlbTemplate | null> {
   const existing = _personTemplateCache.get(filename);
   if (existing) return existing;
@@ -510,8 +727,11 @@ function loadPersonTemplateOnce(filename: string): Promise<PersonGlbTemplate | n
         return null;
       }
 
-      const loader = new GLTFLoader();
-      const gltf = await loader.loadAsync(url);
+      const gltfLoader = new GLTFLoader();
+      const [gltf, bundle] = await Promise.all([
+        gltfLoader.loadAsync(url),
+        loadRocketboxManifestAndClips(),
+      ]);
       const root = gltf.scene;
       root.updateMatrixWorld(true);
 
@@ -519,19 +739,45 @@ function loadPersonTemplateOnce(filename: string): Promise<PersonGlbTemplate | n
       const baseHeightM = box.max.y - box.min.y;
       const baseMinY = box.min.y;
 
-      root.traverse((obj) => {
-        if (!(obj instanceof THREE.Mesh)) return;
-        obj.castShadow = true;
-        obj.receiveShadow = true;
-        const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
-        for (const m of mats) {
-          if (/hair|scalp|lash/i.test(m.name || obj.name)) {
-            fixHairCardMaterial(m);
-          }
-        }
-      });
+      const modelEntry = bundle?.modelsByFilename.get(filename) ?? null;
+      const texturesByMatName: Record<string, THREE.Texture> = {};
+      if (modelEntry) {
+        const texLoader = new THREE.TextureLoader();
+        const entries = Object.entries(modelEntry.textures);
+        await Promise.all(
+          entries.map(async ([matName, relPath]) => {
+            const tex = await loadRocketboxTextureOnce(relPath, texLoader);
+            if (tex) texturesByMatName[matName] = tex;
+          })
+        );
+      }
 
-      return { scene: root, animations: gltf.animations ?? [], baseHeightM, baseMinY };
+      const isRocketboxSkeleton = Boolean(findRocketboxBone(root, 'Pelvis'));
+
+      if (!isRocketboxSkeleton) {
+        root.traverse((obj) => {
+          if (!(obj instanceof THREE.Mesh)) return;
+          obj.castShadow = true;
+          obj.receiveShadow = true;
+          const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
+          for (const m of mats) {
+            if (/hair|scalp|lash/i.test(m.name || obj.name)) {
+              fixHairCardMaterial(m);
+            }
+          }
+        });
+      }
+
+      return {
+        scene: root,
+        animations: gltf.animations ?? [],
+        rocketboxClips: bundle?.clips ?? null,
+        texturesByMatName,
+        isFemaleAsset: modelEntry?.isFemale ?? /^female|chef|medical/i.test(filename),
+        isRocketboxSkeleton,
+        baseHeightM,
+        baseMinY,
+      };
     } catch (err) {
       warnMissingPersonFile(filename, url, err instanceof Error ? err.message : String(err));
       return null;
@@ -542,50 +788,53 @@ function loadPersonTemplateOnce(filename: string): Promise<PersonGlbTemplate | n
   return promise;
 }
 
-/**
- * Loads a character GLB from /assets/models/people/ ONCE, caches it, and returns a
- * SkeletonUtils-cloned instance normalized to 1.50 m (F) / 1.60 m (M) with clothing-only
- * recolouring. Logs a clear console warning once and returns null gracefully if absent.
- */
 export async function tryLoadRocketboxAvatar(
   filename: string,
   isFemale: boolean,
   upperHex: number,
-  lowerHex: number
+  lowerHex: number,
+  matOpts?: RocketboxMaterialOptions
 ): Promise<{ scene: THREE.Group; animations: THREE.AnimationClip[]; targetHeightM: number } | null> {
   const template = await loadPersonTemplateOnce(filename);
   if (!template) return null;
-  const inst = instantiatePersonTemplate(template, isFemale, upperHex, lowerHex);
+  const inst = instantiatePersonTemplate(template, isFemale, upperHex, lowerHex, matOpts);
   return {
-    scene: inst.scene,
+    scene: inst.wrapper,
     animations: inst.animations,
     targetHeightM: inst.targetHeightM,
   };
 }
 
-/**
- * Attaches the cached GLB avatar (cloned via SkeletonUtils) onto an ArticulatedCharacterRig,
- * hiding the procedural SkinnedMesh body while keeping root positioning, shadows, and markerRing.
- */
 export async function attachRocketboxAvatarToRig(
   rig: ArticulatedCharacterRig,
   isFemale: boolean,
   upperHex: number,
   lowerHex: number,
   filename = DEFAULT_PERSON_GLB_FILENAME,
-  isDisposed?: () => boolean
+  isDisposed?: () => boolean,
+  matOpts?: RocketboxMaterialOptions
 ): Promise<boolean> {
   const template = await loadPersonTemplateOnce(filename);
   if (!template || isDisposed?.()) return false;
   if (rig.root.userData.glbAvatarRoot) return true;
 
-  const inst = instantiatePersonTemplate(template, isFemale, upperHex, lowerHex);
-  inst.scene.name = `glb_person_${rig.appearance.id}`;
-  const animator = createGlbPersonAnimator(inst.scene, inst.animations);
+  const inst = instantiatePersonTemplate(template, isFemale, upperHex, lowerHex, matOpts);
+  inst.wrapper.name = `glb_person_${rig.appearance.id}`;
+  const animator = createGlbPersonAnimator(inst.modelRoot, inst.animations, {
+    isFemale: template.isRocketboxSkeleton ? template.isFemaleAsset : isFemale,
+    rocketboxClips: template.rocketboxClips,
+    isRocketboxSkeleton: template.isRocketboxSkeleton,
+    groundingGroup: inst.wrapper,
+    rootRef: rig.root,
+  });
+
+  if (template.isRocketboxSkeleton) {
+    animator.update('stand', 0.016, 0);
+  }
 
   rig.meshAssembly.rootGroup.visible = false;
-  rig.root.add(inst.scene);
-  rig.root.userData.glbAvatarRoot = inst.scene;
+  rig.root.add(inst.wrapper);
+  rig.root.userData.glbAvatarRoot = inst.wrapper;
   rig.root.userData.glbAvatarAnimator = animator;
   rig.root.userData.glbClonedMaterials = inst.clonedMaterials;
   return true;
@@ -1102,20 +1351,31 @@ export function buildStage3LivingCrowd(scene: THREE.Scene): Stage3LivingCrowdHan
 
   scene.add(group);
 
-  // Load one shared person GLB once, then clone with SkeletonUtils for every crowd member.
+  // Attach distinct MIT-licensed Rocketbox GLBs matched to each NPC's job, role & gender
   if (typeof window !== 'undefined') {
-    for (const actor of actors) {
+    actors.forEach((actor, idx) => {
+      const modelFile = pickCrowdRocketboxModel(actor.spec, idx);
+      const hueShiftRad = idx % 3 === 0 ? 0 : ((idx * 1.47) % (Math.PI * 2));
+      const brightness = 0.85 + ((idx * 0.17) % 0.35);
+      const hairColorHex =
+        idx % 2 === 0 ? null : ROCKETBOX_CROWD_HAIR_PALETTE[idx % ROCKETBOX_CROWD_HAIR_PALETTE.length];
       void attachRocketboxAvatarToRig(
         actor.rig,
         actor.spec.isFemale,
         actor.spec.upperColorHex,
         actor.spec.lowerColorHex,
-        DEFAULT_PERSON_GLB_FILENAME,
-        () => disposed
+        modelFile,
+        () => disposed,
+        {
+          isHero: false,
+          hueShiftRad,
+          brightness,
+          hairColorHex,
+        }
       ).then((ok) => {
         if (ok && !disposed) rocketboxAssetsPresent = true;
       });
-    }
+    });
   }
 
   const update = (dt: number, elapsed: number, playerX: number, playerZ: number) => {

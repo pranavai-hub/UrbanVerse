@@ -24,6 +24,10 @@ import {
   BodyLanguageStateId,
   CharacterGestureId,
 } from './gesturesAndBodyLanguagePhase90';
+import {
+  resolveExtendedGlbAction,
+  RocketboxExtendedAction,
+} from './rocketboxRealAssets';
 
 export type CelesteWardrobeId =
   | 'casual'
@@ -464,27 +468,16 @@ export function animateCharacterRig(
   }
 
   const glbAnimator = rig.root.userData.glbAvatarAnimator as
-    | { update: (action: 'stand' | 'walk' | 'run' | 'sit' | 'wave', dt: number, elapsed: number) => void }
+    | { update: (action: RocketboxExtendedAction, dt: number, elapsed: number) => void }
     | undefined;
   if (glbAnimator) {
-    const s = rig.animController.currentState;
-    const action: 'stand' | 'walk' | 'run' | 'sit' | 'wave' =
-      s === 'run' || s === 'sprint'
-        ? 'run'
-        : s === 'sit' || s === 'driving'
-          ? 'sit'
-          : s === 'greet'
-            ? 'wave'
-            : s === 'walk' ||
-                s === 'walk_slow' ||
-                s === 'walk_fast' ||
-                s === 'crouch_walk' ||
-                s === 'carry_walk' ||
-                s === 'strafe_left' ||
-                s === 'strafe_right' ||
-                s === 'walk_back'
-              ? 'walk'
-              : 'stand';
+    const action = resolveExtendedGlbAction(
+      rig.animController.currentState,
+      speedMetersPerSec,
+      isGrounded,
+      isSeated,
+      extended?.greetTimer ?? 0
+    );
     glbAnimator.update(action, dt, elapsedTime);
   }
 }

@@ -842,22 +842,25 @@ export const UrbanverseCanvas: React.FC = () => {
     scene.add(celesteRig.root);
 
     let glbMountDisposed = false;
-    // Load one shared person GLB once and clone with SkeletonUtils onto both playable avatars.
+    // Equip both main playable characters with real MIT-licensed Microsoft Rocketbox GLBs
+    // keeping their natural photographic textures and refined PBR roughness untouched.
     void attachRocketboxAvatarToRig(
       phoenixRig,
       false,
       phoenixRig.appearance.outfit.upperColorHex,
       phoenixRig.appearance.outfit.lowerColorHex,
-      DEFAULT_PERSON_GLB_FILENAME,
-      () => glbMountDisposed
+      'business_male_01.glb',
+      () => glbMountDisposed,
+      { isHero: true }
     );
     void attachRocketboxAvatarToRig(
       celesteRig,
       true,
       celesteRig.appearance.outfit.upperColorHex,
       celesteRig.appearance.outfit.lowerColorHex,
-      DEFAULT_PERSON_GLB_FILENAME,
-      () => glbMountDisposed
+      'female_adult_01.glb',
+      () => glbMountDisposed,
+      { isHero: true }
     );
 
     const initialVehicleSpec =

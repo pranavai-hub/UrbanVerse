@@ -182,6 +182,29 @@ async function startServer() {
     })
   );
 
+  // Serve MIT-licensed Microsoft Rocketbox GLBs, textures, manifest & mo-cap clip buffer
+  const peopleModelsPath = path.resolve(process.cwd(), 'public', 'assets', 'models', 'people');
+  app.use(
+    '/assets/models/people',
+    express.static(peopleModelsPath, {
+      setHeaders: (res, filePath) => {
+        if (filePath.endsWith('.glb')) {
+          res.setHeader('Content-Type', 'model/gltf-binary');
+        } else if (filePath.endsWith('.bin')) {
+          res.setHeader('Content-Type', 'application/octet-stream');
+        } else if (filePath.endsWith('.json')) {
+          res.setHeader('Content-Type', 'application/json; charset=utf-8');
+        } else if (filePath.endsWith('.jpg') || filePath.endsWith('.jpeg')) {
+          res.setHeader('Content-Type', 'image/jpeg');
+        } else if (filePath.endsWith('.png')) {
+          res.setHeader('Content-Type', 'image/png');
+        } else if (filePath.endsWith('.txt')) {
+          res.setHeader('Content-Type', 'text/plain; charset=utf-8');
+        }
+      },
+    })
+  );
+
   if (process.env.NODE_ENV !== 'production') {
     const vite = await createViteServer({
       server: { middlewareMode: true },
