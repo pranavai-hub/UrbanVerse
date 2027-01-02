@@ -1,8 +1,34 @@
 import * as THREE from 'three';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { BlendedWeatherFrame, WeatherAtmosphereParams } from './WeatherManager';
+import {
+  GTAO_DEBUG_KEY_LABEL,
+  GTAO_DIRECT_SUN_ATTENUATION,
+  GTAO_DISTANCE_EXPONENT,
+  GTAO_DISTANCE_FALLOFF,
+  GTAO_OUTSIDE_RADIUS_M,
+  GTAO_OUTSIDE_THICKNESS_M,
+  GTAO_PD_DEPTH_PHI,
+  GTAO_PD_LUMA_PHI,
+  GTAO_PD_NORMAL_PHI,
+  GTAO_PD_RADIUS,
+  GTAO_PD_RINGS,
+  GTAO_PD_SAMPLES,
+  GTAO_SAMPLES,
+  GTAO_SCALE,
+  GTAO_STRENGTH,
+  GtaoCompositeShader,
+  GtaoStats,
+  GtaoViewMode,
+  resolveGtaoRadiusMeters,
+  resolveGtaoThicknessMeters,
+  resolveGtaoViewMode,
+  shouldExcludeThreeObjectFromGtao,
+} from './gtaoConfig';
 import {
   BloomMipDimension,
   DEFAULT_BLOOM_RADIUS,
@@ -121,10 +147,20 @@ export interface BloomPipelineStats {
   mipSizes: BloomMipDimension[];
 }
 
+export interface AmbientOcclusionInput {
+  isIndoors: boolean;
+  enabled?: boolean;
+  debugOnlyAo?: boolean;
+}
+
 export interface WeatherPostProcessingController {
   applyWeather: (blended: BlendedWeatherFrame, elapsed: number) => void;
   applySunLight: (input: SunLightRaymarchInput) => void;
   applyMotionBlur: (input: CameraMotionBlurInput) => void;
+  applyAmbientOcclusion: (input: AmbientOcclusionInput) => void;
+  toggleAoDebugView: () => boolean;
+  setAoViewMode: (mode: GtaoViewMode) => GtaoStats;
+  getGtaoStats: () => GtaoStats;
   getSunRaymarchStats: () => SunRaymarchStats;
   getBloomStats: () => BloomPipelineStats;
   getMotionBlurStats: () => CameraMotionBlurStats;
@@ -228,6 +264,65 @@ export function createWeatherPostProcessingPipeline(
     hasPrevCamera = true;
   };
 
+  const lastAoStats: GtaoStats = {
+    activeOnGpu: !isSoftwareGl,
+    enabled: true,
+    debugOnlyAo: false,
+    viewMode: 'on',
+    isIndoors: false,
+    radiusM: GTAO_OUTSIDE_RADIUS_M,
+    thicknessM: GTAO_OUTSIDE_THICKNESS_M,
+    samples: GTAO_SAMPLES,
+    denoiseEnabled: true,
+    denoiseSamples: GTAO_PD_SAMPLES,
+    screenSpaceRadius: false,
+    strength: GTAO_STRENGTH,
+    directSunAttenuation: GTAO_DIRECT_SUN_ATTENUATION,
+    excludedObjectCount: 0,
+    toggleKey: GTAO_DEBUG_KEY_LABEL,
+  };
+
+  let aoEnabled = true;
+  let aoDebugOnly = false;
+  let lastAppliedIsIndoors: boolean | null = null;
+  let lastExcludedCount = 0;
+
+  const updateAoState = (input: AmbientOcclusionInput) => {
+    const nextEnabled = input.enabled ?? aoEnabled;
+    const nextDebug = input.debugOnlyAo ?? aoDebugOnly;
+    aoEnabled = nextEnabled;
+    aoDebugOnly = nextDebug;
+
+    const radiusM = resolveGtaoRadiusMeters(input.isIndoors);
+    const thicknessM = resolveGtaoThicknessMeters(input.isIndoors);
+
+    lastAoStats.enabled = aoEnabled;
+    lastAoStats.debugOnlyAo = aoDebugOnly;
+    lastAoStats.viewMode = resolveGtaoViewMode(aoEnabled, aoDebugOnly);
+    lastAoStats.isIndoors = input.isIndoors;
+    lastAoStats.radiusM = radiusM;
+    lastAoStats.thicknessM = thicknessM;
+    lastAoStats.excludedObjectCount = lastExcludedCount;
+
+    return { radiusM, thicknessM };
+  };
+
+  const applyAoModeInternal = (mode: GtaoViewMode) => {
+    if (mode === 'ao_only') {
+      aoEnabled = true;
+      aoDebugOnly = true;
+    } else if (mode === 'off') {
+      aoEnabled = false;
+      aoDebugOnly = false;
+    } else {
+      aoEnabled = true;
+      aoDebugOnly = false;
+    }
+    lastAoStats.enabled = aoEnabled;
+    lastAoStats.debugOnlyAo = aoDebugOnly;
+    lastAoStats.viewMode = mode;
+  };
+
   // Per Three.js software-WebGL guidelines, skip multi-pass EffectComposer on software renderers
   if (isSoftwareGl) {
     return {
@@ -239,6 +334,18 @@ export function createWeatherPostProcessingPipeline(
         updateMotionCameraState(input);
         commitPrevCameraState();
       },
+      applyAmbientOcclusion: (input: AmbientOcclusionInput) => {
+        updateAoState(input);
+      },
+      toggleAoDebugView: () => {
+        applyAoModeInternal(aoDebugOnly ? 'on' : 'ao_only');
+        return aoDebugOnly;
+      },
+      setAoViewMode: (mode: GtaoViewMode) => {
+        applyAoModeInternal(mode);
+        return { ...lastAoStats };
+      },
+      getGtaoStats: () => ({ ...lastAoStats }),
       getSunRaymarchStats: () => ({ ...lastSunStats }),
       getBloomStats: () => ({
         activeOnGpu: false,
@@ -267,32 +374,83 @@ export function createWeatherPostProcessingPipeline(
     renderer.extensions.has('EXT_color_buffer_float');
   const rtColorType = hasHalfFloatRender ? THREE.HalfFloatType : THREE.UnsignedByteType;
 
-  // Dedicated color + depth target so the scene renders once per frame and tDepth is never clobbered by ping-pong passes
-  const depthTexture = new THREE.DepthTexture(rtW, rtH);
-  depthTexture.type = isWebGL2 ? THREE.UnsignedIntType : THREE.UnsignedShortType;
-  depthTexture.minFilter = THREE.NearestFilter;
-  depthTexture.magFilter = THREE.NearestFilter;
-
-  const sceneTarget = new THREE.WebGLRenderTarget(rtW, rtH, {
+  // HDR render target so linear lighting, indirect GTAO, raymarch, and bloom stay unclipped until OutputPass
+  const composerTarget = new THREE.WebGLRenderTarget(rtW, rtH, {
     type: rtColorType,
     minFilter: THREE.LinearFilter,
     magFilter: THREE.LinearFilter,
     depthBuffer: true,
-    depthTexture,
   });
-  sceneTarget.texture.name = 'WeatherPostFX.sceneColorDepth';
+  composerTarget.texture.name = 'WeatherPostFX.composerHDR';
 
-  const composer = new EffectComposer(renderer);
+  const composer = new EffectComposer(renderer, composerTarget);
+  composer.setPixelRatio(pixelRatio);
+  composer.setSize(width, height);
 
-  // Empty textureID keeps tDiffuse bound directly to sceneTarget.texture instead of composer.readBuffer
-  const sunRaymarchPass = new ShaderPass(SunRaymarchShader, '');
-  sunRaymarchPass.uniforms.tDiffuse.value = sceneTarget.texture;
-  sunRaymarchPass.uniforms.tDepth.value = depthTexture;
+  // 1. Base scene render pass (runs once per frame)
+  const renderPass = new RenderPass(scene, camera);
+  composer.addPass(renderPass);
+
+  // 2. Ground-Truth Ambient Occlusion (world metres: 2 m outside, 0.5 m inside, 16 samples, Poisson denoise ON)
+  const gtaoPass = new GTAOPass(scene, camera, rtW, rtH);
+  gtaoPass.updateGtaoMaterial({
+    radius: GTAO_OUTSIDE_RADIUS_M,
+    distanceExponent: GTAO_DISTANCE_EXPONENT,
+    thickness: GTAO_OUTSIDE_THICKNESS_M,
+    distanceFallOff: GTAO_DISTANCE_FALLOFF,
+    scale: GTAO_SCALE,
+    samples: GTAO_SAMPLES,
+    screenSpaceRadius: false,
+  });
+  gtaoPass.updatePdMaterial({
+    lumaPhi: GTAO_PD_LUMA_PHI,
+    depthPhi: GTAO_PD_DEPTH_PHI,
+    normalPhi: GTAO_PD_NORMAL_PHI,
+    radius: GTAO_PD_RADIUS,
+    rings: GTAO_PD_RINGS,
+    samples: GTAO_PD_SAMPLES,
+  });
+  // Output Off so we composite AO strictly against indirect/shadowed light in the next pass.
+  // CRITICAL: Three.js GTAOPass inherits needsSwap=true from Pass, which would swap an empty black writeBuffer into readBuffer!
+  gtaoPass.output = GTAOPass.OUTPUT.Off;
+  gtaoPass.needsSwap = false;
+  gtaoPass.blendIntensity = 1.0;
+
+  // Exclude glass, water, ocean, lagoon water shader, particles, rain, sky, clouds, glow & non-cutout transparents
+  const internalVisibilityCache = (gtaoPass as unknown as { _visibilityCache: THREE.Object3D[] })._visibilityCache;
+  (gtaoPass as unknown as { _overrideVisibility: () => void })._overrideVisibility = () => {
+    let excluded = 0;
+    scene.traverse((object) => {
+      if (object.visible && shouldExcludeThreeObjectFromGtao(object)) {
+        object.visible = false;
+        internalVisibilityCache.push(object);
+        excluded++;
+      }
+    });
+    lastExcludedCount = excluded;
+    lastAoStats.excludedObjectCount = excluded;
+  };
+  composer.addPass(gtaoPass);
+
+  // 3. Indirect-light-weighted AO composite pass (plus B&W AO-only debug toggle on key O)
+  const gtaoCompositePass = new ShaderPass(GtaoCompositeShader);
+  gtaoCompositePass.uniforms.tGtao.value = gtaoPass.gtaoMap;
+  gtaoCompositePass.uniforms.tDepth.value = gtaoPass.depthTexture;
+  gtaoCompositePass.uniforms.uAoEnabled.value = 1.0;
+  gtaoCompositePass.uniforms.uDebugOnlyAo.value = 0.0;
+  gtaoCompositePass.uniforms.uAoStrength.value = GTAO_STRENGTH;
+  gtaoCompositePass.uniforms.uDirectSunAttenuation.value = GTAO_DIRECT_SUN_ATTENUATION;
+  composer.addPass(gtaoCompositePass);
+
+  // 4. Depth-aware screen-space sun raymarch reading tDiffuse from previous pass & tDepth from GTAO G-buffer
+  const sunRaymarchPass = new ShaderPass(SunRaymarchShader);
+  sunRaymarchPass.uniforms.tDepth.value = gtaoPass.depthTexture;
   sunRaymarchPass.uniforms.uCameraNear.value = camera.near;
   sunRaymarchPass.uniforms.uCameraFar.value = camera.far;
   sunRaymarchPass.uniforms.uAspect.value = width / Math.max(1, height);
   composer.addPass(sunRaymarchPass);
 
+  // 5. 7-mip HDR bloom
   const bloomPass = new SevenMipBloomPass(rtW, rtH, {
     strength: DEFAULT_BLOOM_STRENGTH,
     radius: DEFAULT_BLOOM_RADIUS,
@@ -301,15 +459,27 @@ export function createWeatherPostProcessingPipeline(
   });
   composer.addPass(bloomPass);
 
+  // 6. Camera motion blur (runner-sharp exclusion)
   const motionBlurPass = new ShaderPass(CameraMotionBlurShader);
-  motionBlurPass.uniforms.tDepth.value = depthTexture;
+  motionBlurPass.uniforms.tDepth.value = gtaoPass.depthTexture;
   composer.addPass(motionBlurPass);
 
+  // 7. Weather color grade
   const weatherGradePass = new ShaderPass(WeatherGradeShader);
   composer.addPass(weatherGradePass);
 
+  // 8. Final tone mapping & sRGB output
   const outputPass = new OutputPass();
   composer.addPass(outputPass);
+
+  const syncGtaoMaterialParams = (isIndoors: boolean, radiusM: number, thicknessM: number) => {
+    if (lastAppliedIsIndoors === isIndoors) return;
+    lastAppliedIsIndoors = isIndoors;
+    gtaoPass.updateGtaoMaterial({
+      radius: radiusM,
+      thickness: thicknessM,
+    });
+  };
 
   return {
     applyWeather: (blended: BlendedWeatherFrame, elapsed: number) => {
@@ -357,6 +527,25 @@ export function createWeatherPostProcessingPipeline(
       motionBlurPass.uniforms.uRunnerOuterRadius.value = input.runner.outerRadiusM;
       commitPrevCameraState();
     },
+    applyAmbientOcclusion: (input: AmbientOcclusionInput) => {
+      const { radiusM, thicknessM } = updateAoState(input);
+      syncGtaoMaterialParams(input.isIndoors, radiusM, thicknessM);
+      gtaoCompositePass.uniforms.uAoEnabled.value = aoEnabled ? 1.0 : 0.0;
+      gtaoCompositePass.uniforms.uDebugOnlyAo.value = aoDebugOnly ? 1.0 : 0.0;
+    },
+    toggleAoDebugView: () => {
+      applyAoModeInternal(aoDebugOnly ? 'on' : 'ao_only');
+      gtaoCompositePass.uniforms.uAoEnabled.value = aoEnabled ? 1.0 : 0.0;
+      gtaoCompositePass.uniforms.uDebugOnlyAo.value = aoDebugOnly ? 1.0 : 0.0;
+      return aoDebugOnly;
+    },
+    setAoViewMode: (mode: GtaoViewMode) => {
+      applyAoModeInternal(mode);
+      gtaoCompositePass.uniforms.uAoEnabled.value = aoEnabled ? 1.0 : 0.0;
+      gtaoCompositePass.uniforms.uDebugOnlyAo.value = aoDebugOnly ? 1.0 : 0.0;
+      return { ...lastAoStats };
+    },
+    getGtaoStats: () => ({ ...lastAoStats }),
     getSunRaymarchStats: () => ({ ...lastSunStats }),
     getBloomStats: () => ({
       activeOnGpu: bloomPass.enabled,
@@ -370,15 +559,31 @@ export function createWeatherPostProcessingPipeline(
     render: (enablePostProcessing: boolean) => {
       const sunRaysActive = sunRaymarchPass.uniforms.uStrength.value > 0.002;
       const motionBlurActive = motionBlurPass.uniforms.uShutterScale.value > 0.001;
-      if (enablePostProcessing || sunRaysActive || motionBlurActive) {
+      const wantAo = aoEnabled || aoDebugOnly;
+
+      if (aoDebugOnly) {
+        // Pure black-and-white AO pass alone through OutputPass
+        gtaoPass.enabled = true;
+        gtaoCompositePass.enabled = true;
+        gtaoCompositePass.uniforms.uDebugOnlyAo.value = 1.0;
+        sunRaymarchPass.enabled = false;
+        bloomPass.enabled = false;
+        motionBlurPass.enabled = false;
+        weatherGradePass.enabled = false;
+        composer.render();
+        return;
+      }
+
+      if (enablePostProcessing || sunRaysActive || motionBlurActive || wantAo) {
+        gtaoPass.enabled = wantAo;
+        gtaoCompositePass.enabled = wantAo;
+        gtaoCompositePass.uniforms.uAoEnabled.value = aoEnabled ? 1.0 : 0.0;
+        gtaoCompositePass.uniforms.uDebugOnlyAo.value = 0.0;
+        sunRaymarchPass.enabled = sunRaysActive;
         // Always run 7-mip HDR bloom alongside sun raymarch so bright super-white sources glow across all 7 sizes
         bloomPass.enabled = enablePostProcessing || sunRaysActive;
         motionBlurPass.enabled = motionBlurActive;
         weatherGradePass.enabled = enablePostProcessing;
-        renderer.setRenderTarget(sceneTarget);
-        renderer.clear();
-        renderer.render(scene, camera);
-        renderer.setRenderTarget(null);
         composer.render();
       } else {
         renderer.render(scene, camera);
@@ -388,21 +593,27 @@ export function createWeatherPostProcessingPipeline(
       const pr = renderer.getPixelRatio();
       const targetW = Math.max(1, Math.floor(w * pr));
       const targetH = Math.max(1, Math.floor(h * pr));
-      sceneTarget.setSize(targetW, targetH);
-      sunRaymarchPass.uniforms.tDepth.value = depthTexture;
-      motionBlurPass.uniforms.tDepth.value = depthTexture;
-      sunRaymarchPass.uniforms.uAspect.value = w / Math.max(1, h);
+      composer.setPixelRatio(pr);
       composer.setSize(w, h);
       bloomPass.setSize(targetW, targetH);
+      gtaoCompositePass.uniforms.tGtao.value = gtaoPass.gtaoMap;
+      gtaoCompositePass.uniforms.tDepth.value = gtaoPass.depthTexture;
+      sunRaymarchPass.uniforms.tDepth.value = gtaoPass.depthTexture;
+      motionBlurPass.uniforms.tDepth.value = gtaoPass.depthTexture;
+      sunRaymarchPass.uniforms.uAspect.value = w / Math.max(1, h);
     },
     dispose: () => {
-      depthTexture.dispose();
-      sceneTarget.dispose();
+      renderPass.dispose?.();
+      gtaoPass.gtaoMaterial.dispose();
+      gtaoPass.blendMaterial.dispose();
+      gtaoPass.dispose();
+      gtaoCompositePass.dispose();
       sunRaymarchPass.dispose();
       bloomPass.dispose();
       motionBlurPass.dispose();
       weatherGradePass.dispose();
       outputPass.dispose();
+      composerTarget.dispose();
       composer.dispose();
     },
   };

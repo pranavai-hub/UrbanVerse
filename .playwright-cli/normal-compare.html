@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Normal Map Close-Up Comparison</title>
+    <style>
+      html, body {
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+        background: #9db8d4;
+        font-family: system-ui, -apple-system, sans-serif;
+      }
+      canvas { display: block; width: 1280px; height: 720px; }
+      #badge {
+        position: fixed;
+        top: 16px;
+        left: 16px;
+        padding: 8px 14px;
+        border-radius: 6px;
+        background: rgba(15, 23, 42, 0.82);
+        color: #f8fafc;
+        font-size: 15px;
+        font-weight: 600;
+        letter-spacing: 0.01em;
+      }
+      #labels {
+        position: fixed;
+        bottom: 18px;
+        left: 0;
+        right: 0;
+        display: flex;
+        justify-content: space-around;
+        pointer-events: none;
+      }
+      .lbl {
+        padding: 5px 12px;
+        border-radius: 4px;
+        background: rgba(15, 23, 42, 0.72);
+        color: #f1f5f9;
+        font-size: 13px;
+        font-weight: 500;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="badge">Loading 2K Poly Haven PBR textures...</div>
+    <div id="labels">
+      <span class="lbl">Pale Stone — Bridge (coral_stone_wall, 2 m tile)</span>
+      <span class="lbl">Tree Bark (bark_brown_02)</span>
+      <span class="lbl">Soil Bank (brown_mud_02)</span>
+    </div>
+    <script type="module">
+      import * as THREE from '/three/three.module.js';
+
+      const params = new URLSearchParams(location.search);
+      const normalOn = params.get('normals') !== 'off';
+      const badge = document.getElementById('badge');
+
+      const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+      renderer.setSize(1280, 720);
+      renderer.setPixelRatio(1);
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.0;
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFShadowMap;
+      document.body.appendChild(renderer.domElement);
+
+      const scene = new THREE.Scene();
+      scene.background = new THREE.Color(0x9fb8d1);
+      scene.fog = new THREE.Fog(0xb4cbe4, 95, 330);
+
+      // Same close-up camera for both OFF and ON captures
+      const camera = new THREE.PerspectiveCamera(34, 1280 / 720, 0.1, 100);
+      camera.position.set(0, 1.32, 6.45);
+      camera.lookAt(0, 1.05, 0);
+
+      // Grazing warm sun coming from the side (+X, low elevation, slight +Z) to rake across all 3 faces
+      const sunLight = new THREE.DirectionalLight(0xffd2a1, 3.6);
+      sunLight.position.set(10.0, 2.6, 3.8);
+      sunLight.castShadow = true;
+      sunLight.shadow.mapSize.set(2048, 2048);
+      sunLight.shadow.bias = -0.0005;
+      sunLight.shadow.normalBias = 0.02;
+      scene.add(sunLight);
+
+      const hemiLight = new THREE.HemisphereLight(0xc2dcf5, 0x7d7263, 0.85);
+      scene.add(hemiLight);
+
+      const maxAniso = Math.min(8, renderer.capabilities.getMaxAnisotropy() || 1);
+      const loader = new THREE.TextureLoader();
+
+      function loadTex(url, isColor, rx, ry) {
+        return new Promise((resolve, reject) => {
+          loader.load(
+            url,
+            (tex) => {
+              tex.colorSpace = isColor ? THREE.SRGBColorSpace : THREE.NoColorSpace;
+              tex.wrapS = THREE.RepeatWrapping;
+              tex.wrapT = THREE.RepeatWrapping;
+              tex.anisotropy = maxAniso;
+              tex.repeat.set(rx, ry);
+              tex.needsUpdate = true;
+              resolve(tex);
+            },
+            undefined,
+            reject
+          );
+        });
+      }
+
+      const [
+        stoneDiff, stoneRough, stoneNor,
+        barkDiff, barkRough, barkNor,
+        soilDiff, soilRough, soilNor,
+      ] = await Promise.all([
+        loadTex('/tex/stone_diff.jpg', true, 1, 1),
+        loadTex('/tex/stone_rough.jpg', false, 1, 1),
+        loadTex('/tex/stone_nor_gl.jpg', false, 1, 1),
+        loadTex('/tex/bark_diff.jpg', true, 1.5, 1.25),
+        loadTex('/tex/bark_rough.jpg', false, 1.5, 1.25),
+        loadTex('/tex/bark_nor_gl.jpg', false, 1.5, 1.25),
+        loadTex('/tex/soil_diff.jpg', true, 1.25, 1.25),
+        loadTex('/tex/soil_rough.jpg', false, 1.25, 1.25),
+        loadTex('/tex/soil_nor_gl.jpg', false, 1.25, 1.25),
+      ]);
+
+      const nScale = normalOn ? 1.0 : 0.0;
+
+      const stoneMat = new THREE.MeshStandardMaterial({
+        map: stoneDiff,
+        roughnessMap: stoneRough,
+        normalMap: stoneNor,
+        normalMapType: THREE.TangentSpaceNormalMap,
+        normalScale: new THREE.Vector2(nScale, nScale),
+        roughness: 1.0,
+        metalness: 0.04,
+      });
+
+      const barkMat = new THREE.MeshStandardMaterial({
+        map: barkDiff,
+        roughnessMap: barkRough,
+        normalMap: barkNor,
+        normalMapType: THREE.TangentSpaceNormalMap,
+        normalScale: new THREE.Vector2(nScale, nScale),
+        roughness: 1.0,
+        metalness: 0.02,
+      });
+
+      const soilMat = new THREE.MeshStandardMaterial({
+        map: soilDiff,
+        roughnessMap: soilRough,
+        normalMap: soilNor,
+        normalMapType: THREE.TangentSpaceNormalMap,
+        normalScale: new THREE.Vector2(nScale, nScale),
+        roughness: 1.0,
+        metalness: 0.02,
+      });
+
+      // Left: pale stone bridge pier / wall block (2 m x 2 m face -> 1 tile)
+      const stoneMesh = new THREE.Mesh(new THREE.BoxGeometry(1.95, 1.95, 0.55), stoneMat);
+      stoneMesh.position.set(-2.35, 1.05, 0.15);
+      stoneMesh.rotation.y = 0.06;
+      stoneMesh.castShadow = false;
+      stoneMesh.receiveShadow = true;
+      scene.add(stoneMesh);
+
+      // Center: cylindrical tree trunk with bark texture
+      const barkMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.68, 0.74, 2.2, 48), barkMat);
+      barkMesh.position.set(0, 1.12, 0);
+      barkMesh.castShadow = false;
+      barkMesh.receiveShadow = true;
+      scene.add(barkMesh);
+
+      // Right: angled soil bank slab catching full grazing side sunlight
+      const soilMesh = new THREE.Mesh(new THREE.BoxGeometry(1.95, 1.95, 0.55), soilMat);
+      soilMesh.position.set(2.35, 1.05, 0.15);
+      soilMesh.rotation.y = 0.08;
+      soilMesh.rotation.x = -0.14;
+      soilMesh.castShadow = false;
+      soilMesh.receiveShadow = true;
+      scene.add(soilMesh);
+
+      // Subtle matte ground
+      const ground = new THREE.Mesh(
+        new THREE.PlaneGeometry(30, 30),
+        new THREE.MeshStandardMaterial({ color: 0x7c8690, roughness: 0.88, metalness: 0.02 })
+      );
+      ground.rotation.x = -Math.PI / 2;
+      ground.position.y = 0.02;
+      ground.receiveShadow = true;
+      scene.add(ground);
+
+      renderer.render(scene, camera);
+      badge.textContent = normalOn
+        ? 'Normal Maps: ON (OpenGL nor_gl, NoColorSpace, normalScale = 1.0) — Side Sun'
+        : 'Normal Maps: OFF (normalScale = 0.0) — Side Sun';
+      window.__COMPARE_READY__ = {
+        normalOn,
+        normalScale: nScale,
+        anisotropy: maxAniso,
+        stoneColorSpace: stoneDiff.colorSpace,
+        stoneRoughColorSpace: stoneRough.colorSpace,
+        stoneNormalColorSpace: stoneNor.colorSpace,
+        barkNormalColorSpace: barkNor.colorSpace,
+        soilNormalColorSpace: soilNor.colorSpace,
+      };
+    </script>
+  </body>
+</html>

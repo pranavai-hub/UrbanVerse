@@ -1794,7 +1794,8 @@ export function buildViceBayDistrict(
 
   const trunkInst = new THREE.InstancedMesh(trunkGeo, trunkMat, palmPositions.length);
   const canopyInst = new THREE.InstancedMesh(canopyGeo, canopyMaterial, palmPositions.length);
-  trunkInst.castShadow = false;
+  trunkInst.castShadow = true;
+  trunkInst.receiveShadow = true;
   canopyInst.castShadow = true;
   canopyInst.customDepthMaterial = palmDepthMat;
 
@@ -1836,6 +1837,8 @@ export function buildViceBayDistrict(
   );
   const urbanTrunkInst = new THREE.InstancedMesh(urbanTrunkGeo, trunkMat, urbanTreeCoords.length);
   const urbanCrownInst = new THREE.InstancedMesh(urbanCrownGeo, urbanCanopyMaterial, urbanTreeCoords.length);
+  urbanTrunkInst.castShadow = true;
+  urbanTrunkInst.receiveShadow = true;
   urbanCrownInst.castShadow = true;
   urbanCrownInst.customDepthMaterial = urbanDepthMat;
   urbanTreeCoords.forEach(([tx, tz], i) => {
@@ -1878,6 +1881,8 @@ export function buildViceBayDistrict(
     pineCanopyMaterial,
     pinePositions.length
   );
+  pineTrunkInst.castShadow = true;
+  pineTrunkInst.receiveShadow = true;
   pineCanopyInst.castShadow = true;
   pineCanopyInst.customDepthMaterial = pineDepthMat;
   pinePositions.forEach(([px, pz], i) => {

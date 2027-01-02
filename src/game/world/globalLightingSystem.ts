@@ -131,14 +131,71 @@ export interface GlobalLightingRuntimeStats {
   activeIndoorBuildingType: InteriorBuildingType | null;
 }
 
-export const SUN_SHADOW_CASCADE_MAP_SIZE = 2048;
+export const SUN_SHADOW_CASCADE_MAP_SIZE = 4096;
 export const SUN_SHADOW_PCF_KERNEL = 3;
-export const PHASE1_SUN_OFFSET = { x: 28, y: 24, z: 12 } as const;
-export const PHASE1_SHADOW_FRUSTUM_RADIUS_M = 30;
-export const PHASE1_SHADOW_FAR_M = 120;
-export const PHASE1_SHADOW_BIAS = -0.0005;
-export const PHASE1_SHADOW_NORMAL_BIAS = 0.02;
-export const PHASE1_SHADOW_RADIUS = 3;
+// 17.6 degrees above the horizon (atan2(16.5, hypot(48, 20)) = 17.6°), inside [15°, 20°]
+export const PHASE1_SUN_OFFSET = { x: 48, y: 16.5, z: 20 } as const;
+export const SUN_SHADOW_MIN_ELEVATION_DEG = 15;
+export const SUN_SHADOW_MAX_ELEVATION_DEG = 20;
+export const SKY_BLUE_SHADOW_TINT_HEX = 0x8fb8f0;
+export const SKY_BLUE_SHADOW_GROUND_HEX = 0x4c535b;
+export const SKY_BLUE_SHADOW_HEMI_INTENSITY = 0.62;
+export const PHASE1_SHADOW_FRUSTUM_RADIUS_M = 48;
+export const PHASE1_SHADOW_FAR_M = 180;
+export const PHASE1_SHADOW_BIAS = -0.00025;
+export const PHASE1_SHADOW_NORMAL_BIAS = 0.032;
+export const PHASE1_SHADOW_RADIUS = 2.0;
+export const WIDE_SHADOW_FRUSTUM_RADIUS_M = 210;
+export const WIDE_SHADOW_FAR_M = 760;
+export const WIDE_SHADOW_BIAS = -0.00025;
+export const WIDE_SHADOW_NORMAL_BIAS = 0.08;
+export const WIDE_SHADOW_RADIUS = 1.5;
+
+/**
+ * Clamps a directional sun vector's elevation strictly into [minDeg, maxDeg]
+ * while preserving its horizontal azimuth direction.
+ */
+export function clampSunDirectionElevation(
+  dir: { x: number; y: number; z: number },
+  minDeg = SUN_SHADOW_MIN_ELEVATION_DEG,
+  maxDeg = SUN_SHADOW_MAX_ELEVATION_DEG
+): { x: number; y: number; z: number } {
+  const horizLen = Math.hypot(dir.x, dir.z);
+  const hx = horizLen > 1e-5 ? dir.x / horizLen : 0.92;
+  const hz = horizLen > 1e-5 ? dir.z / horizLen : 0.39;
+  const rawDeg = Math.atan2(dir.y, Math.max(1e-5, horizLen)) * (180 / Math.PI);
+  const clampedDeg = Math.max(minDeg, Math.min(maxDeg, rawDeg));
+  const rad = clampedDeg * (Math.PI / 180);
+  const cosEl = Math.cos(rad);
+  return {
+    x: hx * cosEl,
+    y: Math.sin(rad),
+    z: hz * cosEl,
+  };
+}
+
+/**
+ * Shifts a shadow frustum anchor forward along the camera's horizontal view direction
+ * so the shadow map fits tightly around what the camera actually sees.
+ */
+export function computeCameraFittedShadowFocus(
+  baseX: number,
+  baseY: number,
+  baseZ: number,
+  camForwardX: number,
+  camForwardZ: number,
+  forwardOffsetM: number
+): { x: number; y: number; z: number } {
+  const hLen = Math.hypot(camForwardX, camForwardZ);
+  if (hLen < 1e-4) {
+    return { x: baseX, y: baseY, z: baseZ };
+  }
+  return {
+    x: baseX + (camForwardX / hLen) * forwardOffsetM,
+    y: baseY,
+    z: baseZ + (camForwardZ / hLen) * forwardOffsetM,
+  };
+}
 
 export interface DualSunShadowConfig {
   enabled: boolean;
@@ -457,10 +514,11 @@ export function resolveShadowQualityConfig(
 }
 
 /**
- * Resolves the dual cascaded sun shadow configuration:
- *  - Near cascade: 2048x2048 tight frustum (44m radius, ~0.043m/texel) for crisp character/vehicle/leaf shadows
- *  - Wide cascade: 2048x2048 city frustum (190m radius, ~0.186m/texel) for skyline/boulevard/bridge shadows
- *  - Both softened with a deterministic 3x3 PCF tap kernel (pcfRadius = 1.0 texel step)
+ * Resolves the dual cascaded sun shadow configuration for scenes longer than 500 m:
+ *  - Near cascade: 4096x4096 tight frustum (48m radius, ~0.023m/texel) fitted ahead of the camera
+ *  - Wide cascade: 4096x4096 wide frustum (210m radius, ~0.103m/texel) covering distant buildings/bridges/trees
+ *  - Uses PCFShadowMap (Three.js 0.187 removed PCFSoftShadowMap) patched with a 3x3 soft PCF kernel
+ *  - bias = -0.00025 and tuned small normalBias to keep feet/trunks/buildings grounded with no wall stripes
  */
 export function resolveDualSunShadowConfig(
   preset: GraphicsPreset,
@@ -470,7 +528,7 @@ export function resolveDualSunShadowConfig(
 ): DualSunShadowConfig {
   const mapSize = SUN_SHADOW_CASCADE_MAP_SIZE;
   const nearRadiusM = PHASE1_SHADOW_FRUSTUM_RADIUS_M;
-  const wideRadiusM = 190;
+  const wideRadiusM = WIDE_SHADOW_FRUSTUM_RADIUS_M;
   const enabled = forceEnable || (!isSoftwareGl && preset !== 'Low');
   const tier: ShadowQualityTier = !enabled
     ? 'off'
@@ -506,10 +564,10 @@ export function resolveDualSunShadowConfig(
       mapSize,
       frustumRadiusM: wideRadiusM,
       nearM: 1,
-      farM: 640,
-      bias: -0.00065,
-      normalBias: 0.06,
-      pcfRadius: 1.0,
+      farM: WIDE_SHADOW_FAR_M,
+      bias: WIDE_SHADOW_BIAS,
+      normalBias: WIDE_SHADOW_NORMAL_BIAS,
+      pcfRadius: WIDE_SHADOW_RADIUS,
       worldUnitsPerTexel: (2 * wideRadiusM) / mapSize,
       receiverCategories: SHADOW_RECEIVER_CATEGORIES,
       casterCategories: SHADOW_CASTER_CATEGORIES,

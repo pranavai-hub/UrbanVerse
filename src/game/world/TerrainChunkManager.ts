@@ -29,6 +29,10 @@ import {
   RAILWAY_STATIONS,
 } from '../transport/railwayMetroNetwork';
 import { ISLAND_MARINE_FACILITIES } from '../transport/marineNetwork';
+import {
+  PolyHavenPbrSceneUpgrader,
+  configurePbrTexture,
+} from './polyHavenPbrLibrary';
 
 export type ChunkLodLevel = 0 | 1 | 2;
 
@@ -359,6 +363,7 @@ export class TerrainChunkManager {
   private readonly terrainNormalMap: THREE.CanvasTexture | null;
   private readonly oceanWaveMap: THREE.CanvasTexture | null;
   private hasExternalOceanMaterial = false;
+  private usesPolyHavenRoughness = false;
   private lastWeatherWetness = 0;
 
   // Shared unit geometries for composite 3-part instanced trees, boulders, highway barriers & rail sleepers
@@ -977,6 +982,13 @@ export class TerrainChunkManager {
       canopyInst.computeBoundingSphere();
       upperInst.computeBoundingSphere();
       trunkInst.computeBoundingSphere();
+
+      trunkInst.castShadow = true;
+      trunkInst.receiveShadow = true;
+      canopyInst.castShadow = true;
+      canopyInst.receiveShadow = true;
+      upperInst.castShadow = true;
+      upperInst.receiveShadow = true;
 
       group.add(trunkInst, canopyInst, upperInst);
     }
@@ -2293,10 +2305,171 @@ export class TerrainChunkManager {
     return this.lastStats;
   }
 
+  public applyPolyHavenPbrMaterials(upgrader: PolyHavenPbrSceneUpgrader): void {
+    this.usesPolyHavenRoughness = true;
+    const maxAniso = upgrader.anisotropy;
+
+    // Terrain uses vertexColors for multi-biome shading (grass, sand, snow); enforce
+    // SRGBColorSpace on colour map only, NoColorSpace on data maps, RepeatWrapping & anisotropy 8.
+    if (this.terrainMaterial.map) {
+      configurePbrTexture(
+        this.terrainMaterial.map,
+        true,
+        maxAniso,
+        this.terrainMaterial.map.repeat.x,
+        this.terrainMaterial.map.repeat.y
+      );
+    }
+    if (this.terrainMaterial.roughnessMap) {
+      configurePbrTexture(
+        this.terrainMaterial.roughnessMap,
+        false,
+        maxAniso,
+        this.terrainMaterial.roughnessMap.repeat.x,
+        this.terrainMaterial.roughnessMap.repeat.y
+      );
+    }
+    if (this.terrainMaterial.normalMap) {
+      configurePbrTexture(
+        this.terrainMaterial.normalMap,
+        false,
+        maxAniso,
+        this.terrainMaterial.normalMap.repeat.x,
+        this.terrainMaterial.normalMap.repeat.y
+      );
+    }
+    this.terrainMaterial.userData.polyHavenPbrDynamic = true;
+    this.terrainMaterial.needsUpdate = true;
+
+    // Pale stone (2 m x 2 m tile) on bridges, pylons, curbs, medians, rocks, concrete & tunnel portals
+    upgrader.upgradeSharedMaterial(this.bridgeDeckMaterial, 'pale_stone', {
+      repeatX: 6,
+      repeatY: 10,
+      useTextureColor: true,
+    });
+    upgrader.upgradeSharedMaterial(this.bridgePylonMaterial, 'pale_stone', {
+      repeatX: 2,
+      repeatY: 4,
+      useTextureColor: true,
+    });
+    upgrader.upgradeSharedMaterial(this.sidewalkCurbMaterial, 'pale_stone', {
+      repeatX: 3,
+      repeatY: 1,
+      useTextureColor: true,
+    });
+    upgrader.upgradeSharedMaterial(this.jerseyMedianMaterial, 'pale_stone', {
+      repeatX: 5,
+      repeatY: 1,
+      useTextureColor: true,
+    });
+    upgrader.upgradeSharedMaterial(this.rockMat, 'pale_stone', {
+      repeatX: 2,
+      repeatY: 2,
+      useTextureColor: true,
+      dynamicWeatherRoughness: true,
+    });
+    upgrader.upgradeSharedMaterial(this.concreteRoadMaterial, 'pale_stone', {
+      repeatX: 4,
+      repeatY: 10,
+      dynamicWeatherRoughness: true,
+    });
+    upgrader.upgradeSharedMaterial(this.landmarkWhiteMaterial, 'pale_stone', {
+      repeatX: 4,
+      repeatY: 4,
+      useTextureColor: true,
+    });
+    upgrader.upgradeSharedMaterial(this.tunnelPortalMaterial, 'pale_stone', {
+      repeatX: 4,
+      repeatY: 4,
+    });
+
+    // Bark & leaves on trees
+    upgrader.upgradeSharedMaterial(this.trunkMat, 'bark', {
+      repeatX: 1.5,
+      repeatY: 2,
+      useTextureColor: true,
+    });
+    upgrader.upgradeSharedMaterial(this.pineCanopyMat, 'leaves', {
+      repeatX: 3,
+      repeatY: 3,
+      useTextureColor: true,
+    });
+    upgrader.upgradeSharedMaterial(this.pineUpperMat, 'leaves', {
+      repeatX: 2.5,
+      repeatY: 2.5,
+      useTextureColor: true,
+    });
+
+    // Soil on banks, rural roads & dirt tracks
+    upgrader.upgradeSharedMaterial(this.dirtRoadMaterial, 'soil', {
+      repeatX: 4,
+      repeatY: 12,
+      useTextureColor: true,
+      dynamicWeatherRoughness: true,
+    });
+    upgrader.upgradeSharedMaterial(this.ruralRoadMaterial, 'soil', {
+      repeatX: 4,
+      repeatY: 12,
+      useTextureColor: true,
+      dynamicWeatherRoughness: true,
+    });
+
+    // Asphalt roads & runways
+    upgrader.upgradeSharedMaterial(this.asphaltRoadMaterial, 'asphalt', {
+      repeatX: 4,
+      repeatY: 10,
+      dynamicWeatherRoughness: true,
+    });
+    upgrader.upgradeSharedMaterial(this.runwayMaterial, 'asphalt', {
+      repeatX: 12,
+      repeatY: 60,
+    });
+
+    // Timber piers, railings & rail sleepers
+    upgrader.upgradeSharedMaterial(this.bridgeTimberMaterial, 'wood', {
+      repeatX: 3,
+      repeatY: 1.5,
+      useTextureColor: true,
+    });
+    upgrader.upgradeSharedMaterial(this.railSleeperMaterial, 'wood', {
+      repeatX: 1.5,
+      repeatY: 0.5,
+      useTextureColor: true,
+    });
+
+    // Plaster walls & landmarks
+    upgrader.upgradeSharedMaterial(this.landmarkFacadeMaterial, 'plaster', {
+      repeatX: 8,
+      repeatY: 12,
+    });
+    upgrader.upgradeSharedMaterial(this.landmarkAccentMaterial, 'plaster', {
+      repeatX: 4,
+      repeatY: 4,
+    });
+    upgrader.upgradeSharedMaterial(this.highwaySignGreenMaterial, 'plaster', {
+      repeatX: 2,
+      repeatY: 1,
+    });
+    upgrader.upgradeSharedMaterial(this.plazaCanopyMaterial, 'plaster', {
+      repeatX: 4,
+      repeatY: 4,
+    });
+  }
+
   public setWeatherWetness(wetness01: number): void {
     const w = Math.max(0, Math.min(1, wetness01));
     if (Math.abs(w - this.lastWeatherWetness) < 0.02) return;
     this.lastWeatherWetness = w;
+    if (this.usesPolyHavenRoughness) {
+      this.terrainMaterial.roughness = 0.92 - w * 0.28;
+      this.asphaltRoadMaterial.roughness = 1.0 - w * 0.36;
+      this.asphaltRoadMaterial.metalness = 0.08 + w * 0.16;
+      this.concreteRoadMaterial.roughness = 1.0 - w * 0.32;
+      this.ruralRoadMaterial.roughness = 1.0 - w * 0.3;
+      this.dirtRoadMaterial.roughness = 1.0 - w * 0.34;
+      this.rockMat.roughness = 1.0 - w * 0.32;
+      return;
+    }
     this.terrainMaterial.roughness = 0.92 - w * 0.28;
     this.asphaltRoadMaterial.roughness = 0.68 - w * 0.36;
     this.asphaltRoadMaterial.metalness = 0.14 + w * 0.16;

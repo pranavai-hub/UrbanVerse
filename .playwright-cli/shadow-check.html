@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>4096 Sun Shadow Verification</title>
+    <style>
+      html, body { margin: 0; padding: 0; overflow: hidden; background: #9db8d4; font-family: system-ui, sans-serif; }
+      canvas { display: block; width: 1280px; height: 720px; }
+      #badge {
+        position: fixed; top: 14px; left: 14px; padding: 8px 14px; border-radius: 6px;
+        background: rgba(15, 23, 42, 0.8); color: #f8fafc; font-size: 14px; font-weight: 600;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="badge">4096×4096 PCFShadowMap | bias -0.00025 | normalBias 0.032 | sun 17.6° | sky-blue tint #8fb8f0</div>
+    <script type="module">
+      import * as THREE from '/three/three.module.js';
+
+      const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+      renderer.setSize(1280, 720);
+      renderer.setPixelRatio(1);
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.0;
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFShadowMap;
+      document.body.appendChild(renderer.domElement);
+
+      const scene = new THREE.Scene();
+      scene.background = new THREE.Color(0xb4cbe4);
+      scene.fog = new THREE.Fog(0xb4cbe4, 95, 330);
+
+      const camera = new THREE.PerspectiveCamera(42, 1280 / 720, 0.2, 600);
+      camera.position.set(-10, 5.2, 22);
+      camera.lookAt(-2, 2.2, 0);
+
+      // Exact sun-only shadow rig from UrbanVerse (17.6° elevation)
+      const sun = new THREE.DirectionalLight(0xffd2a1, 2.6);
+      sun.position.set(48, 16.5, 20);
+      sun.castShadow = true;
+      sun.shadow.mapSize.set(4096, 4096);
+      sun.shadow.camera.left = -48;
+      sun.shadow.camera.right = 48;
+      sun.shadow.camera.top = 48;
+      sun.shadow.camera.bottom = -48;
+      sun.shadow.camera.near = 1;
+      sun.shadow.camera.far = 180;
+      sun.shadow.bias = -0.00025;
+      sun.shadow.normalBias = 0.032;
+      sun.shadow.radius = 2.0;
+      scene.add(sun);
+      scene.add(sun.target);
+
+      // Sky-blue shadow fill (never pure black)
+      const hemi = new THREE.HemisphereLight(0x8fb8f0, 0x4c535b, 0.62);
+      scene.add(hemi);
+
+      // Ground
+      const ground = new THREE.Mesh(
+        new THREE.PlaneGeometry(240, 240),
+        new THREE.MeshStandardMaterial({ color: 0xb9b4a8, roughness: 0.9, metalness: 0.02 })
+      );
+      ground.rotation.x = -Math.PI / 2;
+      ground.receiveShadow = true;
+      scene.add(ground);
+
+      // Building with flat sunlit & grazing walls to check for shadow stripes (acne)
+      const wallMat = new THREE.MeshStandardMaterial({ color: 0xe6dfd3, roughness: 0.85, metalness: 0.03 });
+      const building = new THREE.Mesh(new THREE.BoxGeometry(9, 8.5, 7), wallMat);
+      building.position.set(3.5, 4.25, -1.5);
+      building.castShadow = true;
+      building.receiveShadow = true;
+      scene.add(building);
+
+      const roofTrim = new THREE.Mesh(new THREE.BoxGeometry(9.4, 0.45, 7.4), new THREE.MeshStandardMaterial({ color: 0x9aa3ad, roughness: 0.78 }));
+      roofTrim.position.set(3.5, 8.55, -1.5);
+      roofTrim.castShadow = true;
+      roofTrim.receiveShadow = true;
+      scene.add(roofTrim);
+
+      // Tree (both trunk AND canopy cast shadows so it touches its own shadow)
+      const trunk = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.28, 0.42, 4.2, 16),
+        new THREE.MeshStandardMaterial({ color: 0x6b4f3a, roughness: 0.92 })
+      );
+      trunk.position.set(-5.8, 2.1, 2.5);
+      trunk.castShadow = true;
+      trunk.receiveShadow = true;
+      scene.add(trunk);
+
+      const canopy = new THREE.Mesh(
+        new THREE.IcosahedronGeometry(2.3, 1),
+        new THREE.MeshStandardMaterial({ color: 0x456e3a, roughness: 0.86 })
+      );
+      canopy.position.set(-5.8, 5.2, 2.5);
+      canopy.castShadow = true;
+      canopy.receiveShadow = true;
+      scene.add(canopy);
+
+      // Second smaller wall facing sun obliquely to test contact + striping
+      const lowWall = new THREE.Mesh(new THREE.BoxGeometry(4.5, 2.2, 0.6), wallMat);
+      lowWall.position.set(-1.5, 1.1, 4.8);
+      lowWall.rotation.y = 0.25;
+      lowWall.castShadow = true;
+      lowWall.receiveShadow = true;
+      scene.add(lowWall);
+
+      renderer.render(scene, camera);
+      window.__SHADOW_READY__ = {
+        mapSize: sun.shadow.mapSize.x,
+        bias: sun.shadow.bias,
+        normalBias: sun.shadow.normalBias,
+        elevationDeg: Number((Math.atan2(16.5, Math.hypot(48, 20)) * 180 / Math.PI).toFixed(2)),
+      };
+    </script>
+  </body>
+</html>

@@ -203,6 +203,8 @@ import {
   createWeatherCloudCanopy,
   createWeatherPostProcessingPipeline,
 } from '../weather/WeatherPostProcessing';
+import { GTAO_DEBUG_KEY_CODE, type GtaoViewMode } from '../weather/gtaoConfig';
+import { createTwinTowerWaterfall } from '../world/twinTowerWaterfall';
 import {
   WorldMissionTriggerRenderer,
   findActiveMissionTriggerZone,
@@ -254,8 +256,15 @@ import {
   INDOOR_LIGHTING_PROFILES,
   PHASE1_SUN_OFFSET,
   ReflectionBucketId,
+  SKY_BLUE_SHADOW_GROUND_HEX,
+  SKY_BLUE_SHADOW_HEMI_INTENSITY,
+  SKY_BLUE_SHADOW_TINT_HEX,
+  SUN_SHADOW_MAX_ELEVATION_DEG,
+  SUN_SHADOW_MIN_ELEVATION_DEG,
   applyDualShadowConfigToSunLights,
   auditGlobalLightingPhase48,
+  clampSunDirectionElevation,
+  computeCameraFittedShadowFocus,
   computeGlobalLightingFrame,
   computeTexelSnappedShadowAnchor,
   installDualCascade3x3PcfShadowShader,
@@ -286,6 +295,7 @@ import {
   findSunDirectionInEquirectangularHdr,
   sampleHorizonColorHexFromHdr,
 } from '../world/polyHavenHdri';
+import { createPolyHavenPbrSceneUpgrader } from '../world/polyHavenPbrLibrary';
 import { runPhase79WorldIntegrationAudit } from '../world/worldIntegrationAuditPhase79';
 import { runPhase80PhysicsValidation } from '../physics/physicsValidationPhase80';
 import { runPhase81AiAndGameplayValidation } from '../npcs/aiAndGameplayValidationPhase81';
@@ -350,6 +360,7 @@ const _hemiSkyNight = new THREE.Color(0x162238);
 const _hemiGroundDay = new THREE.Color(0x3b4450);
 const _hemiGroundNight = new THREE.Color(0x060913);
 const _targetHemiSky = new THREE.Color();
+const _camFwdDir = new THREE.Vector3();
 const _targetHemiGround = new THREE.Color();
 
 export const UrbanverseCanvas: React.FC = () => {
@@ -520,9 +531,9 @@ export const UrbanverseCanvas: React.FC = () => {
             sunLight.target.position.y + goldenSunDir.y * sunArm,
             sunLight.target.position.z + goldenSunDir.z * sunArm
           );
-          hemiLight.color.setHex(0xffe1c2);
-          hemiLight.groundColor.setHex(0x4f4338);
-          hemiLight.intensity = 0.24;
+          hemiLight.color.setHex(SKY_BLUE_SHADOW_TINT_HEX);
+          hemiLight.groundColor.setHex(SKY_BLUE_SHADOW_GROUND_HEX);
+          hemiLight.intensity = SKY_BLUE_SHADOW_HEMI_INTENSITY;
           if (scene.fog instanceof THREE.Fog || scene.fog instanceof THREE.FogExp2) {
             scene.fog.color.setHex(goldenHorizonColor);
           }
@@ -587,19 +598,21 @@ export const UrbanverseCanvas: React.FC = () => {
     // Main camera renders both default scene layer (0) and small props excluded from lagoon mirror (1)
     camera.layers.enable(LAGOON_REFLECTION_EXCLUDED_LAYER);
 
-    const hemiLight = new THREE.HemisphereLight(0xa9c8f5, 0x5d5136, 0.34);
+    const hemiLight = new THREE.HemisphereLight(
+      SKY_BLUE_SHADOW_TINT_HEX,
+      SKY_BLUE_SHADOW_GROUND_HEX,
+      SKY_BLUE_SHADOW_HEMI_INTENSITY
+    );
     hemiLight.position.set(0, 60, 0);
     scene.add(hemiLight);
 
-    // Phase 1 dual-cascade sun shadow rig: warm sun #ffdcae @ 2.4, near frustum -30..30 far 120, bias -0.0005, normalBias 0.02, radius 3
+    // Dual-cascade sun shadow rig (scene > 500 m): 4096x4096 near + 4096x4096 wide,
+    // bias -0.00025, anti-stripe normalBias, sun at 17.6° elevation, single sun pass via patched loop
     const sunLight = new THREE.DirectionalLight(0xffdcae, 2.4);
     sunLight.position.set(PHASE1_SUN_OFFSET.x, PHASE1_SUN_OFFSET.y, PHASE1_SUN_OFFSET.z + 14);
-    const sunLightWide = new THREE.DirectionalLight(0xffffff, 1.0);
+    const sunLightWide = new THREE.DirectionalLight(0xffdcae, 1.0);
     sunLightWide.position.set(240, 84, 120);
     applyDualShadowConfigToSunLights(sunLight, sunLightWide, renderer, currentDualShadowConfig);
-    // Phase 2: strictly ONE shadow-casting sun (2048x2048, +/-30m around player, PCFShadowMap radius 3)
-    sunLightWide.castShadow = false;
-    sunLightWide.visible = false;
     scene.add(sunLight);
     scene.add(sunLight.target);
     scene.add(sunLightWide);
@@ -703,6 +716,11 @@ export const UrbanverseCanvas: React.FC = () => {
       isPhoneDevice(),
       unifiedOceanShader
     );
+    const twinTowerWaterfall = createTwinTowerWaterfall({
+      isPhone: isPhoneDevice(),
+      maxAnisotropy: maxAniso,
+    });
+    scene.add(twinTowerWaterfall.group);
     const prevViceBayOceanMat = viceBay.waterMesh.material;
     viceBay.waterMesh.material = unifiedOceanShader.material;
     viceBay.waterMesh.receiveShadow = true;
@@ -1121,6 +1139,13 @@ export const UrbanverseCanvas: React.FC = () => {
     ensureShadows(stage5World.group, true, true);
     ensureShadows(stage6Nature.group, true, true);
 
+    // Upgrade flat-color scene materials to real 2K CC0 Poly Haven PBR (colour + roughness),
+    // with pale stone on bridges (2 m/tile), bark & leaves on trees, soil on banks,
+    // SRGBColorSpace on colour maps only, RepeatWrapping, and anisotropy 8.
+    const polyHavenPbrUpgrader = createPolyHavenPbrSceneUpgrader(maxAniso);
+    terrainChunkManager.applyPolyHavenPbrMaterials(polyHavenPbrUpgrader);
+    polyHavenPbrUpgrader.upgradeSceneFlatColors(scene);
+
     scene.traverse((obj: THREE.Object3D) => {
       if (!(obj instanceof THREE.Mesh)) return;
       const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
@@ -1361,6 +1386,15 @@ export const UrbanverseCanvas: React.FC = () => {
         lastSyncedStoreHour = nextHour;
         timeSyncTimer = 0;
         useGameStore.getState().setTimeOfDay(nextHour);
+        return;
+      }
+
+      if (
+        e.code === GTAO_DEBUG_KEY_CODE &&
+        !(e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement)
+      ) {
+        e.preventDefault();
+        weatherPostFX.toggleAoDebugView();
         return;
       }
 
@@ -1820,6 +1854,7 @@ export const UrbanverseCanvas: React.FC = () => {
           renderer.setPixelRatio(targetPR);
         }
         lagoonPlanarReflection.setPhoneMode(isPhoneDevice());
+        twinTowerWaterfall.setPhoneMode(isPhoneDevice());
         currentDualShadowConfig = resolveDualSunShadowConfig(
           store.graphicsPreset,
           isSoftwareGl,
@@ -1828,8 +1863,6 @@ export const UrbanverseCanvas: React.FC = () => {
         );
         currentShadowConfig = currentDualShadowConfig.near;
         applyDualShadowConfigToSunLights(sunLight, sunLightWide, renderer, currentDualShadowConfig);
-        sunLightWide.castShadow = false;
-        sunLightWide.visible = false;
         if (camera.far !== 600) {
           camera.far = 600;
           camera.updateProjectionMatrix();
@@ -1944,11 +1977,11 @@ export const UrbanverseCanvas: React.FC = () => {
       if (goldenHdriActive) {
         sunLight.intensity = POLY_HAVEN_GOLDEN_HOUR_SUN_INTENSITY;
         sunLight.color.setHex(POLY_HAVEN_GOLDEN_HOUR_SUN_COLOR_HEX);
-        _targetHemiSky.setHex(0xffe1c2);
-        _targetHemiGround.setHex(0x4f4338);
+        _targetHemiSky.setHex(SKY_BLUE_SHADOW_TINT_HEX);
+        _targetHemiGround.setHex(SKY_BLUE_SHADOW_GROUND_HEX);
         hemiLight.color.lerp(_targetHemiSky, colorBlendAlpha);
         hemiLight.groundColor.lerp(_targetHemiGround, colorBlendAlpha);
-        hemiLight.intensity = 0.24;
+        hemiLight.intensity = SKY_BLUE_SHADOW_HEMI_INTENSITY;
         scene.environmentIntensity = POLY_HAVEN_GOLDEN_HOUR_ENV_INTENSITY;
         renderer.toneMapping = THREE.ACESFilmicToneMapping;
         renderer.toneMappingExposure = POLY_HAVEN_GOLDEN_HOUR_EXPOSURE;
@@ -1960,13 +1993,17 @@ export const UrbanverseCanvas: React.FC = () => {
         _targetSunColor.setHex(lightingFrame.sunColorHex);
         sunLight.color.lerp(_targetSunColor, colorBlendAlpha);
 
-        _targetHemiSky.setHex(lightingFrame.hemiSkyColorHex);
+        _targetHemiSky.setHex(
+          nightFactor > 0.45 ? lightingFrame.hemiSkyColorHex : SKY_BLUE_SHADOW_TINT_HEX
+        );
         _targetHemiGround.setHex(lightingFrame.hemiGroundColorHex);
         hemiLight.color.lerp(_targetHemiSky, colorBlendAlpha);
         hemiLight.groundColor.lerp(_targetHemiGround, colorBlendAlpha);
         hemiLight.intensity = Math.max(
           lightingFrame.hemiIntensity,
-          nightFactor > 0.4 ? 0.34 + weatherFrame.rainIntensity * 0.08 : 0
+          nightFactor > 0.4
+            ? 0.34 + weatherFrame.rainIntensity * 0.08
+            : SKY_BLUE_SHADOW_HEMI_INTENSITY * 0.85
         );
 
         // Lazy cached PMREM reflection bucket switch (day_clear / day_overcast / sunset_golden / night_urban)
@@ -2122,6 +2159,22 @@ export const UrbanverseCanvas: React.FC = () => {
         if (isNearViceBayCore) {
           updateOceanWaves(viceBay.waterMesh, viceBay.shorelineFoamMesh, elapsed, activeSeaState.waveScale);
         }
+        twinTowerWaterfall.update(elapsed, {
+          sunColorHex: goldenHdriActive
+            ? POLY_HAVEN_GOLDEN_HOUR_SUN_COLOR_HEX
+            : latestLightingFrame.sunColorHex,
+          ambientColorHex: latestLightingFrame.hemiSkyColorHex,
+          fogColorHex:
+            scene.fog instanceof THREE.Fog || scene.fog instanceof THREE.FogExp2
+              ? scene.fog.color.getHex()
+              : undefined,
+          fogDensity:
+            scene.fog instanceof THREE.FogExp2
+              ? scene.fog.density
+              : scene.fog instanceof THREE.Fog
+                ? 1.4 / Math.max(90, scene.fog.far)
+                : undefined,
+        });
         oceanSunDirVec.set(
           latestLightingFrame.sunDirection.x,
           Math.max(0.08, latestLightingFrame.sunDirection.y),
@@ -2419,39 +2472,71 @@ export const UrbanverseCanvas: React.FC = () => {
       );
       const dirZ = THREE.MathUtils.lerp(PHASE1_SUN_OFFSET.z / p1Len, lightingFrame.sunDirection.z, arcBlend);
       const dirLen = Math.hypot(dirX, dirY, dirZ) || 1;
-      const sx = goldenHdriActive ? goldenSunDir.x : dirX / dirLen;
-      const sy = goldenHdriActive ? goldenSunDir.y : dirY / dirLen;
-      const sz = goldenHdriActive ? goldenSunDir.z : dirZ / dirLen;
+      const rawSx = goldenHdriActive ? goldenSunDir.x : dirX / dirLen;
+      const rawSy = goldenHdriActive ? goldenSunDir.y : dirY / dirLen;
+      const rawSz = goldenHdriActive ? goldenSunDir.z : dirZ / dirLen;
+      // Keep daytime sun strictly between 15° and 20° above the horizon for grounded long shadows
+      const clampedSun =
+        nightFactor > 0.45
+          ? { x: rawSx, y: rawSy, z: rawSz }
+          : clampSunDirectionElevation(
+              { x: rawSx, y: rawSy, z: rawSz },
+              SUN_SHADOW_MIN_ELEVATION_DEG,
+              SUN_SHADOW_MAX_ELEVATION_DEG
+            );
+      const sx = clampedSun.x;
+      const sy = clampedSun.y;
+      const sz = clampedSun.z;
       latestSunDir.x = sx;
       latestSunDir.y = sy;
       latestSunDir.z = sz;
       worldAtmosphere.setVisualSunDirection(latestSunDir);
 
-      const shadowAnchor = computeTexelSnappedShadowAnchor(
+      // Fit near & wide shadow frustums tightly around what the camera actually sees
+      camera.getWorldDirection(_camFwdDir);
+      const nearFitted = computeCameraFittedShadowFocus(
         focusX,
         focusY,
         focusZ,
+        _camFwdDir.x,
+        _camFwdDir.z,
+        currentDualShadowConfig.near.frustumRadiusM * 0.55
+      );
+      const shadowAnchor = computeTexelSnappedShadowAnchor(
+        nearFitted.x,
+        nearFitted.y,
+        nearFitted.z,
         currentDualShadowConfig.near,
         latestSunDir
       );
       sunLight.target.position.set(shadowAnchor.x, shadowAnchor.y, shadowAnchor.z);
       sunLight.target.updateMatrixWorld();
+      const nearSunArm = currentDualShadowConfig.near.frustumRadiusM * 1.9;
       sunLight.position.set(
-        shadowAnchor.x + sx * p1Len,
-        shadowAnchor.y + sy * p1Len,
-        shadowAnchor.z + sz * p1Len
+        shadowAnchor.x + sx * nearSunArm,
+        shadowAnchor.y + sy * nearSunArm,
+        shadowAnchor.z + sz * nearSunArm
       );
 
       if (sunLightWide.visible) {
-        const wideAnchor = computeTexelSnappedShadowAnchor(
+        const wideFitted = computeCameraFittedShadowFocus(
           focusX,
           focusY,
           focusZ,
-          currentDualShadowConfig.wide
+          _camFwdDir.x,
+          _camFwdDir.z,
+          115
+        );
+        const wideAnchor = computeTexelSnappedShadowAnchor(
+          wideFitted.x,
+          wideFitted.y,
+          wideFitted.z,
+          currentDualShadowConfig.wide,
+          latestSunDir
         );
         sunLightWide.target.position.set(wideAnchor.x, wideAnchor.y, wideAnchor.z);
         sunLightWide.target.updateMatrixWorld();
-        const sunArmWide = currentDualShadowConfig.wide.frustumRadiusM * 1.48;
+        const sunArmWide = currentDualShadowConfig.wide.frustumRadiusM * 1.65;
         sunLightWide.position.set(
           wideAnchor.x + sx * sunArmWide,
           wideAnchor.y + sy * sunArmWide,
@@ -2981,6 +3066,9 @@ export const UrbanverseCanvas: React.FC = () => {
             innerRadiusM: sim.inVehicle ? 2.35 : 0.72,
             outerRadiusM: sim.inVehicle ? 3.35 : 1.32,
           },
+        });
+        weatherPostFX.applyAmbientOcclusion({
+          isIndoors: Boolean(latestWeatherFrame.isIndoorsSheltered),
         });
         weatherPostFX.render(activePostFXEnabled);
         hasRenderedOnce = true;
@@ -5296,6 +5384,9 @@ export const UrbanverseCanvas: React.FC = () => {
           outerRadiusM: sim.inVehicle ? 3.35 : 1.32,
         },
       });
+      weatherPostFX.applyAmbientOcclusion({
+        isIndoors: Boolean(latestWeatherFrame.isIndoorsSheltered),
+      });
       weatherPostFX.render(activePostFXEnabled);
       hasRenderedOnce = true;
 
@@ -5324,7 +5415,10 @@ export const UrbanverseCanvas: React.FC = () => {
         sunRaymarch: weatherPostFX.getSunRaymarchStats(),
         bloom: weatherPostFX.getBloomStats(),
         motionBlur: weatherPostFX.getMotionBlurStats(),
+        gtao: weatherPostFX.getGtaoStats(),
+        waterfall: twinTowerWaterfall.getStats(),
         polyHavenHdri: { ...goldenHdriStats },
+        polyHavenPbr: polyHavenPbrUpgrader.getStats(),
         stage1LightAndCamera: {
           toneMapping: renderer.toneMapping === THREE.ACESFilmicToneMapping ? 'ACESFilmic' : 'other',
           outputColorSpace: renderer.outputColorSpace,
@@ -5708,12 +5802,24 @@ export const UrbanverseCanvas: React.FC = () => {
       speedKmh: sim.inVehicle ? Math.round(Math.abs(sim.car.speed) * 8.0) : 0,
     });
 
+    (window as unknown as Record<string, unknown>).__URBANVERSE_SET_NORMAL_MAPS__ = (
+      enabled: boolean
+    ) => {
+      polyHavenPbrUpgrader.setNormalMapsEnabled(enabled);
+      return polyHavenPbrUpgrader.getStats();
+    };
+    (window as unknown as Record<string, unknown>).__URBANVERSE_SET_AO_VIEW__ = (
+      mode: GtaoViewMode
+    ) => weatherPostFX.setAoViewMode(mode);
+
     frameId = requestAnimationFrame(tick);
 
     return () => {
       isDisposed = true;
       delete (window as unknown as Record<string, unknown>).__URBANVERSE_ENV_ARCH_DIAG__;
       delete (window as unknown as Record<string, unknown>).__URBANVERSE_POLICE_DIAG__;
+      delete (window as unknown as Record<string, unknown>).__URBANVERSE_SET_NORMAL_MAPS__;
+      delete (window as unknown as Record<string, unknown>).__URBANVERSE_SET_AO_VIEW__;
       cancelAnimationFrame(frameId);
       clearTimeout(frameId);
       resizeObserver?.disconnect();
@@ -5747,6 +5853,8 @@ export const UrbanverseCanvas: React.FC = () => {
       worldStreaming.dispose(scene);
       weatherCloudCanopy.dispose();
       weatherPostFX.dispose();
+      scene.remove(twinTowerWaterfall.group);
+      twinTowerWaterfall.dispose();
       terrainChunkManager.dispose();
       environmentDetails.dispose(scene);
       interiorStreaming.dispose(scene);
@@ -5791,6 +5899,7 @@ export const UrbanverseCanvas: React.FC = () => {
       lagoonPlanarReflection.dispose();
       unifiedOceanShader.dispose();
       planarRoadReflections.dispose();
+      polyHavenPbrUpgrader.dispose();
       disposeEmissiveGlowCache();
       waterDisturbances.clear();
       scene.environment = null;
